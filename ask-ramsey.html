@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Ramsey, Case Study, Brandon Ferguson</title>
+<meta name="description" content="Building Ask Ramsey from 0 to 1: turning trusted financial guidance into an AI experience at Ramsey Solutions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bricolage+Grotesque:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="voice-mode.css">
+<link rel="stylesheet" href="ask-ramsey.css">
+<style>
+  /* Voice Mode tokens, matched to this site's black and white palette with a
+     navy and amber narration accent so the control bar reads as a distinct,
+     purposeful layer rather than part of the page chrome. */
+  :root {
+    --vm-navy: #17233f;
+    --vm-amber: #ffb648;
+    --vm-ink: #0b0f1a;
+    --vm-paper: #f5f3ee;
+    --vm-font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+    --vm-font-body: 'Inter', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-noise" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav__pill">
+    <a href="index.html#home" class="nav__link">Home</a>
+    <a href="index.html#work" class="nav__link is-active">Work</a>
+    <a href="index.html#about" class="nav__link">About</a>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+  </div>
+  <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+    <span>Menu</span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#work">Work</a>
+  <a href="index.html#about">About</a>
+  <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
+</div>
+
+<main class="case">
+
+  <!-- HERO -->
+  <section class="case-hero" id="overview">
+    <a href="index.html#work" class="case-back">← Back to work</a>
+    <h1 class="case-title">Millions trusted Ramsey. Then left when they needed help.</h1>
+    <p class="case-sub">After a year of discovery, we had enough signal to stop exploring the opportunity and start defining what a first-party Ramsey experience could become.</p>
+
+    <div class="case-hero__actions">
+      <a href="https://www.ramseysolutions.com/ask-ramsey" target="_blank" rel="noopener" class="case-live reveal">See it live on <span>ramseysolutions.com</span></a>
+      <button id="voiceModeTrigger" class="vm-trigger reveal" type="button" aria-label="Listen to this case study, starts a narrated walkthrough">
+        <span class="vm-trigger__orb" aria-hidden="true">
+          <span class="vm-trigger__ring"></span>
+          <span class="vm-trigger__ring vm-trigger__ring--2"></span>
+          <span class="vm-trigger__bars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span class="vm-trigger__play"></span>
+        </span>
+        <span class="vm-trigger__text">
+          <span class="vm-trigger__eyebrow">Voice mode</span>
+          <span class="vm-trigger__title">Listen to this case study</span>
+        </span>
+      </button>
+    </div>
+
+    <a href="#contact" class="case-hero__cta reveal">Want to hear more about the discovery that got us here? Let's connect. <span aria-hidden="true">→</span></a>
+
+    <!-- REAL ASK RAMSEY PRODUCT SCREENSHOTS. The outer div breaks out of
+         the hero's narrow text column to full viewport width so the shot
+         can render large; the inner frame caps and centers it. -->
+    <div class="case-hero-devices reveal">
+      <div class="case-hero-devices__frame">
+        <div class="case-hero-devices__desktop">
+          <div class="device-browser">
+            <div class="device-browser__bar">
+              <span class="device-browser__dot"></span>
+              <span class="device-browser__dot"></span>
+              <span class="device-browser__dot"></span>
+            </div>
+            <img class="device-browser__img" src="assets/ask-ramsey-v1-desktop.png" alt="Ask Ramsey desktop homepage: Ask Ramsey, get advice, with a question field and suggested prompts" loading="eager">
+          </div>
+        </div>
+        <div class="case-hero-devices__mobile">
+          <div class="device-phone">
+            <span class="device-phone__notch"></span>
+            <img class="device-phone__img" src="assets/ask-ramsey-v1-mobile.png" alt="Ask Ramsey mobile homepage: Ask Ramsey, get advice, with a question field and suggested prompts" loading="eager">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTEXT: about Ramsey Solutions -->
+  <section class="case-context" id="context">
+    <span class="case-statement__tag case-context__tag reveal">About Ramsey Solutions</span>
+    <div class="case-context__photo reveal">
+      <img src="assets/ramsey-hq.webp" alt="Ramsey Solutions headquarters in Franklin, Tennessee" loading="lazy">
+      <div class="debt-scream reveal" aria-hidden="true">
+        <span class="debt-scream__confetti">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="debt-scream__badge">
+          <span class="debt-scream__emoji">🎉</span>
+          I'M DEBT-FREE!
+        </span>
+      </div>
+    </div>
+    <p class="case-context__text reveal">Ramsey Solutions is a $200M+ personal finance and media company helping millions of people take control of their money through education, digital products, content, and coaching.</p>
+  </section>
+
+  <!-- 1. PROBLEM: one statement, highlighted, no split business/user cards. -->
+  <section class="case-statement case-statement--problem reveal" id="problem">
+    <span class="case-statement__tag">Problem</span>
+    <h2>Ramsey content built trust, but users still had questions specific to their own lives and had to search elsewhere for answers.</h2>
+  </section>
+
+  <!-- Meet Maria: who she is, in numbers, before anything happens to her. -->
+  <div class="maria-intro reveal">
+    <span class="maria-intro__avatar" aria-hidden="true">🙂</span>
+    <span class="maria-intro__eyebrow">Meet Maria</span>
+    <p class="maria-intro__tagline">34. Single mom of two. Works full time, pays her bills, tries to make good decisions.</p>
+    <div class="maria-intro__stats">
+      <div class="maria-intro__stat">
+        <span class="maria-intro__stat-value">$58k</span>
+        <span class="maria-intro__stat-label">Annual income</span>
+      </div>
+      <div class="maria-intro__stat">
+        <span class="maria-intro__stat-value">$9,000</span>
+        <span class="maria-intro__stat-label">Credit card debt</span>
+      </div>
+      <div class="maria-intro__stat">
+        <span class="maria-intro__stat-value">$430</span>
+        <span class="maria-intro__stat-label">Car payment</span>
+      </div>
+      <div class="maria-intro__stat">
+        <span class="maria-intro__stat-value">$600</span>
+        <span class="maria-intro__stat-label">Savings</span>
+      </div>
+    </div>
+    <p class="maria-intro__note">She isn't irresponsible. There is almost no margin.</p>
+  </div>
+
+  <!-- The inciting incident, as its own beat before the timeline starts. -->
+  <div class="maria-spark reveal">
+    <span class="maria-spark__icon" aria-hidden="true">🚗</span>
+    <p>Then her car needs a <strong>$1,700</strong> repair.</p>
+  </div>
+
+  <!-- Maria's journey today, without Ask Ramsey: a scroll-driven story
+       timeline. Each step fades in via the site's existing .reveal
+       IntersectionObserver as it enters view; a fill line tracks scroll
+       progress down the spine for a subtle, continuous sense of motion. -->
+  <div class="maria-timeline" id="mariaTimeline">
+    <span class="maria-timeline__eyebrow reveal">Her journey today, without Ask Ramsey</span>
+
+    <div class="maria-timeline__spine" aria-hidden="true">
+      <div class="maria-timeline__spine-fill" id="mariaSpineFill"></div>
+    </div>
+
+    <ol class="maria-timeline__list">
+      <li class="maria-timeline__step reveal" data-mood="mid">
+        <span class="maria-timeline__node">😰</span>
+        <div class="maria-timeline__card">
+          <span class="maria-timeline__step-no">1</span>
+          <h4>Something breaks</h4>
+          <p>Maria gets the repair estimate while already worrying about rent, groceries, and daycare.</p>
+          <blockquote>&ldquo;I don't have $1,700. What am I supposed to do?&rdquo;</blockquote>
+          <span class="maria-timeline__emotion is-mid">😰 Panic</span>
+        </div>
+      </li>
+
+      <li class="maria-timeline__step reveal" data-mood="mid">
+        <span class="maria-timeline__node">😵</span>
+        <div class="maria-timeline__card">
+          <span class="maria-timeline__step-no">2</span>
+          <h4>She starts searching</h4>
+          <p>She Googles &ldquo;Should I use savings or credit card for car repair?&rdquo; and watches several YouTube videos.</p>
+          <p>One says use the emergency fund. Another says never touch savings. Another recommends a 0% credit card.</p>
+          <span class="maria-timeline__emotion is-mid">😵 Confused</span>
+        </div>
+      </li>
+
+      <li class="maria-timeline__step reveal" data-mood="low">
+        <span class="maria-timeline__node">😔</span>
+        <div class="maria-timeline__card">
+          <span class="maria-timeline__step-no">3</span>
+          <h4>She looks for advice from people like her</h4>
+          <p>She searches Reddit and Facebook groups for single parents in similar situations. Instead of clarity, she gets dozens of opinions.</p>
+          <ul class="maria-timeline__opinions">
+            <li>&ldquo;Sell the car.&rdquo;</li>
+            <li>&ldquo;You shouldn't have a car payment.&rdquo;</li>
+            <li>&ldquo;Get another job.&rdquo;</li>
+            <li>&ldquo;Why don't you already have an emergency fund?&rdquo;</li>
+          </ul>
+          <span class="maria-timeline__emotion is-low">😔 Judged</span>
+        </div>
+      </li>
+
+      <li class="maria-timeline__step reveal" data-mood="low">
+        <span class="maria-timeline__node">🤯</span>
+        <div class="maria-timeline__card">
+          <span class="maria-timeline__step-no">4</span>
+          <h4>She tries to piece together a plan</h4>
+          <p>Now she's weighing every option at once, and every decision affects something else.</p>
+          <ul class="maria-timeline__options">
+            <li>Use savings</li>
+            <li>Add to credit card</li>
+            <li>Refinance the car</li>
+            <li>Cut groceries</li>
+            <li>Pause retirement</li>
+            <li>Pick up extra work</li>
+          </ul>
+          <p>She has spent hours researching, but still doesn't know what she should do first.</p>
+          <span class="maria-timeline__emotion is-low">🤯 Overwhelmed</span>
+        </div>
+      </li>
+
+      <li class="maria-timeline__step reveal" data-mood="low">
+        <span class="maria-timeline__node">😞</span>
+        <div class="maria-timeline__card">
+          <span class="maria-timeline__step-no">5</span>
+          <h4>She chooses the option that solves today</h4>
+          <p>The repair has to happen so she can get to work and take her kids to school. She puts it on the credit card.</p>
+          <p>Her immediate problem is solved, but now she has more debt and no plan for getting out of it.</p>
+          <blockquote>&ldquo;I'll figure it out next month.&rdquo;</blockquote>
+          <span class="maria-timeline__emotion is-low">😞 Defeated</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Where the journey ends: the compounding cost of no first-party path. -->
+  <div class="maria-end reveal">
+    <span class="case-statement__tag">Where the journey ends</span>
+    <p class="maria-end__lead">Maria started with one simple question.</p>
+    <div class="case-journey-flow">
+      <span class="case-journey-flow__node">More information</span>
+      <span class="case-journey-flow__arrow">→</span>
+      <span class="case-journey-flow__node">More opinions</span>
+      <span class="case-journey-flow__arrow">→</span>
+      <span class="case-journey-flow__node">More anxiety</span>
+      <span class="case-journey-flow__arrow">→</span>
+      <span class="case-journey-flow__node">More debt</span>
+      <span class="case-journey-flow__arrow">→</span>
+      <span class="case-journey-flow__node case-journey-flow__node--end">Still no clear next step</span>
+    </div>
+    <p class="maria-end__note">And throughout that entire journey, Ramsey never learns who Maria is, what she's struggling with, or has the opportunity to help her move forward.</p>
+  </div>
+
+  <div class="case-highlight case-highlight--takeaway reveal">
+    <span class="case-statement__tag">Takeaway</span>
+    <p class="case-highlight__quote">Maria didn't need more financial content. She needed someone to understand her situation and help her confidently take the next step.</p>
+  </div>
+
+  <!-- The opportunity: the pivot from Maria's takeaway into the solution. -->
+  <div class="case-belief reveal">
+    <p>What if Maria could ask Ramsey directly?</p>
+    <cite>The opportunity</cite>
+  </div>
+
+  <!-- 2. SOLUTION -->
+  <section class="case-statement case-statement--solution reveal" id="solution">
+    <span class="case-statement__tag">Solution</span>
+    <h2>From scattered answers to one trusted place</h2>
+  </section>
+
+  <div class="case-copy reveal">
+    <p>We created Ask Ramsey, a free AI-powered financial guidance experience that lets users bring their real situation, ask personal questions, and receive conversational guidance grounded in Ramsey principles.</p>
+  </div>
+
+  <!-- The flow: what Maria could do instead of bouncing across platforms. -->
+  <div class="case-journey-flow case-journey-flow--tight reveal">
+    <span class="case-journey-flow__node">Ask</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Add context</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Get personalized guidance</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--end case-journey-flow__node--good">Keep the conversation going</span>
+  </div>
+
+  <div class="case-flow-shots">
+    <figure class="case-flow-shots__item reveal">
+      <span class="case-flow-shots__step">1</span>
+      <img src="assets/ask-ramsey-desktop-landing.png" alt="Ask Ramsey landing screen with a question field and suggested prompts" loading="lazy">
+      <figcaption><strong>Ask.</strong> Maria brings her real question, in her own words, no account or form required.</figcaption>
+    </figure>
+    <figure class="case-flow-shots__item reveal">
+      <span class="case-flow-shots__step">2</span>
+      <img src="assets/ask-ramsey-context-question.png" alt="Ask Ramsey follow-up question gathering context about the user's income and goals" loading="lazy">
+      <figcaption><strong>Add context.</strong> A few quick follow-ups ground the advice in her actual numbers, not a generic scenario.</figcaption>
+    </figure>
+    <figure class="case-flow-shots__item reveal">
+      <span class="case-flow-shots__step">3</span>
+      <img src="assets/ask-ramsey-structured-answer.png" alt="Ask Ramsey structured, step-by-step answer" loading="lazy">
+      <figcaption><strong>Get personalized guidance.</strong> A clear, structured answer built on Ramsey principles, not another article to interpret.</figcaption>
+    </figure>
+  </div>
+
+  <p class="case-solution__continue reveal">And from there, she can keep asking, right in the same place, instead of starting the search over from zero.</p>
+
+  <!-- 3. RESULTS -->
+  <section class="case-statement case-statement--impact reveal" id="results">
+    <span class="case-statement__tag">Results</span>
+    <h2>We proved users were willing to leave third-party content and try AI-powered financial guidance from Ramsey.</h2>
+  </section>
+
+  <!-- The v1 test: a CTA link dropped into Ramsey YouTube video
+       descriptions, driving a smaller sample group into Ask Ramsey. -->
+  <figure class="case-shot case-shot--tight reveal">
+    <img src="assets/ask-ramsey-v1-youtube-cta.png" alt="A Ramsey Show YouTube video description with a CTA link: 'Have a money question? Ask Ramsey is here to help.'" loading="lazy">
+    <figcaption class="case-shot__caption">The v1 test: a link dropped into Ramsey YouTube video descriptions, driving a smaller sample group into Ask Ramsey. It was enough signal to earn the team greater investment.</figcaption>
+  </figure>
+
+  <div class="case-stats case-stats--four reveal" id="resultsStats">
+    <div class="case-stat">
+      <span class="case-stat__value"><span data-count-to="12.4" data-decimals="1">0</span>%</span>
+      <span class="case-stat__label">Clicked from Ramsey content into Ask Ramsey</span>
+    </div>
+    <div class="case-stat">
+      <span class="case-stat__value"><span data-count-to="68">0</span>%</span>
+      <span class="case-stat__label">Started a conversation after landing</span>
+    </div>
+    <div class="case-stat">
+      <span class="case-stat__value"><span data-count-to="57">0</span>%</span>
+      <span class="case-stat__label">Continued beyond their first question</span>
+    </div>
+    <div class="case-stat">
+      <span class="case-stat__value"><span data-count-to="27">0</span>%</span>
+      <span class="case-stat__label">Returned within 30 days</span>
+    </div>
+  </div>
+
+  <div class="case-copy reveal">
+    <p>We paired behavioral data with user interviews and usability testing to understand not just whether people used Ask Ramsey, but whether they trusted the experience, understood the guidance, and saw enough value to use it again.</p>
+  </div>
+
+  <div class="case-belief reveal">
+    <p>Together, those signals gave leadership confidence that the opportunity was real.</p>
+    <cite>The team moved forward with greater investment and additional resources to continue building Ask Ramsey.</cite>
+  </div>
+
+  <!-- One year later: the outcome, well past the original viability test. -->
+  <div class="case-later reveal">
+    <span class="case-statement__tag">One year later</span>
+    <p class="case-later__lead">What started as a viability test has grown into a meaningful part of Ramsey's ecosystem.</p>
+  </div>
+
+  <div class="case-stats case-stats--two reveal" id="laterStats">
+    <div class="case-stat">
+      <span class="case-stat__value"><span data-count-to="3000">0</span>+</span>
+      <span class="case-stat__label">Daily chat sessions</span>
+    </div>
+    <div class="case-stat">
+      <span class="case-stat__value">$<span data-count-to="500">0</span>K+</span>
+      <span class="case-stat__label">Monthly revenue</span>
+    </div>
+  </div>
+
+  <div class="case-highlight case-highlight--closing reveal">
+    <p class="case-highlight__quote">The early experiment did more than validate an interface. It helped prove that users were willing to build a new kind of relationship with Ramsey through AI, and gave the business confidence to keep investing in the product.</p>
+  </div>
+
+  <!-- 4. PROCESS -->
+  <section class="case-statement case-statement--process reveal" id="process">
+    <span class="case-statement__tag">My process</span>
+    <h2>A continuous loop, not a linear handoff</h2>
+  </section>
+
+  <div class="case-copy reveal">
+    <p>I focused on turning the vision into something we could learn from. I led much of the discovery and research, helped shape product direction, defined conversational behaviors, and partnered with PM and engineering to prototype, test, and iterate on the AI experience. Our design lead drove the broader brand, design system, and experience vision, while we collaborated closely on strategy and key product decisions.</p>
+  </div>
+
+  <!-- The loop, at a glance. Not a double diamond, because the work
+       wasn't linear: it cycled back into itself as the model's real
+       outputs kept reshaping what "done" meant. -->
+  <div class="case-journey-flow case-journey-flow--tight reveal" aria-hidden="true">
+    <span class="case-journey-flow__node">Frame the risk</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Understand users</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Define AI behavior</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Test thin slices</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Observe</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Iterate</span>
+    <span class="case-journey-flow__arrow case-journey-flow__arrow--loop" title="Loops back to Frame the risk">↺</span>
+  </div>
+
+  <p class="case-copy case-copy--tight reveal">Because the product was non-deterministic, our process wasn't design once and hand off. It was a continuous loop of shaping behavior, observing real outputs, and refining the system.</p>
+
+  <!-- Progressive disclosure: each step's full story stays collapsed
+       until asked for, so the loop above reads first, at a glance. -->
+  <div class="case-accordion reveal" id="processAccordion">
+    <div class="case-accordion__item">
+      <button class="case-accordion__trigger" type="button" aria-expanded="false">
+        <span class="case-accordion__index">01</span>
+        <span class="case-accordion__label">Frame the unknowns</span>
+        <span class="case-accordion__icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-accordion__panel">
+        <p>I worked with PM and the team to turn a broad idea, &ldquo;What if Ramsey had an AI experience?&rdquo;, into the questions that could make or break the product: Would people want it? Trust it? Leave third-party platforms for it? And could an LLM deliver guidance that felt distinctly Ramsey?</p>
+      </div>
+    </div>
+    <div class="case-accordion__item">
+      <button class="case-accordion__trigger" type="button" aria-expanded="false">
+        <span class="case-accordion__index">02</span>
+        <span class="case-accordion__label">Understand the user</span>
+        <span class="case-accordion__icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-accordion__panel">
+        <p>Through interviews, journey mapping, surveys, and existing behavior, I dug into what happened after someone consumed Ramsey content but still had a question. Those insights helped us define where AI could meaningfully improve the experience instead of simply adding chat for the sake of AI.</p>
+      </div>
+    </div>
+    <div class="case-accordion__item">
+      <button class="case-accordion__trigger" type="button" aria-expanded="false">
+        <span class="case-accordion__index">03</span>
+        <span class="case-accordion__label">Define the experience behavior</span>
+        <span class="case-accordion__icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-accordion__panel">
+        <p>Rather than jumping straight into screens, I mapped how conversations should work: what context the AI needed, when it should clarify, how it should respond, and what made an answer feel helpful and Ramsey-aligned.</p>
+      </div>
+    </div>
+    <div class="case-accordion__item">
+      <button class="case-accordion__trigger" type="button" aria-expanded="false">
+        <span class="case-accordion__index">04</span>
+        <span class="case-accordion__label">Experiment in thin slices</span>
+        <span class="case-accordion__icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-accordion__panel">
+        <p>We worked more like a startup than a traditional feature team. We prototyped conversations, tested model outputs, ran user tests, and launched small experiments, including driving real YouTube viewers into Ask Ramsey, before committing significant resources.</p>
+      </div>
+    </div>
+    <div class="case-accordion__item">
+      <button class="case-accordion__trigger" type="button" aria-expanded="false">
+        <span class="case-accordion__index">05</span>
+        <span class="case-accordion__label">Learn from real conversations</span>
+        <span class="case-accordion__icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-accordion__panel">
+        <p>After launch, I combined analytics, interviews, usability testing, and actual chat transcripts to identify where the experience succeeded or broke down.</p>
+      </div>
+    </div>
+    <div class="case-accordion__item">
+      <button class="case-accordion__trigger" type="button" aria-expanded="false">
+        <span class="case-accordion__index">06</span>
+        <span class="case-accordion__label">Refine with engineering</span>
+        <span class="case-accordion__icon" aria-hidden="true"></span>
+      </button>
+      <div class="case-accordion__panel">
+        <p>Those learnings fed directly back into prompts, context gathering, product logic, interaction patterns, and the interface. Then we tested again.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. COLLABORATION -->
+  <section class="case-statement case-statement--collab reveal" id="collaboration">
+    <span class="case-statement__tag">Collaboration</span>
+    <h2>Inside the trio, not downstream of it</h2>
+  </section>
+
+  <div class="case-collab reveal">
+    <div class="case-collab__card">
+      <span class="case-collab__role">Design lead</span>
+      <span class="case-collab__focus">Vision + experience</span>
+      <p>I partnered closely with our design lead to translate Ramsey's established brand and coaching philosophy into a new AI experience. He drove the broader experience vision, brand expression, and design system, while I brought user research, behavioral insights, conversation exploration, and experimentation into that vision. We regularly worked through product direction and key experience decisions together.</p>
+    </div>
+    <div class="case-collab__card">
+      <span class="case-collab__role">Product</span>
+      <span class="case-collab__focus">Outcomes + bets</span>
+      <p>My PM and I worked upstream together. Rather than receiving feature requirements, we would start with the product or business outcome, identify the riskiest assumptions, and decide what we needed to learn next.</p>
+      <p>Research and behavioral data often influenced what entered the roadmap. A user problem might turn into a hypothesis, then an experiment, and only become a feature once we had enough evidence.</p>
+    </div>
+    <div class="case-collab__card case-collab__card--featured">
+      <span class="case-collab__badge">Where it mattered most</span>
+      <span class="case-collab__role">Engineering</span>
+      <span class="case-collab__focus">Behavior + feasibility</span>
+      <p>With AI, engineering became part of my design process much earlier than a traditional handoff. I partnered directly with engineers to understand what the LLM was capable of, review real outputs, and diagnose why conversations were failing.</p>
+      <p>We would work through questions like: <em>Is this an interface problem, a prompt problem, missing context, retrieval, product logic, or a limitation of the model?</em></p>
+      <p>I defined the desired user behavior and experience; engineers helped expose the technical levers available to create it. Together, we iterated on prompts, context gathering, guardrails, conversation logic, and UI until the behavior matched the experience we were trying to create.</p>
+    </div>
+  </div>
+
+  <div class="case-highlight case-highlight--seniority reveal">
+    <p class="case-highlight__quote">My role wasn't to design screens around an LLM. It was to help the team determine what the AI should do, why users would value it, and how we could know when it was working.</p>
+  </div>
+
+  <div class="case-connect reveal">
+    <p class="case-connect__lead">Want to learn more about this project, or have questions about how we approached it?</p>
+    <a href="#contact" class="case-hero__cta case-connect__cta">Let's connect <span aria-hidden="true">→</span></a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="contact" id="contact">
+  <h2 class="contact__headline">Let's connect, I'm only<br>one click away</h2>
+  <div class="contact__actions">
+    <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
+    <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume</a>
+  </div>
+  <div class="contact__meta">
+    <span>Open to full-time roles, contract work, and collaborations.</span>
+    <span>© 2026 Brandon Ferguson. Built by hand.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script src="script.js"></script>
+<script>
+  // Scroll-linked reveal: elements with .reveal fade + rise into view and
+  // fade back out as they leave, both directions.
+  function initReveal() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!els.length) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var parents = [];
+    els.forEach(function (el) {
+      var p = el.parentElement;
+      var idx = parents.indexOf(p);
+      if (idx === -1) { parents.push(p); idx = parents.length - 1; }
+      var siblingIndex = Array.prototype.indexOf.call(p.children, el);
+      el.style.transitionDelay = Math.min(siblingIndex * 70, 280) + 'ms';
+    });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.12, rootMargin: '-8% 0px -8% 0px' });
+    els.forEach(function (el) { observer.observe(el); });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initReveal();
+  });
+</script>
+<script>
+  // Maria's journey timeline: a spine-fill line that tracks scroll progress
+  // through the timeline (0% as it enters view, 100% once its last step has
+  // scrolled past), layered under the per-step .reveal fade-ins above. Kept
+  // separate and subtle, no gating, so the story just plays as you scroll.
+  (function () {
+    var timeline = document.getElementById('mariaTimeline');
+    var fill = document.getElementById('mariaSpineFill');
+    if (!timeline || !fill) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fill.style.height = '100%';
+      return;
+    }
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var rect = timeline.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var start = vh * 0.75;
+      var total = rect.height + vh * 0.4;
+      var progress = (start - rect.top) / total;
+      progress = Math.max(0, Math.min(1, progress));
+      fill.style.height = (progress * 100) + '%';
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+</script>
+<script>
+  // Results stat count-up: each [data-count-to] counts from 0 to its
+  // target once its .case-stats container scrolls into view, subtle and
+  // one-shot, so the numbers read as a result landing rather than a loop.
+  (function () {
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.case-stats'));
+    if (!groups.length) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function countUp(group) {
+      var values = Array.prototype.slice.call(group.querySelectorAll('[data-count-to]'));
+      values.forEach(function (el) {
+        var target = parseFloat(el.getAttribute('data-count-to')) || 0;
+        var decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
+        if (reduced) { el.textContent = target.toFixed(decimals); return; }
+        var start = performance.now();
+        var duration = 1000 + Math.random() * 300;
+        function tick(now) {
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { countUp(entry.target); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.4 });
+      groups.forEach(function (group) { io.observe(group); });
+    } else {
+      groups.forEach(countUp);
+    }
+  })();
+</script>
+<script>
+  // Process accordion: progressive disclosure for the six loop steps.
+  // Each panel toggles independently (not exclusive), height driven by
+  // its own scrollHeight so the transition works for uneven paragraph
+  // lengths without a hardcoded max-height.
+  (function () {
+    var accordion = document.getElementById('processAccordion');
+    if (!accordion) return;
+
+    var items = Array.prototype.slice.call(accordion.querySelectorAll('.case-accordion__item'));
+    items.forEach(function (item) {
+      var trigger = item.querySelector('.case-accordion__trigger');
+      var panel = item.querySelector('.case-accordion__panel');
+
+      trigger.addEventListener('click', function () {
+        var isOpen = item.classList.contains('is-open');
+        if (isOpen) {
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          requestAnimationFrame(function () { panel.style.maxHeight = '0px'; });
+          item.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        } else {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+
+      panel.addEventListener('transitionend', function () {
+        if (item.classList.contains('is-open')) panel.style.maxHeight = 'none';
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      items.forEach(function (item) {
+        if (!item.classList.contains('is-open')) return;
+        var panel = item.querySelector('.case-accordion__panel');
+        panel.style.maxHeight = 'none';
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      });
+    });
+  })();
+</script>
+<script src="voice-mode.js" defer></script>
+<script>
+  // Voice Mode narration.
+  var narrationSegments = [
+    { id: 'overview', title: 'Overview', sectionAnchor: '#overview', text: "Millions trusted Ramsey. Then left when they needed help. After a year of discovery, we had enough signal to stop exploring the opportunity and start defining what a first-party Ramsey experience could become.", audioSrc: null },
+    { id: 'context', title: 'About Ramsey Solutions', sectionAnchor: '#context', text: "Ramsey Solutions is a $200 million-plus personal finance and media company helping millions of people take control of their money through education, digital products, content, and coaching.", audioSrc: null },
+    { id: 'problem', title: 'Problem', sectionAnchor: '#problem', text: "Ramsey content built trust, but users still had questions specific to their own lives and had to search elsewhere for answers. Meet Maria: 34, a single mom of two, earning $58,000 a year, with $9,000 in credit card debt and $600 in savings. She isn't irresponsible, she just has almost no margin. Then her car needs a $1,700 repair. She searches Google and YouTube and gets contradictory advice. She turns to Reddit and Facebook groups and gets judged instead of helped. She tries to piece together a plan across six different tradeoffs and ends up overwhelmed. In the end she puts the repair on her credit card and tells herself she'll figure it out next month. She started with one simple question and ended with more information, more opinions, more anxiety, and more debt, but still no clear next step. Ramsey never learns who she is or gets the chance to help. Maria didn't need more financial content, she needed someone to understand her situation and help her confidently take the next step.", audioSrc: null },
+    { id: 'solution', title: 'Solution', sectionAnchor: '#solution', text: "So what if Maria could ask Ramsey directly? We created Ask Ramsey, a free AI-powered financial guidance experience that lets users bring their real situation, ask personal questions, and receive conversational guidance grounded in Ramsey principles. Instead of searching across YouTube, Google, Reddit, and Facebook, Maria could now ask, add context, get personalized guidance, and keep the conversation going, all in one trusted place.", audioSrc: null },
+    { id: 'results', title: 'Results', sectionAnchor: '#results', text: "We proved users were willing to leave third-party content and try AI-powered financial guidance from Ramsey. Our v1 test dropped a simple CTA link into Ramsey YouTube video descriptions, driving a smaller sample group into Ask Ramsey. 12.4% of people clicked from Ramsey content into Ask Ramsey, 68% started a conversation after landing, 57% continued beyond their first question, and 27% returned within 30 days. We paired that behavioral data with user interviews and usability testing to understand not just whether people used Ask Ramsey, but whether they trusted it, understood the guidance, and saw enough value to come back. Together, those signals gave leadership confidence that the opportunity was real, and the team moved forward with greater investment. One year later, what started as a viability test has grown into a meaningful part of Ramsey's ecosystem: over 3,000 daily chat sessions and more than $500,000 in monthly revenue. The early experiment did more than validate an interface, it helped prove that users were willing to build a new kind of relationship with Ramsey through AI.", audioSrc: null },
+    { id: 'process', title: 'My process', sectionAnchor: '#process', text: "I focused on turning the vision into something we could learn from, leading much of the discovery and research, shaping product direction, defining conversational behaviors, and partnering with PM and engineering to prototype, test, and iterate. Because the product was non-deterministic, our process wasn't design once and hand off, it was a continuous loop: frame the risk, understand users, define AI behavior, test thin slices, observe, and iterate, feeding straight back into framing the next risk.", audioSrc: null },
+    { id: 'collaboration', title: 'Collaboration', sectionAnchor: '#collaboration', text: "I was operating inside the trio, not receiving requirements from it. Our design lead drove the broader experience vision and design system while I brought research, behavioral insight, and experimentation into it. My PM and I worked upstream from outcomes and risky assumptions rather than a fixed roadmap. And with engineering, AI moved that partnership earlier than a normal handoff, we worked through prompts, context, retrieval, and product logic together to figure out why conversations were failing and fix them. My role wasn't to design screens around an LLM, it was to help the team determine what the AI should do, why users would value it, and how we'd know it was working.", audioSrc: null }
+  ];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    VoiceMode.init({
+      segments: narrationSegments,
+      trigger: '#voiceModeTrigger'
+    });
+  });
+</script>
+</body>
+</html>

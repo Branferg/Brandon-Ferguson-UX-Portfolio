@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChelIntel, Case Study, Brandon Ferguson</title>
+<meta name="description" content="ChelIntel turns an NHL EASHL lobby screenshot into player intelligence: how an unreliable OCR pipeline became a system players trust in the 30 seconds before a match starts.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bricolage+Grotesque:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chelintel.css">
+</head>
+<body>
+
+<div class="bg-noise" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav__pill">
+    <a href="index.html#home" class="nav__link">Home</a>
+    <a href="index.html#work" class="nav__link is-active">Work</a>
+    <a href="index.html#about" class="nav__link">About</a>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+  </div>
+  <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+    <span>Menu</span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#work">Work</a>
+  <a href="index.html#about">About</a>
+  <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
+</div>
+
+<main class="case">
+
+  <!-- HERO -->
+  <section class="case-hero" id="overview">
+    <a href="index.html#work" class="case-back">← Back to work</a>
+    <h1 class="case-title">Know who you're playing with before the puck drops</h1>
+    <p class="case-sub">ChelIntel turns an NHL EASHL lobby screenshot into player intelligence, helping players quickly decide whether teammates and opponents are a good skill match.</p>
+
+    <div class="ci-hero-meta reveal">
+      <span class="ci-hero-meta__item"><b>Role:</b> Product Designer / Builder</span>
+      <span class="ci-hero-meta__item"><b>Stage:</b> 0→1 side project</span>
+      <span class="ci-hero-meta__item"><b>Focus:</b> UX, OCR, API integration, technical prototyping</span>
+    </div>
+
+    <a href="#contact" class="case-hero__cta reveal">Want to hear how the recognition pipeline actually works? Let's connect. <span aria-hidden="true">→</span></a>
+
+    <!-- Hero visual: the live scan-to-results demo, run in its own
+         document (own fonts/animation loop) and shown large, full
+         width, as the case study's hero image. -->
+    <div class="case-hero-scan reveal">
+      <iframe class="case-hero-scan__frame" src="assets/chelintel-lobby-scan.html" title="ChelIntel lobby scan demo: scanning a lobby screenshot, then revealing plus/minus stat cards for every player" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- 1. THE PROBLEM -->
+  <section class="case-statement case-statement--problem reveal" id="problem">
+    <span class="case-statement__tag">The problem</span>
+    <h2>We were entering games without knowing who we were playing with or against</h2>
+    <p>My friends and I played EASHL regularly, and we kept running into the same problem. If we needed a random teammate, we had no quick way to know whether they were around our skill level. And when we matched against another club, we often had no idea whether they were significantly better, worse, or roughly even.</p>
+    <p>That mattered because lower-skill matchups were less valuable for progression. We wanted to spend our limited play time competing with and against players at a similar or higher skill level.</p>
+  </section>
+
+  <p class="ci-routine reveal">The existing workaround</p>
+  <div class="case-copy reveal" style="margin-bottom:28px;">
+    <p>Player lookup tools already existed, but they required searching for players one at a time. That was too slow.</p>
+  </div>
+
+  <div class="ci-bigstat reveal">
+    <span class="ci-bigstat__value">~30 seconds</span>
+    <span class="ci-bigstat__label">to decide whether a lobby was worth playing, before the game started</span>
+  </div>
+
+  <div class="case-journey-flow reveal">
+    <span class="case-journey-flow__node">Enter lobby</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Read gamertags</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Manually search players</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Compare stats</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--end">Time runs out</span>
+  </div>
+
+  <!-- 2. THE OPPORTUNITY -->
+  <div class="case-belief reveal">
+    <p>What if the lobby itself could tell us who we were about to play?</p>
+    <cite>The opportunity</cite>
+  </div>
+
+  <div class="case-copy reveal">
+    <p>Instead of searching for each player one by one: take a picture of the lobby → detect the gamertags → pull player data → show skill signals instantly. For the first version, I focused on plus/minus rating as the fastest way to get a read on player skill.</p>
+  </div>
+
+  <p class="ci-routine reveal">Product outcome</p>
+  <div class="case-copy reveal" style="margin-bottom:28px;">
+    <p>Help players make a faster, more informed decision about whether a lobby is worth playing.</p>
+  </div>
+
+  <div class="case-decision reveal">
+    <div class="case-decision__row">
+      <span class="case-decision__label">Before</span>
+      <p>Lobby → manual lookup → maybe enough time</p>
+    </div>
+    <div class="case-decision__row case-decision__row--changed">
+      <span class="case-decision__label">After</span>
+      <p>Lobby photo → ChelIntel → player ratings</p>
+    </div>
+  </div>
+
+  <!-- 3. THE SOLUTION -->
+  <section class="case-statement case-statement--solution reveal" id="solution">
+    <span class="case-statement__tag">The solution</span>
+    <h2>A lobby scanner for instant player intelligence</h2>
+    <p>The experience was intentionally simple. The core loop became: Snap → Analyze → Compare → Play.</p>
+  </section>
+
+  <div class="case-system reveal">
+    <div class="case-system__grid case-system__grid--4">
+      <div class="case-card">
+        <span class="case-card__tag">1. Scan</span>
+        <h3>Take a picture</h3>
+        <p>Open ChelIntel and take a picture of the lobby.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-card__tag">2. Analyze</span>
+        <h3>Detect gamertags</h3>
+        <p>ChelIntel uses OCR to detect the gamertags in the image.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-card__tag">3. Match</span>
+        <h3>Check the data</h3>
+        <p>The detected names are checked against player data from the API.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-card__tag">4. Decide</span>
+        <h3>Judge the lobby</h3>
+        <p>ChelIntel returns the players and their plus/minus ratings so you can quickly judge the quality of the lobby.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product walkthrough: the two real ChelIntel screens, recreated
+       live in the site's device chrome and matched to the actual
+       app's colors, since these run as markup rather than static
+       screenshots. -->
+  <div class="ci-devices reveal">
+    <figure>
+      <div class="device-browser">
+        <div class="device-browser__bar">
+          <span class="device-browser__dot"></span>
+          <span class="device-browser__dot"></span>
+          <span class="device-browser__dot"></span>
+        </div>
+        <div class="ci-scr ci-scr--desktop">
+          <div class="ci-scr__side">
+            <div class="ci-scr__brand"><img src="assets/chelintel-logo.svg" alt="" aria-hidden="true">CHEL <b>INTEL</b></div>
+            <div class="ci-scr__nav">
+              <span class="ci-scr__nav-item is-active">◎&nbsp; New Scan</span>
+              <span class="ci-scr__nav-item">◇&nbsp; Player Lookup</span>
+            </div>
+            <div class="ci-scr__recents"><b>RECENT LOOKUPS</b>No lookups yet this session.</div>
+          </div>
+          <div class="ci-scr__main">
+            <div class="ci-scr__crumb"><b>NEW SCAN</b> &nbsp;·&nbsp; Pick a way to scan the lobby</div>
+            <div class="ci-scr__h1">How do you want to scan?</div>
+            <div class="ci-scr__sub">Pick one, you can always come back and change it.</div>
+            <div class="ci-scr__toggle"><span class="is-on">3s</span><span>6s</span></div>
+            <div class="ci-scr__methods">
+              <div class="ci-scr__method">
+                <span class="ci-scr__method-icon">📷</span>
+                <h4>Take a photo</h4>
+                <p>Point your camera at the lobby screen and capture it.</p>
+              </div>
+              <div class="ci-scr__method">
+                <span class="ci-scr__method-icon">⇧</span>
+                <h4>Upload screenshot</h4>
+                <p>Drop in an image you already took.</p>
+              </div>
+              <div class="ci-scr__method">
+                <span class="ci-scr__method-icon">T</span>
+                <h4>Type gamertags</h4>
+                <p>Fastest if you already know the names.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><strong>Pick a method.</strong> Camera, an existing screenshot, or typed names, whatever's fastest in the moment.</figcaption>
+    </figure>
+    <figure>
+      <div class="device-phone">
+        <span class="device-phone__notch"></span>
+        <div class="ci-scr ci-scr--mobile">
+          <div class="ci-scr__topbar">
+            <span class="ci-scr__menu"><span></span></span>
+            <h2>NEW SCAN</h2>
+          </div>
+          <div class="ci-scr__back">‹ Change method</div>
+          <div class="ci-scr__cam">
+            <div class="ci-scr__cam-preview">
+              <span class="ci-scr__cam-ring">📷</span>
+            </div>
+            <div class="ci-scr__cam-status"><span>LIVE</span><span>AWAITING CAPTURE</span></div>
+            <p>Uses your device camera. Nothing leaves your browser until you scan.</p>
+            <span class="ci-scr__btn-outline">Start camera</span>
+          </div>
+          <div class="ci-scr__btn-solid">🔍 Get intel</div>
+        </div>
+      </div>
+      <figcaption><strong>Scan.</strong> Nothing uploads until you tap Get Intel, then ChelIntel goes to work.</figcaption>
+    </figure>
+  </div>
+
+  <!-- 4. THE HARD PART -->
+  <section class="case-statement case-statement--problem reveal" id="hard-part">
+    <span class="case-statement__tag">The hard part</span>
+    <h2>The UX was simple. Reading the lobby reliably was not.</h2>
+    <p>The biggest challenge was OCR. Lobby screenshots were not clean documents. Users might:</p>
+  </section>
+
+  <ul class="case-list case-list--tight reveal">
+    <li>Take a picture of a TV</li>
+    <li>Upload a compressed screenshot</li>
+    <li>Have glare or blur</li>
+    <li>Capture the screen at an angle</li>
+    <li>Use different resolutions</li>
+    <li>Have gamertags with numbers, symbols, or unusual capitalization</li>
+  </ul>
+
+  <div class="case-copy reveal">
+    <p>And with gamertags, one wrong character could mean an entirely different player.</p>
+  </div>
+
+  <div class="ci-spark reveal">
+    <span class="ci-spark__before">J0SHx13</span>
+    <span class="ci-spark__arrow">→</span>
+    <span class="ci-spark__after">JOSHxl3</span>
+  </div>
+  <div class="case-copy reveal" style="margin-bottom:40px;">
+    <p>A single OCR mistake could break the entire result.</p>
+  </div>
+
+  <!-- OCR detection example: a real lobby, recreated, with a bounding
+       box around the one gamertag that's actually being read. -->
+  <div class="ci-lobby ci-lobby--boxed reveal">
+    <div class="ci-lobby__row" style="--rowc:#3a1414; --crestbg:#7a1f1f;">
+      <span class="ci-lobby__pos">C</span>
+      <span class="ci-lobby__crest">🎲</span>
+      <div class="ci-lobby__id"><span class="ci-lobby__tag">Boydon31</span><span class="ci-lobby__name">Michael Merman</span></div>
+      <span class="ci-lobby__plat">🎮</span>
+    </div>
+    <div class="ci-lobby__row" style="--rowc:#1a2436; --crestbg:#3a4a63;">
+      <span class="ci-lobby__pos">W</span>
+      <span class="ci-lobby__crest">👑</span>
+      <div class="ci-lobby__id"><span class="ci-lobby__tag">PyrexPaper</span><span class="ci-lobby__name">Big Meech</span></div>
+      <span class="ci-lobby__plat">◆</span>
+      <span class="ci-lobby__bbox" aria-hidden="true"></span>
+    </div>
+    <div class="ci-lobby__row" style="--rowc:#0d2436; --crestbg:#0f4d78;">
+      <span class="ci-lobby__pos">D</span>
+      <span class="ci-lobby__crest">🏒</span>
+      <div class="ci-lobby__id"><span class="ci-lobby__tag">BranFerg17</span><span class="ci-lobby__name">QB One</span></div>
+      <span class="ci-lobby__plat">◆</span>
+    </div>
+  </div>
+
+  <p class="ci-routine reveal">Characters OCR confuses most</p>
+  <div class="ci-chips ci-charpairs reveal" style="margin-top:8px;">
+    <span>O ↔ 0</span>
+    <span>I ↔ l ↔ 1</span>
+    <span>x ↔ ×</span>
+  </div>
+
+  <!-- 5. IMPROVING RECOGNITION -->
+  <section class="case-statement case-statement--process reveal" id="recognition">
+    <span class="case-statement__tag">Improving recognition</span>
+    <h2>I stopped treating OCR as the final answer</h2>
+    <p>The first instinct was Image → OCR → player. But OCR alone was not reliable enough, so I changed the system to generate likely variations and validate them against real player records instead of expecting OCR to be perfect.</p>
+  </section>
+
+  <div class="case-journey-flow case-journey-flow--tight reveal">
+    <span class="case-journey-flow__tag">Before</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">Image</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">OCR</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">Player</span>
+  </div>
+  <div class="case-journey-flow reveal">
+    <span class="case-journey-flow__tag case-journey-flow__tag--good">After</span>
+    <span class="case-journey-flow__node">Image</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">OCR</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Possible names</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">API validation</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--end case-journey-flow__node--good">Best match</span>
+  </div>
+
+  <div class="case-journey-flow reveal">
+    <span class="case-journey-flow__node">J0SHxl3</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">J0SHx13, JOSHx13, J0SHxl3</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">API validation</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--end case-journey-flow__node--good">J0SHx13 ✓</span>
+  </div>
+
+  <!-- 6. DESIGNING FOR IMPERFECT INPUTS -->
+  <section class="case-statement reveal" id="imperfect-inputs">
+    <span class="case-statement__tag">Designing for imperfect inputs</span>
+    <h2>The product had to work with the screenshots people actually took</h2>
+    <p>I tested the recognition pipeline against real lobby images rather than ideal inputs.</p>
+  </section>
+
+  <ul class="case-list case-list--tight reveal">
+    <li>Cropping</li>
+    <li>Upscaling</li>
+    <li>Padding</li>
+    <li>Contrast changes</li>
+    <li>Alternate OCR approaches</li>
+    <li>Candidate ranking</li>
+    <li>Fallback logic</li>
+  </ul>
+
+  <div class="ci-crop-strip reveal">
+    <div class="ci-crop-frame ci-crop-frame--1">
+      <div class="ci-crop-frame__box"><span>J0SHx13</span></div>
+      <span class="ci-crop-frame__label">Original</span>
+    </div>
+    <span class="ci-crop-arrow">→</span>
+    <div class="ci-crop-frame ci-crop-frame--2">
+      <div class="ci-crop-frame__box"><span>J0SHx13</span></div>
+      <span class="ci-crop-frame__label">Crop</span>
+    </div>
+    <span class="ci-crop-arrow">→</span>
+    <div class="ci-crop-frame ci-crop-frame--3">
+      <div class="ci-crop-frame__box"><span>J0SHx13</span></div>
+      <span class="ci-crop-frame__label">Enhanced</span>
+    </div>
+    <span class="ci-crop-arrow">→</span>
+    <div class="ci-crop-frame ci-crop-frame--4">
+      <div class="ci-crop-frame__box"><span>J0SHx13</span></div>
+      <span class="ci-crop-frame__label">Recognized</span>
+    </div>
+  </div>
+
+  <div class="case-copy reveal">
+    <p>The goal wasn't to teach users how to take the perfect screenshot. It was to make ChelIntel forgiving enough to work with normal behavior.</p>
+  </div>
+
+  <!-- 7. DESIGNING FOR FAILURE -->
+  <section class="case-statement reveal" id="failure">
+    <span class="case-statement__tag">Designing for failure</span>
+    <h2>When the system wasn't sure, the user needed a fast way to recover</h2>
+    <p>Because recognition could never be perfect, the UX needed to acknowledge uncertainty instead of pretending every result was correct.</p>
+  </section>
+
+  <div class="ci-chips reveal">
+    <span>Confident match</span>
+    <span>Possible matches</span>
+    <span>No match found</span>
+    <span>Manually edit gamertag</span>
+    <span>Retry scan</span>
+    <span>Thumbs up / down on recognition</span>
+  </div>
+
+  <div class="case-belief reveal">
+    <p>Automate everything possible, but make correction fast when automation fails.</p>
+    <cite>Design principle</cite>
+  </div>
+
+  <!-- 8. OUTCOME -->
+  <section class="case-statement case-statement--impact reveal" id="outcome">
+    <span class="case-statement__tag">Outcome</span>
+    <h2>From a 30-second lookup problem to a one-scan workflow</h2>
+    <p>The product made it possible to identify an entire lobby at once and quickly see whether the players were at the skill level we wanted to play with or against.</p>
+  </section>
+
+  <div class="case-journey-flow case-journey-flow--tight reveal">
+    <span class="case-journey-flow__tag">Before</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">Read</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">Search</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">Compare</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--muted">Repeat</span>
+  </div>
+  <div class="case-journey-flow reveal">
+    <span class="case-journey-flow__tag case-journey-flow__tag--good">After</span>
+    <span class="case-journey-flow__node">Scan</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node">Analyze</span>
+    <span class="case-journey-flow__arrow">→</span>
+    <span class="case-journey-flow__node case-journey-flow__node--end case-journey-flow__node--good">Decide</span>
+  </div>
+
+  <div class="case-stats reveal">
+    <div class="case-stat">
+      <span class="case-stat__value" style="font-size:clamp(15px,2vw,18px);">Full detection</span>
+      <span class="case-stat__label">Every gamertag detected across the combined fixture set</span>
+    </div>
+    <div class="case-stat">
+      <span class="case-stat__value" style="font-size:clamp(15px,2vw,18px);">Resilient resolution</span>
+      <span class="case-stat__label">Candidate generation + API validation recovers from OCR errors</span>
+    </div>
+    <div class="case-stat">
+      <span class="case-stat__value" style="font-size:clamp(15px,2vw,18px);">Fast recovery</span>
+      <span class="case-stat__label">Manual correction whenever automation isn't confident</span>
+    </div>
+  </div>
+
+  <!-- 9. WHAT I LEARNED -->
+  <section class="case-statement case-statement--closing reveal" id="closing">
+    <span class="case-statement__tag">What I learned</span>
+    <h2>Sometimes the best UX improvement happens underneath the interface</h2>
+    <p>The interface was not the hardest part of ChelIntel. The real design challenge was making an uncertain technical system feel fast and dependable enough for a real-time decision.</p>
+  </section>
+
+  <div class="case-decision reveal">
+    <div class="case-decision__row">
+      <span class="case-decision__label">Before</span>
+      <p>&ldquo;Make OCR perfect.&rdquo;</p>
+    </div>
+    <div class="case-decision__row case-decision__row--changed">
+      <span class="case-decision__label">After</span>
+      <p>&ldquo;Design a system that can succeed even when OCR is imperfect.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="case-highlight case-highlight--closing reveal">
+    <p class="case-highlight__quote">That meant combining OCR, candidate generation, API validation, ranking, and user correction into one experience.</p>
+  </div>
+
+  <div class="case-connect reveal">
+    <p class="case-connect__lead">Want to learn more about this project, or have questions about how I approached it?</p>
+    <a href="#contact" class="case-hero__cta case-connect__cta">Let's connect <span aria-hidden="true">→</span></a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="contact" id="contact">
+  <h2 class="contact__headline">Let's connect, I'm only<br>one click away</h2>
+  <div class="contact__actions">
+    <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
+    <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume</a>
+  </div>
+  <div class="contact__meta">
+    <span>Open to full-time roles, contract work, and collaborations.</span>
+    <span>© 2026 Brandon Ferguson. Built by hand.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script src="script.js"></script>
+<script>
+  // Scroll-linked reveal: elements with .reveal fade + rise into view and
+  // fade back out as they leave, both directions.
+  function initReveal() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!els.length) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var parents = [];
+    els.forEach(function (el) {
+      var p = el.parentElement;
+      var idx = parents.indexOf(p);
+      if (idx === -1) { parents.push(p); idx = parents.length - 1; }
+      var siblingIndex = Array.prototype.indexOf.call(p.children, el);
+      el.style.transitionDelay = Math.min(siblingIndex * 70, 280) + 'ms';
+    });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.12, rootMargin: '-8% 0px -8% 0px' });
+    els.forEach(function (el) { observer.observe(el); });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initReveal();
+  });
+</script>
+</body>
+</html>

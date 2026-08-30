@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Title, Case Study, Brandon Ferguson</title>
+<meta name="description" content="Placeholder case study. Swap in real project details.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bricolage+Grotesque:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="voice-mode.css">
+<style>
+  /* Voice Mode tokens, matched to this site's black and white palette with a
+     navy and amber narration accent so the control bar reads as a distinct,
+     purposeful layer rather than part of the page chrome. */
+  :root {
+    --vm-navy: #17233f;
+    --vm-amber: #ffb648;
+    --vm-ink: #0b0f1a;
+    --vm-paper: #f5f3ee;
+    --vm-font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+    --vm-font-body: 'Inter', sans-serif;
+  }
+  .case-hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-noise" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav__pill">
+    <a href="index.html#home" class="nav__link">Home</a>
+    <a href="index.html#work" class="nav__link is-active">Work</a>
+    <a href="index.html#about" class="nav__link">About</a>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+  </div>
+  <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+    <span>Menu</span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#work">Work</a>
+  <a href="index.html#about">About</a>
+  <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
+</div>
+
+<main class="case">
+
+  <!-- CASE HERO -->
+  <section class="case-hero" id="overview">
+    <a href="index.html#work" class="case-back">← Back to work</a>
+    <span class="case-eyebrow">Brandon Ferguson</span>
+    <span class="case-date">0000 to 0000</span>
+    <h1 class="case-title">A short, bold sentence describing the outcome and impact of this project goes here</h1>
+    <div class="case-hero__actions">
+      <a href="#" class="case-live">See it live on <span>placeholder-url.com</span></a>
+      <button id="voiceModeTrigger" class="vm-trigger" type="button" aria-label="Listen to this case study, starts a narrated walkthrough">
+        <span class="vm-trigger__orb" aria-hidden="true">
+          <span class="vm-trigger__ring"></span>
+          <span class="vm-trigger__ring vm-trigger__ring--2"></span>
+          <span class="vm-trigger__bars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span class="vm-trigger__play"></span>
+        </span>
+        <span class="vm-trigger__text">
+          <span class="vm-trigger__eyebrow">Voice mode</span>
+          <span class="vm-trigger__title">Listen to this case study</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="case-roles" id="roles">
+    <div class="case-role">
+      <h3>Accountable &amp; responsible</h3>
+      <p>Placeholder description of the parts of the project you owned end to end, strategy, direction, and the team you led or partnered with closely.</p>
+    </div>
+    <div class="case-role">
+      <h3>Consulted &amp; informed</h3>
+      <p>Placeholder description of the broader stakeholders, product, engineering, research, or leadership you aligned with to ship the work.</p>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="case-statement" id="problem">
+    <h2>A bold statement naming the core problem this project needed to solve</h2>
+    <p>A shorter supporting sentence that reframes the problem in terms of what the experience needed to become.</p>
+  </section>
+
+  <!-- NEEDS GRID -->
+  <section class="case-needs" id="needs">
+    <div class="case-needs__item">
+      <span class="case-needs__label">Business needs</span>
+      <p>Placeholder description of what the business needed from this project to consider it a success.</p>
+    </div>
+    <div class="case-needs__item">
+      <span class="case-needs__label">User needs</span>
+      <p>Placeholder description of what users needed, ideally in their own words or close to it.</p>
+    </div>
+    <div class="case-needs__item">
+      <span class="case-needs__label">Measuring success</span>
+      <p>Placeholder description of the metric or signal used to know the work was actually working.</p>
+    </div>
+  </section>
+
+  <!-- COMPLEXITY -->
+  <section class="case-statement" id="complexity">
+    <h2>A bold statement describing why the problem was harder than it looked</h2>
+    <p>A supporting sentence naming the constraints, scale, timeline, technical debt, or stakeholders involved.</p>
+  </section>
+
+  <!-- SYSTEM / SOLUTION -->
+  <section class="case-system" id="system">
+    <h2 class="case-system__heading">A bold statement describing the system or approach you designed to solve it</h2>
+    <div class="case-system__grid">
+      <div class="case-card">
+        <span class="case-card__tag">Step 1</span>
+        <h3>Placeholder</h3>
+        <p>Short description of this part of the system and the role it plays.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-card__tag">Step 2</span>
+        <h3>Placeholder</h3>
+        <p>Short description of this part of the system and the role it plays.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-card__tag">Step 3</span>
+        <h3>Placeholder</h3>
+        <p>Short description of this part of the system and the role it plays.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-card__tag">Step 4</span>
+        <h3>Placeholder</h3>
+        <p>Short description of this part of the system and the role it plays.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER -->
+  <section class="case-ba" id="before-after">
+    <div class="section-head">
+      <h2>Before &amp; after</h2>
+    </div>
+
+    <div class="case-ba__item">
+      <div class="case-ba__media">
+        <img src="assets/placeholder-screen.svg" alt="Placeholder before/after screen">
+      </div>
+      <div class="case-ba__copy">
+        <span class="case-ba__label">Placeholder screen one</span>
+        <span class="case-ba__tag">key theme</span>
+        <p>Description of what changed on this screen and why it mattered for users or the business.</p>
+      </div>
+    </div>
+
+    <div class="case-ba__item">
+      <div class="case-ba__media">
+        <img src="assets/placeholder-screen.svg" alt="Placeholder before/after screen">
+      </div>
+      <div class="case-ba__copy">
+        <span class="case-ba__label">Placeholder screen two</span>
+        <span class="case-ba__tag">key theme</span>
+        <p>Description of what changed on this screen and why it mattered for users or the business.</p>
+      </div>
+    </div>
+
+    <div class="case-ba__item">
+      <div class="case-ba__media">
+        <img src="assets/placeholder-screen.svg" alt="Placeholder before/after screen">
+      </div>
+      <div class="case-ba__copy">
+        <span class="case-ba__label">Placeholder screen three</span>
+        <span class="case-ba__tag">key theme</span>
+        <p>Description of what changed on this screen and why it mattered for users or the business.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="case-statement" id="results">
+    <h2>A bold statement summarizing the measurable result of the project</h2>
+    <p>A supporting line naming the specific number, percentage, or outcome achieved.</p>
+  </section>
+
+  <section class="case-quotes" id="quotes">
+    <blockquote class="case-quote">
+      <p>“Placeholder quote from a user, stakeholder, or teammate reacting to the final experience.”</p>
+    </blockquote>
+    <blockquote class="case-quote">
+      <p>“A second placeholder quote reinforcing the impact of the work from a different perspective.”</p>
+    </blockquote>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="case-statement case-statement--closing" id="closing">
+    <h2>A short, confident closing statement about the broader impact of the work</h2>
+    <p>One more line about what this project set up for the future, a team, or an industry standard.</p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="contact" id="contact">
+  <h2 class="contact__headline">Let's connect, I'm only<br>one click away</h2>
+  <div class="contact__actions">
+    <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
+    <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume</a>
+  </div>
+  <div class="contact__meta">
+    <span>Open to full-time roles, contract work, and collaborations.</span>
+    <span>© 2026 Brandon Ferguson. Built by hand.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script src="script.js"></script>
+<script src="voice-mode.js" defer></script>
+<script>
+  // Voice Mode narration. Hand-edit this array per case study. Leave
+  // audioSrc as null to use the Web Speech fallback with no assets, or
+  // point it at an mp3 to switch that segment to real audio with a
+  // frequency-reactive orb. No other code changes are needed either way.
+  var narrationSegments = [
+    {
+      id: 'overview',
+      title: 'Overview',
+      sectionAnchor: '#overview',
+      text: 'This is a placeholder walkthrough. Swap this text for the real overview of the project, what it was, and why it mattered.',
+      audioSrc: null
+    },
+    {
+      id: 'roles',
+      title: 'Role',
+      sectionAnchor: '#roles',
+      text: 'Placeholder narration describing what you owned end to end, and who you partnered with to get it shipped.',
+      audioSrc: null
+    },
+    {
+      id: 'problem',
+      title: 'The problem',
+      sectionAnchor: '#problem',
+      text: 'Placeholder narration naming the core problem this project needed to solve, and why it mattered to the business and to users.',
+      audioSrc: null
+    },
+    {
+      id: 'needs',
+      title: 'Needs',
+      sectionAnchor: '#needs',
+      text: 'Placeholder narration walking through the business needs, the user needs, and how success was measured.',
+      audioSrc: null
+    },
+    {
+      id: 'complexity',
+      title: 'Why it was hard',
+      sectionAnchor: '#complexity',
+      text: 'Placeholder narration explaining why this problem was harder than it looked, and the constraints involved.',
+      audioSrc: null
+    },
+    {
+      id: 'system',
+      title: 'The approach',
+      sectionAnchor: '#system',
+      text: 'Placeholder narration describing the system or approach designed to solve the problem, piece by piece.',
+      audioSrc: null
+    },
+    {
+      id: 'before-after',
+      title: 'Before and after',
+      sectionAnchor: '#before-after',
+      text: 'Placeholder narration walking through what changed on screen, and why each change mattered.',
+      audioSrc: null
+    },
+    {
+      id: 'results',
+      title: 'Results',
+      sectionAnchor: '#results',
+      text: 'Placeholder narration summarizing the measurable result of the project, in specific numbers where possible.',
+      audioSrc: null
+    },
+    {
+      id: 'quotes',
+      title: 'What people said',
+      sectionAnchor: '#quotes',
+      text: 'Placeholder narration sharing how users or stakeholders reacted to the finished experience.',
+      audioSrc: null
+    },
+    {
+      id: 'closing',
+      title: 'Closing',
+      sectionAnchor: '#closing',
+      text: 'Placeholder closing narration on the broader impact of the work, and what it set up for the future.',
+      audioSrc: null
+    }
+  ];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    VoiceMode.init({
+      segments: narrationSegments,
+      trigger: '#voiceModeTrigger'
+    });
+  });
+</script>
+</body>
+</html>

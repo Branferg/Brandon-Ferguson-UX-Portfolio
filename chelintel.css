@@ -1,0 +1,1096 @@
+/* ============================================================
+   ChelIntel case study: page-specific styles, structured to
+   match the ask-ramsey.css case-study language (boxed statement
+   sections, belief pull-quotes, journey-flow chains, accordion
+   deep-dive, stat tiles, collab cards) so both case studies read
+   as one system. Section accents reuse the site's existing
+   cyan/amber/red/green palette instead of inventing new hues.
+   ============================================================ */
+
+:root {
+  --ci-problem: #ff6a5c;
+  --ci-solution: #4fd8f0;
+  --ci-process: #ffb648;
+  --ci-impact: #59e6a8;
+}
+
+/* ---- Boxed statement sections, one per beat of the story ---- */
+.case-statement {
+  max-width: 820px;
+  padding: 48px 44px;
+  margin: 0 auto 56px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--ci-accent, rgba(255,255,255,0.2));
+  text-align: left;
+}
+.case-statement--problem { --ci-accent: var(--ci-problem); }
+.case-statement--solution { --ci-accent: var(--ci-solution); }
+.case-statement--process { --ci-accent: var(--ci-process); }
+.case-statement--impact { --ci-accent: var(--ci-impact); }
+.case-statement--collab { --ci-accent: var(--ci-solution); }
+.case-statement--closing { --ci-accent: rgba(255,255,255,0.3); padding-bottom: 48px; }
+
+.case-statement__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ci-accent, rgba(255,255,255,0.5));
+  margin-bottom: 16px;
+}
+.case-statement__tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.case-statement h2 { text-align: left; }
+.case-statement p { text-align: left; max-width: 62ch; }
+
+@media (max-width: 640px) {
+  .case-statement { padding: 28px 22px; margin: 0 16px 40px; border-radius: 18px; }
+}
+
+/* ---- Plain centered supporting paragraph between set pieces ---- */
+.case-copy {
+  max-width: 700px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.65);
+}
+.case-copy--tight {
+  max-width: 620px;
+  margin-top: -8px;
+  margin-bottom: 40px;
+  font-size: 14.5px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ---- Square-dot bulleted list ---- */
+.case-list {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.case-list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.7);
+  text-align: left;
+}
+.case-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.case-list li strong { color: #fff; }
+.case-list--tight { margin-bottom: 32px; }
+
+/* ---- Large centered pull-quote for belief / principle statements ---- */
+.case-belief {
+  max-width: 760px;
+  margin: 0 auto 56px;
+  padding: 28px 40px;
+  border-radius: 16px;
+  background: rgba(255,182,72,0.07);
+  border: 1px solid rgba(255,182,72,0.25);
+  text-align: center;
+}
+.case-belief p {
+  font-weight: 700;
+  font-size: clamp(19px, 2.8vw, 27px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.case-belief cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+}
+@media (max-width: 640px) {
+  .case-belief { margin: 0 16px 40px; padding: 22px 22px; border-radius: 14px; }
+}
+
+/* ---- Problem/closing pull-quote, bigger and quieter than .case-belief ---- */
+.case-highlight {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  text-align: center;
+}
+.case-highlight__quote {
+  margin-top: 16px;
+  font-weight: 800;
+  font-size: clamp(24px, 3.6vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.case-highlight--closing { margin: 0 auto 100px; }
+
+/* ---- Current/intended-state journey: a plain left-to-right chain
+   that wraps on mobile, no interaction required to read it. ---- */
+.case-journey-flow {
+  max-width: 980px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 6px;
+}
+.case-journey-flow--tight { margin-bottom: 32px; }
+.case-journey-flow__node {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+.case-journey-flow__node--end {
+  background: rgba(255,106,92,0.08);
+  border-color: rgba(255,106,92,0.3);
+  color: #ffb3ab;
+}
+.case-journey-flow__node--end.case-journey-flow__node--good {
+  background: rgba(89,230,168,0.1);
+  border-color: rgba(89,230,168,0.4);
+  color: #9ff2c6;
+}
+.case-journey-flow__node--muted {
+  background: rgba(255,255,255,0.02);
+  border-color: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.45);
+}
+.case-journey-flow__arrow {
+  color: rgba(255,255,255,0.3);
+  font-size: 16px;
+  flex: none;
+}
+.case-journey-flow__arrow--loop {
+  font-size: 20px;
+  color: var(--ci-process);
+}
+.case-journey-flow__tag {
+  flex: none;
+  padding: 6px 14px;
+  margin-right: 8px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.6);
+}
+.case-journey-flow__tag--good {
+  background: rgba(89,230,168,0.12);
+  border-color: rgba(89,230,168,0.4);
+  color: #9ff2c6;
+}
+@media (max-width: 640px) {
+  .case-journey-flow { flex-direction: column; }
+  .case-journey-flow__arrow:not(.case-journey-flow__arrow--loop) { transform: rotate(90deg); }
+  .case-journey-flow__node { white-space: normal; max-width: 280px; }
+  .case-journey-flow__tag { margin-right: 0; margin-bottom: 4px; }
+}
+
+/* ---- Small pill callout for one sharp example, e.g. an OCR miss ---- */
+.ci-spark {
+  max-width: 460px;
+  margin: 0 auto 56px;
+  padding: 20px 28px;
+  border-radius: 100px;
+  background: rgba(255,106,92,0.08);
+  border: 1px solid rgba(255,106,92,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.ci-spark__before, .ci-spark__after { font-weight: 800; font-size: 14.5px; color: #fff; font-family: 'Bricolage Grotesque', monospace; }
+.ci-spark__before { color: rgba(255,255,255,0.5); text-decoration: line-through; text-decoration-color: rgba(255,106,92,0.5); }
+.ci-spark__arrow { color: #ffb3ab; font-size: 16px; }
+@media (max-width: 640px) {
+  .ci-spark { margin: 0 16px 40px; padding: 18px 20px; border-radius: 20px; flex-wrap: wrap; }
+}
+
+/* ---- Generic wrapping chip list, for OCR examples / states / values ---- */
+.ci-chips {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.ci-chips span {
+  padding: 11px 18px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.14);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  font-family: 'Bricolage Grotesque', monospace;
+}
+.ci-chips--good span {
+  background: rgba(89,230,168,0.1);
+  border-color: rgba(89,230,168,0.35);
+  color: #9ff2c6;
+}
+
+/* ---- Big centered single stat, for one headline number ---- */
+.ci-bigstat {
+  max-width: 420px;
+  margin: 0 auto 56px;
+  padding: 32px 24px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+.ci-bigstat__value {
+  display: block;
+  font-weight: 900;
+  font-size: clamp(36px, 6vw, 56px);
+  letter-spacing: -0.02em;
+  color: var(--ci-impact);
+}
+.ci-bigstat__label {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ---- Impact stat grid, three-up big numbers ---- */
+.case-stats {
+  max-width: 940px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.case-stat {
+  text-align: center;
+  padding: 36px 22px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.case-stat__value {
+  display: block;
+  font-weight: 900;
+  font-size: clamp(28px, 4.4vw, 42px);
+  letter-spacing: -0.02em;
+  color: var(--ci-impact);
+}
+.case-stat__label {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.55);
+}
+@media (max-width: 720px) {
+  .case-stats { grid-template-columns: 1fr; max-width: 420px; }
+}
+
+/* ---- Before/after resolution rows ---- */
+.case-decision {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: grid;
+  gap: 2px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.06);
+}
+.case-decision__row {
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.03);
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.case-decision__label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.4);
+}
+.case-decision__row p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+}
+.case-decision__row--changed { background: rgba(79,216,240,0.06); }
+.case-decision__row--changed .case-decision__label { color: #4fd8f0; }
+.case-decision__row--changed p { color: #fff; font-weight: 600; }
+@media (max-width: 560px) {
+  .case-decision__row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ---- Three-lens diagram: OCR evidence + resolver logic + EA data ---- */
+.case-triad {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.case-triad__col {
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+.case-triad__col h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.case-triad__col p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.6);
+}
+.case-triad__plus {
+  text-align: center;
+  color: rgba(255,255,255,0.25);
+  font-size: 18px;
+  margin: -8px 0 20px;
+  display: none;
+}
+@media (max-width: 700px) {
+  .case-triad { grid-template-columns: 1fr; max-width: 420px; }
+}
+.case-triad__result {
+  max-width: 460px;
+  margin: 0 auto 56px;
+  padding: 18px 24px;
+  border-radius: 100px;
+  background: rgba(89,230,168,0.08);
+  border: 1px solid rgba(89,230,168,0.3);
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #9ff2c6;
+}
+
+/* ---- Two-column needs-style grid ---- */
+.case-needs--two {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.case-needs--two .case-needs__item {
+  padding: 26px 24px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 3px solid var(--ci-process);
+}
+@media (max-width: 560px) {
+  .case-needs--two { grid-template-columns: 1fr; }
+}
+
+/* ---- Process accordion: progressive disclosure for the challenge
+   deep-dives, collapsed by default so the loop diagram above carries
+   the first read. ---- */
+.case-accordion {
+  max-width: 760px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.case-accordion__item {
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+.case-accordion__item.is-open { border-color: rgba(255,182,72,0.3); }
+.case-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.case-accordion__index {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ci-process);
+  letter-spacing: 0.04em;
+}
+.case-accordion__label {
+  flex: 1;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.005em;
+}
+.case-accordion__icon {
+  flex: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.case-accordion__icon::before,
+.case-accordion__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.case-accordion__icon::before { width: 12px; height: 1.5px; }
+.case-accordion__icon::after { width: 1.5px; height: 12px; }
+.case-accordion__item.is-open .case-accordion__icon::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+.case-accordion__panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.case-accordion__panel-inner {
+  padding: 0 22px 22px 54px;
+}
+.case-accordion__panel p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.65);
+}
+.case-accordion__panel p + p { margin-top: 10px; }
+.case-accordion__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: rgba(89,230,168,0.1);
+  border: 1px solid rgba(89,230,168,0.3);
+}
+.case-accordion__stat strong { font-size: 15px; font-weight: 800; color: #9ff2c6; }
+.case-accordion__stat span { font-size: 12px; color: rgba(255,255,255,0.55); }
+@media (max-width: 560px) {
+  .case-accordion__trigger { padding: 16px 18px; gap: 12px; }
+  .case-accordion__label { font-size: 14.5px; }
+  .case-accordion__panel-inner { padding: 0 18px 20px 40px; }
+}
+
+/* ---- Collaboration cards ---- */
+.case-collab {
+  max-width: 760px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.case-collab__card {
+  padding: 28px 26px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: left;
+}
+.case-collab__role {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.case-collab__focus {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ci-solution);
+}
+.case-collab__card p {
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.6);
+}
+@media (max-width: 640px) {
+  .case-collab { grid-template-columns: 1fr; }
+}
+
+/* ---- Closing CTA ---- */
+.case-connect {
+  max-width: 520px;
+  margin: 0 auto 100px;
+  padding: 0 24px;
+  text-align: center;
+}
+.case-connect__lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+.case-connect__cta {
+  margin: 0;
+  font-size: 15px;
+  padding: 14px 26px;
+}
+
+/* ---- Hero CTA link ---- */
+.case-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px auto 0;
+  padding: 12px 22px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.16);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.case-hero__cta span { transition: transform 0.2s ease; }
+.case-hero__cta:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+.case-hero__cta:hover span { transform: translateX(3px); }
+
+/* ---- Hero meta strip: Role / Stage / Focus, read in a few seconds
+   before any scrolling. ---- */
+.ci-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px auto 0;
+  max-width: 640px;
+}
+.ci-hero-meta__item {
+  padding: 10px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.14);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: rgba(255,255,255,0.7);
+}
+.ci-hero-meta__item b { color: #fff; font-weight: 700; }
+
+/* ---- Single big centered stat/callout, for one sharp number like
+   "~30 seconds" ---- */
+.ci-bigstat {
+  max-width: 420px;
+  margin: 0 auto 56px;
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: rgba(255,106,92,0.06);
+  border: 1px solid rgba(255,106,92,0.28);
+  text-align: center;
+}
+.ci-bigstat__value {
+  display: block;
+  font-weight: 900;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: -0.02em;
+  color: #ffb3ab;
+}
+.ci-bigstat__label {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ---- Four-up step grid (Scan / Analyze / Match / Decide) ---- */
+.case-system__grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .case-system__grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .case-system__grid--4 { grid-template-columns: 1fr; } }
+
+/* ---- Recreated lobby row: crest, position, gamertag + real name,
+   platform icon. Used both as a lobby snapshot and, with a bounding
+   box overlay, as the OCR detection example. ---- */
+.ci-lobby {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.ci-lobby__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 56px 1fr 30px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, var(--rowc, #14181f), #0a0c11 80%);
+}
+.ci-lobby__pos {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+}
+.ci-lobby__crest {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--crestbg, #333);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.ci-lobby__id { min-width: 0; }
+.ci-lobby__tag {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ci-lobby__name {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ci-lobby__plat {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+  justify-self: end;
+}
+.ci-lobby--boxed .ci-lobby__row { padding-top: 16px; padding-bottom: 16px; }
+.ci-lobby__bbox {
+  position: absolute;
+  left: 108px;
+  right: 44px;
+  top: 8px;
+  bottom: 8px;
+  border: 1.5px dashed var(--ci-solution);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.ci-lobby__bbox::after {
+  content: 'GAMERTAG DETECTED';
+  position: absolute;
+  top: -9px;
+  left: 8px;
+  padding: 1px 8px;
+  border-radius: 100px;
+  background: var(--ci-solution);
+  color: #06161c;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 560px) {
+  .ci-lobby__row { grid-template-columns: 28px 42px 1fr 24px; gap: 10px; padding: 10px 12px; }
+  .ci-lobby__crest { width: 38px; height: 38px; font-size: 16px; }
+  .ci-lobby__tag { font-size: 14px; }
+  .ci-lobby__bbox { left: 84px; right: 34px; }
+  .ci-lobby__bbox::after { font-size: 7.5px; }
+}
+
+/* ---- Character-confusion pairs, reuses the .ci-chips wrapping-pill
+   pattern with a heavier monospace treatment for the characters. ---- */
+.ci-charpairs span { font-family: 'JetBrains Mono', 'SFMono-Regular', monospace; font-weight: 700; font-size: 15px; }
+
+/* ---- Original -> Crop -> Enhanced -> Recognized: the same fake
+   gamertag rendered across four frames, sharpening as it goes so the
+   pipeline reads at a glance without needing real screenshots. ---- */
+.ci-crop-strip {
+  max-width: 900px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ci-crop-frame {
+  width: 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ci-crop-frame__box {
+  width: 100%;
+  height: 78px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(135deg, #1a2233, #1a2233 6px, #161d2c 6px, #161d2c 12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ci-crop-frame__box span {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.ci-crop-frame--1 .ci-crop-frame__box span { filter: blur(2.5px); opacity: 0.6; }
+.ci-crop-frame--2 .ci-crop-frame__box span { filter: blur(1.4px); opacity: 0.75; }
+.ci-crop-frame--3 .ci-crop-frame__box span { filter: blur(0.4px); opacity: 0.9; }
+.ci-crop-frame--4 .ci-crop-frame__box { background: rgba(89,230,168,0.08); border-color: rgba(89,230,168,0.4); }
+.ci-crop-frame--4 .ci-crop-frame__box span { filter: none; opacity: 1; color: #9ff2c6; }
+.ci-crop-frame__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.45);
+}
+.ci-crop-arrow { color: rgba(255,255,255,0.25); font-size: 16px; flex: none; }
+@media (max-width: 640px) {
+  .ci-crop-arrow { transform: rotate(90deg); }
+}
+
+/* ---- Hero product visuals: reuse the site's device-browser / phone
+   chrome, but house the real ci-console / ci-pcard demos instead of
+   static screenshots, since those already run live in-browser. ---- */
+.case-hero-devices {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 40px;
+  margin-bottom: 40px;
+  padding: 0 24px 24px;
+}
+.case-hero-devices__frame {
+  position: relative;
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.device-browser {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7);
+}
+.device-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  background: #17181c;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.device-browser__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+.device-browser__body { padding: 28px; display: flex; justify-content: center; }
+@media (max-width: 860px) {
+  .case-hero-devices__frame { grid-template-columns: 1fr; }
+}
+
+/* ---- Product walkthrough: the two real ChelIntel screens (choose a
+   scan method, then the camera capture state) recreated live in the
+   site's own device chrome, matched color-for-color to the actual app,
+   since these run as markup rather than embedded screenshots. ---- */
+.ci-devices {
+  max-width: 1100px;
+  margin: 8px auto 24px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.ci-devices figcaption {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+}
+.ci-devices figcaption strong { color: #fff; }
+@media (max-width: 820px) {
+  .ci-devices { grid-template-columns: 1fr; max-width: 460px; }
+}
+
+.ci-scr {
+  background: #05070d;
+  color: #eef3fb;
+  font-family: 'JetBrains Mono', 'SFMono-Regular', monospace;
+}
+
+/* Desktop: choose-a-method screen */
+.ci-scr--desktop { display: grid; grid-template-columns: 168px 1fr; min-height: 320px; }
+.ci-scr__side { border-right: 1px solid rgba(255,255,255,0.08); padding: 16px 12px; display: flex; flex-direction: column; gap: 18px; }
+.ci-scr__brand { display: flex; align-items: center; gap: 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.02em; }
+.ci-scr__brand img { width: 18px; height: 18px; }
+.ci-scr__brand b { color: var(--ci-solution); }
+.ci-scr__nav { display: flex; flex-direction: column; gap: 4px; }
+.ci-scr__nav-item { padding: 8px 10px; border-radius: 8px; font-size: 11px; color: rgba(255,255,255,0.5); }
+.ci-scr__nav-item.is-active { background: rgba(79,216,240,0.12); color: var(--ci-solution); font-weight: 700; }
+.ci-scr__recents { margin-top: auto; font-size: 9px; color: rgba(255,255,255,0.3); line-height: 1.6; }
+.ci-scr__recents b { display: block; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+
+.ci-scr__main { padding: 20px 22px; }
+.ci-scr__crumb { font-size: 10px; letter-spacing: 0.06em; color: rgba(255,255,255,0.35); margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.ci-scr__crumb b { color: #fff; }
+.ci-scr__h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 900; font-size: 19px; letter-spacing: 0.01em; margin-bottom: 8px; text-transform: uppercase; }
+.ci-scr__sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+.ci-scr__toggle { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); margin-bottom: 16px; }
+.ci-scr__toggle span { padding: 7px 16px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.5); }
+.ci-scr__toggle span.is-on { background: var(--ci-solution); color: #06161c; }
+.ci-scr__methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ci-scr__method { padding: 14px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.02); }
+.ci-scr__method-icon { width: 30px; height: 30px; border-radius: 8px; background: rgba(79,216,240,0.12); border: 1px solid rgba(79,216,240,0.35); color: var(--ci-solution); display: flex; align-items: center; justify-content: center; font-size: 13px; margin-bottom: 10px; }
+.ci-scr__method h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 10.5px; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 5px; }
+.ci-scr__method p { font-size: 9.5px; line-height: 1.4; color: rgba(255,255,255,0.45); }
+@media (max-width: 560px) {
+  .ci-scr--desktop { grid-template-columns: 100px 1fr; }
+  .ci-scr__methods { grid-template-columns: 1fr; }
+  .ci-scr__side { padding: 12px 8px; }
+}
+
+/* Mobile: camera capture screen */
+.ci-scr--mobile { padding: 16px 16px 20px; }
+.ci-scr__topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ci-scr__menu { width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; }
+.ci-scr__menu span { display: block; width: 13px; height: 1.5px; background: #fff; box-shadow: 0 4px 0 #fff, 0 -4px 0 #fff; }
+.ci-scr__topbar h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.04em; }
+.ci-scr__back { font-size: 10.5px; color: var(--ci-solution); margin-bottom: 12px; }
+.ci-scr__cam {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid var(--ci-solution);
+  padding: 20px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.ci-scr__cam-preview {
+  height: 96px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(0deg, #10151f, #10151f 2px, #0b0f17 2px, #0b0f17 4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  position: relative;
+}
+.ci-scr__cam-ring {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--ci-solution);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ci-solution);
+  font-size: 15px;
+  animation: ci-scr-pulse 2.4s ease-in-out infinite;
+}
+@keyframes ci-scr-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.75; } }
+.ci-scr__cam-status { display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 0.05em; color: rgba(255,255,255,0.4); padding: 0 2px; }
+.ci-scr__cam p { font-size: 10.5px; line-height: 1.5; color: rgba(255,255,255,0.5); margin: 12px 0 12px; }
+.ci-scr__btn-outline { display: block; width: 100%; padding: 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 0.04em; color: #fff; text-align: center; }
+.ci-scr__btn-solid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--ci-solution);
+  color: #06161c;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 900;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 26px -6px rgba(79,216,240,0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-scr__cam-ring { animation: none; }
+}
+
+/* ---- Hero scan demo: the live scan-to-results HUD, run in its own
+   iframe document and shown large, full-bleed, as the case study's
+   hero image. ---- */
+.case-hero-scan {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 40px;
+  margin-bottom: 56px;
+  padding: 0 24px;
+}
+.case-hero-scan__frame {
+  display: block;
+  width: 100%;
+  max-width: 1280px;
+  height: min(74vh, 760px);
+  min-height: 420px;
+  margin: 0 auto;
+  border: 1px solid rgba(79,216,240,0.28);
+  border-radius: 20px;
+  background: #05070d;
+  box-shadow: 0 50px 110px -40px rgba(0,0,0,0.75), 0 0 70px -24px rgba(79,216,240,0.2);
+}
+@media (max-width: 640px) {
+  .case-hero-scan { margin-top: 28px; margin-bottom: 40px; padding: 0 16px; }
+  .case-hero-scan__frame { height: min(80vh, 620px); border-radius: 14px; }
+}
+
+/* ---- Context: About EASHL, logo mark instead of an HQ photo ---- */
+.case-context {
+  max-width: 700px;
+  margin: 0 auto 100px;
+  padding: 0 24px;
+  text-align: center;
+}
+.case-context__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 28px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.case-context__mark img { width: 52px; height: 52px; }
+.case-context__tag { justify-content: center; margin-bottom: 12px; }
+.case-context__text {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.75);
+}
+
+/* ---- Manual pre-game routine, before ChelIntel existed ---- */
+.ci-routine {
+  max-width: 620px;
+  margin: 0 auto 8px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---- Product experience shots: pairs the two live-running demo
+   components with a short caption, instead of static screenshots. ---- */
+.ci-experience {
+  max-width: 900px;
+  margin: 12px auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.ci-experience__item { text-align: center; }
+.ci-experience__item figcaption {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.55);
+}
+.ci-experience__item figcaption strong { color: #fff; }
+@media (max-width: 780px) {
+  .ci-experience { grid-template-columns: 1fr; max-width: 420px; }
+}

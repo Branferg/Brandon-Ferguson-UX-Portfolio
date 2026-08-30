@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f8dff"/>
+      <stop offset="1" stop-color="#1d5fe0"/>
+    </linearGradient>
+  </defs>
+  <text x="200" y="70" font-family="Arial, sans-serif" font-weight="900" font-size="52" fill="#fff" text-anchor="middle" letter-spacing="1">CHEL<tspan fill="url(#blue)">INTEL</tspan></text>
+  <text x="200" y="100" font-family="Arial, sans-serif" font-weight="600" font-size="14" fill="rgba(255,255,255,0.55)" text-anchor="middle" letter-spacing="3">HOCKEY DATA. REAL INSIGHT.</text>
+</svg>
