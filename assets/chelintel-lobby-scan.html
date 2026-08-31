@@ -413,16 +413,41 @@
     border-color: rgba(61, 220, 132, 0.45);
     color: var(--green);
   }
+  .status-pill--inline { display: none; }
 
   @media (max-width: 780px) {
     .lobby-bg { padding: 46px 16px 16px; gap: 8px; }
     .lobby-row { grid-template-columns: 44px 1fr auto; padding: 0 12px; }
     .lobby-row__crest { width: 32px; height: 32px; }
     .lobby-row__name { font-size: 12px; }
-    .results { padding: 46px 16px 16px; }
+    .results { padding: 46px 16px 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; }
     .pcard { padding: 10px 11px 9px; }
     .hud-label { left: 34px; font-size: 9px; }
+    .status-pill { padding: 8px 13px; font-size: 9.5px; gap: 6px; right: 12px; bottom: 12px; }
+    .status-pill svg { width: 11px; height: 11px; }
+
+    /* The fixed corner pill works while the scan HUD/radar has no
+       content underneath it, but once the results grid scrolls, a
+       fixed overlay would ride on top of whatever card happens to be
+       scrolled beneath it. Swap to the in-flow duplicate, printed
+       after the last card, once results are shown on phones/tablets. */
+    .frame.is-done .status-pill:not(.status-pill--inline) { display: none; }
+    .frame.is-done .status-pill--inline {
+      display: inline-flex;
+      position: static;
+      align-self: center;
+      margin: 6px auto 0;
+    }
+  }
+
+  /* Phones: stack result cards one per row (2-up gets too cramped for
+     the "PLAYER CARD" label + stat readout to read cleanly) and let
+     the results panel scroll internally so the floating status pill
+     never overlaps the last card. */
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: auto; flex: none; gap: 10px; }
+    .pcard { flex: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -482,12 +507,21 @@
         <span id="resultsSub">6 players resolved &nbsp;·&nbsp; plus/minus shown</span>
       </div>
       <div class="grid" id="grid"></div>
+
+      <!-- Phone-only duplicate of the status pill, flowed in *after* the
+           (now single-column, scrollable) card list so "N found / scan
+           again" never floats on top of card text the way the fixed
+           corner pill would once the list is taller than the frame. -->
+      <button class="status-pill status-pill--inline js-status-pill" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
+        <span class="js-status-text">SCANNING…</span>
+      </button>
     </div>
   </div>
 
-  <button class="status-pill" id="statusPill" type="button">
+  <button class="status-pill js-status-pill" id="statusPill" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-    <span id="statusText">SCANNING…</span>
+    <span class="js-status-text" id="statusText">SCANNING…</span>
   </button>
 </div>
 
@@ -555,8 +589,9 @@
     });
 
     var frame = document.getElementById('frame');
-    var statusPill = document.getElementById('statusPill');
-    var statusText = document.getElementById('statusText');
+    var statusPills = Array.prototype.slice.call(document.querySelectorAll('.js-status-pill'));
+    var statusTexts = Array.prototype.slice.call(document.querySelectorAll('.js-status-text'));
+    function setStatusText(text) { statusTexts.forEach(function (el) { el.textContent = text; }); }
     var radarFill = document.getElementById('radarFill');
     var scanFound = document.getElementById('scanFound');
     var stepDots = Array.prototype.slice.call(document.getElementById('stepDots').children);
@@ -569,7 +604,7 @@
       clearTimers();
       frame.classList.remove('is-done');
       frame.classList.add('is-scanning');
-      statusText.textContent = 'SCANNING…';
+      setStatusText('SCANNING…');
       radarFill.style.strokeDashoffset = CIRC;
       radarFill.classList.remove('is-alt');
       stepDots.forEach(function (d) { d.classList.remove('is-active'); });
@@ -612,7 +647,7 @@
     function finishScan() {
       frame.classList.remove('is-scanning');
       frame.classList.add('is-done');
-      statusText.textContent = '6 FOUND · SCAN AGAIN';
+      setStatusText('6 FOUND · SCAN AGAIN');
       scanFound.innerHTML = 'Reading gamertags&nbsp;&nbsp;·&nbsp;&nbsp;<b>6</b> of 6 resolved';
 
       Array.prototype.forEach.call(grid.children, function (card, i) {
@@ -625,10 +660,12 @@
       });
     }
 
-    statusPill.addEventListener('click', function () {
-      if (frame.classList.contains('is-done')) {
-        runScan();
-      }
+    statusPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        if (frame.classList.contains('is-done')) {
+          runScan();
+        }
+      });
     });
 
     runScan();
