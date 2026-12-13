@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=8">
-<link rel="stylesheet" href="ai-workflow.css?v=3">
+<link rel="stylesheet" href="ai-workflow.css?v=6">
 <link rel="stylesheet" href="resume.css?v=2">
 </head>
 <body>
@@ -215,146 +215,32 @@
       </div>
     </div>
 
-    <!-- HOW I WORK WITH AI — one real project (Consumer Debt Comparison) in
-         five stages, then one trade-off and three separate proof points.
-         WAI-ARIA tabs (ai-workflow.js). With JS off the stages stack.
-         Sources: entryways.html (chapters 08–10), chelintel.html (05),
-         resume PDF (knowledge platform, CRM, Townsquare Media). -->
-    <div class="aiw" id="ai-workflow" role="region" aria-labelledby="aiw-h">
-      <div class="aiw__intro">
-        <div class="section-head section-head--left">
-          <h2 id="aiw-h">How I work with AI</h2>
-        </div>
-        <p class="aiw__statement"><span>AI speeds up the building.</span> I own the decisions.</p>
-        <p class="about__bio aiw__desc">Here is one real project, from customer insight to where it stands today. It’s Consumer Debt Comparison, an assessment that leads into Ask Ramsey.</p>
-      </div>
-
-      <div class="aiw__journey">
-        <div class="aiw__nav">
-          <div class="aiw__tabs" role="tablist" aria-label="One project in five stages" aria-orientation="vertical">
-            <button class="aiw__tab" role="tab" id="aiw-tab-0" aria-controls="aiw-panel-0" aria-selected="true" tabindex="0" type="button">
-              <span class="aiw__tab-n">01</span>
-              <span class="aiw__tab-t"><b>Insight</b><span>What customers told us</span></span>
-            </button>
-            <button class="aiw__tab" role="tab" id="aiw-tab-1" aria-controls="aiw-panel-1" aria-selected="false" tabindex="-1" type="button">
-              <span class="aiw__tab-n">02</span>
-              <span class="aiw__tab-t"><b>Explore</b><span>In Figma</span></span>
-            </button>
-            <button class="aiw__tab" role="tab" id="aiw-tab-2" aria-controls="aiw-panel-2" aria-selected="false" tabindex="-1" type="button">
-              <span class="aiw__tab-n">03</span>
-              <span class="aiw__tab-t"><b>Prototype</b><span>In Claude Code</span></span>
-            </button>
-            <button class="aiw__tab" role="tab" id="aiw-tab-3" aria-controls="aiw-panel-3" aria-selected="false" tabindex="-1" type="button">
-              <span class="aiw__tab-n">04</span>
-              <span class="aiw__tab-t"><b>Review</b><span>With people</span></span>
-            </button>
-            <button class="aiw__tab" role="tab" id="aiw-tab-4" aria-controls="aiw-panel-4" aria-selected="false" tabindex="-1" type="button">
-              <span class="aiw__tab-n">05</span>
-              <span class="aiw__tab-t"><b>Implement</b><span>With Engineering</span></span>
-            </button>
-          </div>
-          <div class="aiw__progress" aria-hidden="true">
-            <span class="aiw__progress-k"><b class="aiw__progress-n">01</b> / 05</span>
-            <span class="aiw__progress-bar"><i></i></span>
-          </div>
-        </div>
-
-        <div class="aiw__panels">
-          <div class="aiw__panel is-active" id="aiw-panel-0" role="tabpanel" aria-labelledby="aiw-tab-0" tabindex="0">
-            <p class="aiw__tagline">Insight · what customers told us</p>
-            <div class="aiw__canvas">
-              <div class="aiw-find">
-                <blockquote><p>“I’ll click the 46-month plan and it’ll show me how much per month.”</p><footer>Participant, Debt-Free Date usability test</footer></blockquote>
-                <dl><div><dt>They expected</dt><dd>A payoff plan built from their answers</dd></div><div><dt>They got</dt><dd>A chat that asked them to start over</dd></div></dl>
-              </div>
-            </div>
-            <div class="aiw__split">
-              <p><span>AI</span>Helps me group feedback</p>
-              <p class="is-me"><span>Me</span>Chose the problem: keep the result in the conversation</p>
-            </div>
-            <p class="aiw__body">I started with a finding from an earlier assessment. People expected a payoff plan after their result. They landed in a chat instead.</p>
-            <p class="aiw__skill">Skill shown: <b>Usability testing</b></p>
-          </div>
-
-          <div class="aiw__panel" id="aiw-panel-1" role="tabpanel" aria-labelledby="aiw-tab-1" tabindex="0">
-            <p class="aiw__tagline">Explore · in Figma</p>
-            <div class="aiw__canvas">
-              <figure class="aiw-shot"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="Assessment result: You have more debt than 89% of Americans, but small steps can make a big difference"><figcaption>The result</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-debt-chat.png" width="390" height="844" loading="lazy" decoding="async" alt="Ask Ramsey chat with the assessment result pinned in a card at the top"><figcaption>The chat, with the result pinned</figcaption></figure>
-            </div>
-            <div class="aiw__split">
-              <p><span>AI</span>Suggests situations I hadn’t considered</p>
-              <p class="is-me"><span>Me</span>Designed the result and the chat as one flow</p>
-            </div>
-            <p class="aiw__body">I explored how a result could travel into the chat. I chose a card that stays pinned at the top, so nobody has to repeat their answers.</p>
-            <p class="aiw__skill">Skill shown: <b>Interaction design</b></p>
-          </div>
-
-          <div class="aiw__panel" id="aiw-panel-2" role="tabpanel" aria-labelledby="aiw-tab-2" tabindex="0">
-            <p class="aiw__tagline">Prototype · in Claude Code</p>
-            <div class="aiw__canvas">
-              <figure class="aiw-shot"><img src="assets/ew-debt-q1-selected.png" width="390" height="844" loading="lazy" decoding="async" alt="Question: What kinds of debt do you have? Credit cards and car loans are selected"><figcaption>Pick your debts</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-debt-q2-amount.png" width="390" height="844" loading="lazy" decoding="async" alt="Question asking for a credit card balance, with quick amounts to tap"><figcaption>Only asked if picked</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-debt-q3-feeling.png" width="390" height="844" loading="lazy" decoding="async" alt="Question: How do you feel about your debt? Five answers, with I’m concerned about it selected"><figcaption>How it feels</figcaption></figure>
-            </div>
-            <div class="aiw__split">
-              <p><span>AI</span>Writes screens, calculations and conditional states</p>
-              <p class="is-me"><span>Me</span>Direct the work and review every change</p>
-            </div>
-            <p class="aiw__body">A static mockup can’t show logic. The prototype asks for a balance only for the debts someone picks, so I could test the flow with real answers.</p>
-            <p class="aiw__skill">Skill shown: <b>AI-assisted prototyping</b></p>
-          </div>
-
-          <div class="aiw__panel" id="aiw-panel-3" role="tabpanel" aria-labelledby="aiw-tab-3" tabindex="0">
-            <p class="aiw__tagline">Review · with people</p>
-            <div class="aiw__canvas">
-              <div class="aiw-change">
-                <div><span>The brief asked for</span><b>A score from 1 to 100</b></div>
-                <i aria-hidden="true">→</i>
-                <div class="is-new"><span>What I built</span><b>“You have more debt than 89% of Americans.”</b></div>
-              </div>
-            </div>
-            <div class="aiw__split">
-              <p><span>AI</span>Generates more scenarios to check</p>
-              <p class="is-me"><span>Me</span>Click through each one, then review with Product, Engineering and QA</p>
-            </div>
-            <p class="aiw__body">I check the math, the tone and the next step. One change: the score became a plain sentence, so nobody has to work out what the number means.</p>
-            <p class="aiw__skill">Skill shown: <b>Content design</b></p>
-          </div>
-
-          <div class="aiw__panel" id="aiw-panel-4" role="tabpanel" aria-labelledby="aiw-tab-4" tabindex="0">
-            <p class="aiw__tagline">Implement · with Engineering</p>
-            <div class="aiw__canvas">
-              <figure class="aiw-shot"><img src="assets/ew-time-result.png" width="780" height="1688" loading="lazy" decoding="async" alt="Live Time Debt Owns result: You work 3 days a month just to make your debt payments"><figcaption>Live: the result</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-time-chat.png" width="780" height="1688" loading="lazy" decoding="async" alt="Live Ask Ramsey chat that opens with a message written from the Time Debt Owns result"><figcaption>Live: the first message is written from it</figcaption></figure>
-            </div>
-            <div class="aiw__split">
-              <p><span>AI</span>Speeds up changes</p>
-              <p class="is-me"><span>Me</span>Hand over working behavior. Engineering owns production and deployment</p>
-            </div>
-            <p class="aiw__body">The pinned card is still a prototype in testing. A simpler version of the idea is live in Time Debt Owns, where the first chat message is written from the result.</p>
-            <p class="aiw__skill">Skill shown: <b>Engineering partnership</b></p>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="aiw-trade">
+    <!-- HOW I WORK WITH AI: five activities built by ai-workflow.js.
+         Edit the process and tools in ai-approach-config.js. -->
+    <div class="ap" id="ai-workflow" role="region" aria-labelledby="ap-h">
+      <div class="ap__head">
         <div>
-          <p class="aiw__k">One trade-off · ChelIntel, my independent product</p>
-          <h3>I let the scan say “I’m not sure.”</h3>
+          <p class="aiw__k">MY APPROACH</p>
+          <div class="section-head section-head--left">
+            <h2 id="ap-h">How I work with AI.</h2>
+          </div>
+          <p class="ap__sub">From ambiguity to evidence.</p>
         </div>
-        <div>
-          <p>ChelIntel uses AI to read player names from a photo. One wrong character can point to a different real player. So I only accept exact matches and flag the rest for a quick check.</p>
-          <p><b>The cost:</b> some names still need a person. I chose that over showing the wrong player.</p>
-          <a href="chelintel.html#challenge" class="link-arrow">See how it works <span>→</span></a>
+        <p class="ap__intro">My process adapts to the problem. I use AI throughout discovery, design, and development to challenge assumptions, make ideas tangible, and learn faster through real experiences.</p>
+      </div>
+
+      <div class="ap__map">
+        <noscript>Frame, clarify, prototype, test a thin slice, iterate.</noscript>
+        <p class="ap__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg>New evidence can send me back to any step.</p>
+      </div>
+
+      <div class="ap__end">
+        <p class="ap__close"><span>Make assumptions visible. Test them early.</span> Learn quickly.</p>
+        <div class="ap__now">
+          <p class="aiw__k">Currently exploring</p>
+          <p>AI agents, custom skills, and reusable design workflows.</p>
         </div>
       </div>
-    </div>
-
-    <div class="proof" role="region" aria-labelledby="proof-h">
-      <h2 class="proof__h" id="proof-h">Other work, briefly</h2>
-      <ul class="proof__grid">
-        <li><span class="aiw__k">Internal tool · Ramsey Solutions</span><h3>A knowledge platform, shipped in four days</h3><p>I designed and shipped it with Figma and Claude Code. All eight business units can now manage their own content.</p><p class="aiw__skill">Skill shown: <b>Rapid delivery</b></p></li>
-        <li><span class="aiw__k">B2B CRM · Ramsey Solutions</span><h3>Customer churn fell from 30% to 13%</h3><p>I designed the CRM experience that contributed to the drop. It was a team result, and separate from the AI work above.</p><p class="aiw__skill">Skill shown: <b>B2B product design</b></p></li>
-        <li><span class="aiw__k">Small business clients · Townsquare Media</span><h3>Listening before recommending</h3><p>Before I moved into design, I met with 5 to 10 business owners a week. I learned their goals first, then worked with web and creative teams to deliver.</p><p class="aiw__skill">Skill shown: <b>Client collaboration</b></p></li>
-      </ul>
     </div>
   </section>
 
@@ -455,7 +341,8 @@
 <div class="toast" id="toast">Email copied</div>
 
 <script src="script.js?v=5"></script>
-<script src="ai-workflow.js?v=2"></script>
+<script src="ai-approach-config.js?v=1"></script>
+<script src="ai-workflow.js?v=4"></script>
 <script src="resume.js?v=1"></script>
 </body>
 </html>
