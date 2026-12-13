@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entryways, Ask Ramsey, Case Study, Brandon Ferguson</title>
+<meta name="description" content="Entryways: a growth initiative for Ask Ramsey that connects moments of financial curiosity with personalized AI guidance, through lightweight assessments and a reusable results-to-conversation framework.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,900&family=Bricolage+Grotesque:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="ask-ramsey.css?v=18">
+<link rel="stylesheet" href="chelintel.css?v=20">
+<link rel="stylesheet" href="case-shell.css?v=2">
+<link rel="stylesheet" href="entryways.css?v=11">
+</head>
+<body class="ci ew cs">
+
+<!-- Icon sprite (Lucide paths, 24px grid, stroke-based) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><path d="M15 12H3"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg-noise" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav__pill">
+    <a href="index.html#home" class="nav__link">Home</a>
+    <a href="index.html#work" class="nav__link is-active">Work</a>
+    <a href="index.html#about" class="nav__link">About</a>
+    <a href="index.html#resume" class="nav__link">Resume</a>
+  </div>
+  <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+    <span>Menu</span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#work">Work</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#resume">Resume</a>
+  <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
+</div>
+
+<main class="ar">
+
+  <!-- ==========================================================
+       01 — OPENING: the 15-second read
+       ========================================================== -->
+  <header class="ar-hero ci-hero ew-hero" id="top" data-rail="Opening">
+    <div class="ar-read">
+      <a href="index.html#work" class="ar-back">← Back to work</a>
+      <p class="ar-eyebrow">Ramsey Solutions / Growth / Mobile-first web</p>
+      <h1 class="ar-title">Turning curiosity into <span class="cs-em">conversation.</span></h1>
+      <p class="ar-sub">
+        I design short assessments that start with a question in someone’s social feed. They answer
+        a few questions, get a personal result, and can take that result into a chat with Ask Ramsey.
+      </p>
+      <dl class="ar-meta ci-meta">
+        
+        
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Platform</dt><dd>Mobile-first web</dd></div>
+        <div><dt>Worked with</dt><dd>Product, Engineering, QA, social and content teams</dd></div>
+        <div><dt>Status</dt><dd><span class="cs-live"><i aria-hidden="true"></i>10 live</span></dd></div>
+      </dl>
+    </div>
+
+    <!-- The 10-second read: outcome, then problem / solution / outcome -->
+    <div class="ar-wide">
+      <div class="cs-glance ew-glance2 reveal" aria-labelledby="glance-h">
+        <h2 class="cs-glance__h" id="glance-h">Impact at a glance</h2>
+        <div class="ew-glance2__grid">
+          <div class="ew-glance2__hero">
+            <span class="cs-tag cs-tag--obs">Observed</span>
+            <b><span data-count="70000" data-comma="1" data-prefix="~">~70,000</span></b>
+            <p>chats started in Ask Ramsey</p>
+          </div>
+          <div class="ew-glance2__sm" style="--d:1"><b>10</b><p>assessments shipped</p></div>
+          <div class="ew-glance2__sm" style="--d:2"><b>~30%</b><p>of people who saw a result <span>started a chat</span></p></div>
+        </div>
+        <p class="cs-glance__role">These are team results across all 10 assessments. Social and content teams made the posts that brought people in.</p>
+      </div>
+
+      <div class="ew-sum reveal" aria-label="Project summary">
+        <div><span>What I owned</span><p>The design and prototype of everything from the first question to the start of the chat. Engineering owned production.</p></div>
+        <div><span>The decision</span><p>Give people a personal answer before asking them to chat.</p></div>
+        <div><span>What shipped</span><p>Short, mobile-first assessments that end in a personal result and an invitation to ask what’s next.</p></div>
+      </div>
+    </div>
+
+    <!-- Real, live screens: Time Debt Owns (question → result → Ask Ramsey). -->
+    <figure class="ci-wider ew-trio" id="ewTrio">
+      <div class="ew-trio__row">
+        <div class="ew-trio__item" style="--i:0">
+          <span class="ew-trio__k">1 · A question they care about</span>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare">
+            <img src="assets/ew-time-intro.png" width="780" height="1688" fetchpriority="high"
+                 alt="Time Debt Owns intro: How much time does your debt own? Part of every paycheck is already spoken for. A Let’s Find Out button with About 30 seconds, Free, No sign-up">
+          </div></div>
+        </div>
+        <span class="ew-trio__link" aria-hidden="true"><i></i></span>
+        <div class="ew-trio__item" style="--i:1">
+          <span class="ew-trio__k">2 · A personal answer</span>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare">
+            <img src="assets/ew-time-result.png" width="780" height="1688"
+                 alt="Time Debt Owns result: You work 3 days a month just to make your debt payments, shown on a calendar, with a Take Back My 3 Days button">
+          </div></div>
+        </div>
+        <span class="ew-trio__link" aria-hidden="true"><i></i></span>
+        <div class="ew-trio__item" style="--i:2">
+          <span class="ew-trio__k">3 · A reason to keep going</span>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare">
+            <img src="assets/ew-time-chat.png" width="780" height="1688"
+                 alt="Ask Ramsey opening with a first message written from the result: my debt payments take 12% of my take-home pay, about 3 workdays a month. How can I take back my time from debt?">
+          </div></div>
+        </div>
+      </div>
+      <figcaption class="ci-cap">Time Debt Owns, one of our live entryways: from a question in the feed to a conversation that already knows the answer.
+        <span>Live on ramseysolutions.com · captured with sample answers.</span></figcaption>
+    </figure>
+  </header>
+
+  <!-- ==========================================================
+       02 — THE CHALLENGE: a feed, a clip, a moment of curiosity
+       ========================================================== -->
+  <section class="ar-sec" id="challenge" data-rail="The challenge" aria-labelledby="challenge-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>02</i> The challenge</p>
+      <h2 class="ar-h2 reveal" id="challenge-h">How do you introduce a product to someone who isn’t looking for it?</h2>
+      <p class="ar-deck reveal">
+        Ask Ramsey already gave people a place to ask personal financial questions. But reaching
+        people already looking for help was only part of the opportunity. <b>A bigger design
+        challenge sat earlier in the journey.</b>
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-feedx" id="ewFeed">
+        <div class="ew-feedx__phone" aria-hidden="true">
+          <div class="ew-feedx__track" id="ewFeedTrack">
+            <div class="ew-post"><span class="ew-post__who"><i></i>a friend</span><span class="ew-post__img ew-post__img--a"></span><span class="ew-post__l"></span><span class="ew-post__l ew-post__l--s"></span></div>
+            <div class="ew-post"><span class="ew-post__who"><i></i>a creator you follow</span><span class="ew-post__img ew-post__img--b"></span><span class="ew-post__l"></span></div>
+            <div class="ew-post"><span class="ew-post__who"><i></i>sponsored</span><span class="ew-post__img ew-post__img--c"></span><span class="ew-post__l ew-post__l--s"></span></div>
+            <div class="ew-post ew-post--hook" id="ewHook">
+              <span class="ew-post__who"><i class="is-r">R</i>The Ramsey Show</span>
+              <span class="ew-post__clip"><b>How much time does your debt own?</b><small>Part of every paycheck is already spoken for.</small><em>▶ clip</em></span>
+              <span class="ew-post__cta">Find out in 30 seconds →</span>
+            </div>
+            <div class="ew-post"><span class="ew-post__who"><i></i>a friend</span><span class="ew-post__img ew-post__img--b"></span><span class="ew-post__l"></span></div>
+            <div class="ew-post"><span class="ew-post__who"><i></i>sponsored</span><span class="ew-post__img ew-post__img--a"></span></div>
+          </div>
+          <span class="ew-feedx__thought" id="ewThought">“Wait… what about me?”</span>
+        </div>
+        <div class="ew-feedx__story">
+          <ol class="ew-feedx__beats">
+            <li><b>Someone is scrolling</b>, with no plan to think about money.</li>
+            <li><b>The algorithm serves a Ramsey clip</b>, whether or not they follow Ramsey.</li>
+            <li><b>A question lands:</b> it’s about <em>their</em> life, not the product.</li>
+            <li><b>For a moment, they’re curious.</b> What happens next?</li>
+          </ol>
+          <button type="button" class="ew-replay" id="ewFeedReplay"><span aria-hidden="true">↻</span> Replay the scroll</button>
+          <p class="ci-note">Illustrative feed. The hook copy is from our live Time Debt Owns entryway.</p>
+        </div>
+      </div>
+
+      <p class="ew-hmw reveal" data-cs-once><span>How might we turn a moment of curiosity</span> <em>into meaningful personal discovery?</em></p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       03 — THE STRATEGIC SHIFT: direct acquisition vs Entryways
+       ========================================================== -->
+  <section class="ar-sec" id="shift" data-rail="The strategic shift" aria-labelledby="shift-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>03</i> The strategic shift</p>
+      <h2 class="ar-h2 reveal" id="shift-h">Meet people where their curiosity begins.</h2>
+      <p class="ar-deck reveal">
+        We saw an opportunity to introduce Ask Ramsey through the questions people were already
+        starting to ask themselves. <b>What if someone could discover something meaningful about
+        their finances before being asked to start a conversation?</b> That became the foundation of Entryways.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-acq ci-flow reveal is-after" data-cs-tabs data-cs-flip>
+        <div class="ci-seg" role="tablist" aria-label="Compare acquisition approaches">
+          <button class="ci-seg__btn" role="tab" id="acq-t0" aria-controls="acq-p0" aria-selected="false" tabindex="-1" type="button">Direct acquisition</button>
+          <button class="ci-seg__btn" role="tab" id="acq-t1" aria-controls="acq-p1" aria-selected="true" tabindex="0" type="button">Entryways</button>
+          <span class="ci-seg__thumb" aria-hidden="true"></span>
+        </div>
+
+        <div class="ew-acq__panel cs-flip__panel" id="acq-p0" role="tabpanel" aria-labelledby="acq-t0" tabindex="0" hidden>
+          <ol class="ew-acq__path" style="--n:4">
+            <li style="--k:0"><span>Sees financial content</span><q>“Huh, interesting.”</q></li>
+            <li style="--k:1" class="is-ask"><span>Gets an invitation</span><b class="ew-acq__cta ew-acq__cta--generic">Try Ask Ramsey</b></li>
+            <li style="--k:2" class="is-warn"><span>Has to figure out what it is</span><q>“What is this? Is it for me?”</q></li>
+            <li style="--k:3" class="is-warn"><span>Has to decide what to ask</span><q>“…I’ll check it out later.”</q></li>
+          </ol>
+          <div class="ew-acq__value"><span>The value exchange</span><p>The customer is asked to engage with a product <b>before experiencing its value.</b></p></div>
+        </div>
+
+        <div class="ew-acq__panel cs-flip__panel is-anim" id="acq-p1" role="tabpanel" aria-labelledby="acq-t1" tabindex="0">
+          <ol class="ew-acq__path ew-acq__path--go" style="--n:6">
+            <li style="--k:0"><span>Sees relevant content</span><q>“Huh, interesting.”</q></li>
+            <li style="--k:1"><span>A personal question lands</span><b class="ew-acq__cta">See when you could be debt-free</b></li>
+            <li style="--k:2"><span>Answers a few easy questions</span><q>“Let’s find out.”</q></li>
+            <li style="--k:3"><span>Gets a personal result</span><q>“Now I know where I stand.”</q></li>
+            <li style="--k:4"><span>Sees what to explore next</span><q>“How could I get there sooner?”</q></li>
+            <li style="--k:5" class="is-end"><span>Continues into Ask Ramsey</span><q>“Help me figure out my next step.”</q></li>
+          </ol>
+          <div class="ew-acq__value ew-acq__value--go"><span>The value exchange</span><p>The customer gets <b>personalized value first</b>, then decides whether to continue.</p></div>
+        </div>
+        <p class="ci-note ew-acq__note">A strategic comparison and our product hypothesis, not a measured A/B test.</p>
+      </div>
+
+      <p class="ew-hmw ew-hmw--sm reveal" data-cs-once><span>Give people something worth exploring</span> <em>before asking them to start a conversation.</em></p>
+    </div>
+
+    <div class="ar-read">
+      <h3 class="ars-h3 ew-h3 reveal" id="hyp-h">Could curiosity become a meaningful acquisition channel?</h3>
+      <p class="ar-deck reveal">Before investing further, we needed to answer a fundamental question: would someone who met financial content in their feed complete a short assessment, get a personal result, and <b>continue into Ask Ramsey?</b></p>
+    </div>
+    <div class="ar-wide">
+      <div class="ew-hyp reveal" data-cs-tabs>
+        <div class="ew-hyp__tabs" role="tablist" aria-labelledby="hyp-h">
+          <button role="tab" id="hy-t0" aria-controls="hy-p0" aria-selected="true" tabindex="0" type="button"><i>1</i>Hypothesis</button>
+          <button role="tab" id="hy-t1" aria-controls="hy-p1" aria-selected="false" tabindex="-1" type="button"><i>2</i>Experiment</button>
+          <button role="tab" id="hy-t2" aria-controls="hy-p2" aria-selected="false" tabindex="-1" type="button"><i>3</i>Evidence</button>
+          <button role="tab" id="hy-t3" aria-controls="hy-p3" aria-selected="false" tabindex="-1" type="button"><i>4</i>Learning</button>
+        </div>
+        <div class="ew-hyp__panel cs-flip__panel is-anim" id="hy-p0" role="tabpanel" aria-labelledby="hy-t0" tabindex="0"><span>Our hypothesis</span><p>If we meet people at a moment of financial curiosity and give them immediate personal value, they’ll have a meaningful reason to keep exploring their situation inside Ask Ramsey.</p></div>
+        <div class="ew-hyp__panel cs-flip__panel" id="hy-p1" role="tabpanel" aria-labelledby="hy-t1" tabindex="0" hidden><span>What we measured</span><p>The share of people who viewed their personal result and started a conversation in Ask Ramsey. <b>We set 30% as our benchmark.</b></p></div>
+        <div class="ew-hyp__panel cs-flip__panel" id="hy-p2" role="tabpanel" aria-labelledby="hy-t2" tabindex="0" hidden><span>What happened</span><p>Across the first 10 assessments, the rate came in <b>around that benchmark</b>.</p></div>
+        <div class="ew-hyp__panel cs-flip__panel" id="hy-p3" role="tabpanel" aria-labelledby="hy-t3" tabindex="0" hidden><span>What we learned</span><p>People are willing to move from a personal result into Ask Ramsey. <b>The behavior exists</b>, so the next job is making that transition better (Chapter 12).</p></div>
+      </div>
+    </div>
+
+    <div class="ar-wide">
+      <figure class="ew-funnel reveal" aria-labelledby="funnel-cap">
+        <ol class="ew-funnel__bars">
+          <li style="--w:100%" class="is-team"><span>Sees social content</span><em class="ew-funnel__own">Social &amp; content</em></li>
+          <li style="--w:84%"><span>Opens the entryway</span></li>
+          <li style="--w:68%"><span>Completes the assessment</span><em>My focus</em></li>
+          <li style="--w:58%" class="is-focus"><span>Views the result</span></li>
+          <li style="--w:44%" class="is-focus"><span>Starts a chat</span></li>
+          <li style="--w:32%"><span>Uses a Ramsey solution</span></li>
+        </ol>
+        <div class="ew-funnel__bracket" aria-hidden="true"><b>Result → chat</b><span>our main measure</span></div>
+        <figcaption class="ci-cap" id="funnel-cap">How the work divides: content teams earn the first tap; I designed what happens from the first question through the conversation.
+          <span>Schematic, bar widths not to scale. The bracket marks the step we measured most closely.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       04 — THE JOURNEY: six stages, one live entryway
+       Data/copy in entryways.js (JOURNEY). Screens: ew-time-*.png.
+       ========================================================== -->
+  <section class="ar-sec" id="journey" data-rail="The journey" aria-labelledby="journey-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>04</i> The journey</p>
+      <h2 class="ar-h2 reveal" id="journey-h">From passive scrolling to personal discovery.</h2>
+      <p class="ar-deck reveal">
+        We designed around the customer’s changing motivation, from an unexpected moment of
+        curiosity to a question worth exploring further. Follow one live entryway, Time Debt Owns,
+        through all six stages.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-dc ew-jr reveal" id="ewJourney" data-cs-tabs data-view="customer">
+        <div class="ew-jr__bar">
+          <div class="ew-jr__view" role="group" aria-label="Perspective">
+            <button type="button" data-view="customer" aria-pressed="true">Customer perspective</button>
+            <button type="button" data-view="design" aria-pressed="false">Design strategy</button>
+            <span class="ew-jr__thumb" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="ew-replay" id="jrReplay"><span aria-hidden="true">▶</span> Play the journey</button>
+        </div>
+
+        <div class="ew-dc__body">
+          <div class="ew-dc__steps ew-jr__steps" id="jrSteps" role="tablist" aria-label="Journey stages" aria-orientation="vertical">
+            <button role="tab" id="jr-t0" aria-controls="jr-p" aria-selected="true" tabindex="0" type="button"><i>01</i><b>Discover</b><span>“I’m just scrolling.”</span></button>
+            <button role="tab" id="jr-t1" aria-controls="jr-p" aria-selected="false" tabindex="-1" type="button"><i>02</i><b>Capture</b><span>“Wait. What about me?”</span></button>
+            <button role="tab" id="jr-t2" aria-controls="jr-p" aria-selected="false" tabindex="-1" type="button"><i>03</i><b>Personalize</b><span>“Let’s find out.”</span></button>
+            <button role="tab" id="jr-t3" aria-controls="jr-p" aria-selected="false" tabindex="-1" type="button"><i>04</i><b>Deliver</b><span>“Now I know where I stand.”</span></button>
+            <button role="tab" id="jr-t4" aria-controls="jr-p" aria-selected="false" tabindex="-1" type="button"><i>05</i><b>Deepen</b><span>“What does this mean for me?”</span></button>
+            <button role="tab" id="jr-t5" aria-controls="jr-p" aria-selected="false" tabindex="-1" type="button"><i>06</i><b>Continue</b><span>“Help me figure out my next step.”</span></button>
+          </div>
+
+          <div class="ew-dc__stage" id="jr-p" role="tabpanel" aria-labelledby="jr-t0" tabindex="0">
+            <div class="ew-dc__phone-wrap">
+              <div class="ci-phone ew-dc__phone">
+                <div class="ci-phone__screen ci-phone__screen--bare ew-scroll" id="jrScreen" tabindex="0" aria-label="Journey screen">
+                  <div class="ew-jfeed" id="jrFeed" aria-hidden="true">
+                    <span class="ew-post"><span class="ew-post__who"><i></i>a friend</span><span class="ew-post__img ew-post__img--a"></span></span>
+                    <span class="ew-post ew-post--hook"><span class="ew-post__who"><i class="is-r">R</i>The Ramsey Show</span><span class="ew-post__clip"><b>How much time does your debt own?</b><em>▶ clip</em></span><span class="ew-post__cta">Find out in 30 seconds →</span></span>
+                    <span class="ew-post"><span class="ew-post__who"><i></i>sponsored</span><span class="ew-post__img ew-post__img--c"></span></span>
+                  </div>
+                  <img id="jrImg" src="assets/ew-time-intro.png" width="780" height="1688" decoding="async" alt="" hidden>
+                </div>
+              </div>
+              <div class="ew-dc__variant" id="jrVariant" role="group" aria-label="Screen" hidden></div>
+            </div>
+            <div class="ew-dc__note ew-jr__note" id="jrNote" aria-live="polite">
+              <span class="ew-dc__ch" id="jrK">Stage 01 · Discover</span>
+              <p class="ew-jr__think" id="jrThink">“I’m just scrolling.”</p>
+              <dl class="ew-jr__dl" id="jrDl">
+                <div><dt>What they do</dt><dd>Encounter relevant financial content in their feed.</dd></div>
+                <div><dt>What they want</dt><dd>Entertainment, discovery, casual interest.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <p class="ci-note ew-note">Stages 02–06 are live screens captured with sample answers. Stage 01 is an illustrative feed; content teams create and distribute the clips.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       05 — DIFFERENT MOTIVATIONS: a selection of entryways
+       ========================================================== -->
+  <section class="ar-sec" id="motivations" data-rail="Motivations" aria-labelledby="motivations-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>05</i> Designing for different motivations</p>
+      <h2 class="ar-h2 reveal" id="motivations-h">Curiosity doesn’t always look the same.</h2>
+      <p class="ar-deck reveal">
+        Some people want to know how they compare. Some want reassurance. Others want to see what
+        might be possible. <b>Each entryway has to reflect the motivation that brought someone in.</b>
+        A selection from the work so far:
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-mot reveal" data-cs-tabs>
+        <div class="ew-mot__tabs" role="tablist" aria-label="Customer motivations">
+          <button role="tab" id="mo-t0" aria-controls="mo-p0" aria-selected="true" tabindex="0" type="button"><b>A new perspective</b><span>“What is my debt really costing me?”</span></button>
+          <button role="tab" id="mo-t1" aria-controls="mo-p1" aria-selected="false" tabindex="-1" type="button"><b>Comparison</b><span>“How am I doing compared with everyone else?”</span></button>
+          <button role="tab" id="mo-t2" aria-controls="mo-p2" aria-selected="false" tabindex="-1" type="button"><b>Relief</b><span>“When could I finally be debt-free?”</span></button>
+          <button role="tab" id="mo-t3" aria-controls="mo-p3" aria-selected="false" tabindex="-1" type="button"><b>Future possibility</b><span>“Could I become a millionaire?”</span></button>
+        </div>
+
+        <div class="ew-mot__panel cs-flip__panel is-anim" id="mo-p0" role="tabpanel" aria-labelledby="mo-t0" tabindex="0">
+          <div class="ew-mot__shot"><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-result.png" width="780" height="1688" loading="lazy" decoding="async" alt="Time Debt Owns result: 3 days a month, shown as crossed-off days on a calendar"></div></div></div>
+          <div class="ew-mot__body">
+            <p class="ew-mot__ex"><b>Time Debt Owns</b><span class="cs-tag cs-tag--obs">Live</span></p>
+            <dl>
+              <div><dt>The hook</dt><dd>“How much time does your debt own?”</dd></div>
+              <div><dt>Design opportunity</dt><dd>Reframe a familiar number (monthly payments) into something people feel: days of their month.</dd></div>
+              <div><dt>Result preview</dt><dd>Workdays and hours a month, on a calendar.</dd></div>
+              <div><dt>The next question</dt><dd><span class="ew-q">How to get my 3 days to 0?</span></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ew-mot__panel cs-flip__panel" id="mo-p1" role="tabpanel" aria-labelledby="mo-t1" tabindex="0" hidden>
+          <div class="ew-mot__shot"><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" aria-label="Consumer Debt Comparison result, scrollable"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="Consumer Debt Comparison result: You have more debt than 89% of Americans. But small steps can make a big difference. A breakdown by debt type follows"></div></div></div>
+          <div class="ew-mot__body">
+            <p class="ew-mot__ex"><b>Consumer Debt Comparison</b><span class="cs-tag ew-tag--test">In testing</span></p>
+            <dl>
+              <div><dt>The hook</dt><dd>“Do you have more debt than most Americans?”</dd></div>
+              <div><dt>Design opportunity</dt><dd>Give personally meaningful context without creating unnecessary shame: “But small steps can make a big difference.”</dd></div>
+              <div><dt>Result preview</dt><dd>A percentile against all Americans, then a breakdown by debt type.</dd></div>
+              <div><dt>The next question</dt><dd><span class="ew-q">Can I pay these off fast?</span></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ew-mot__panel cs-flip__panel" id="mo-p2" role="tabpanel" aria-labelledby="mo-t2" tabindex="0" hidden>
+          <div class="ew-mot__shot"><div class="ci-phone ci-phone--light"><div class="ci-phone__screen">
+            <div class="ew-scr" role="img" aria-label="Illustrative recreation of a Debt-Free Date result: your debt-free date is December 2029, 36 months away, with a button to build the plan">
+              <span class="ew-scr__kick">Your debt-free date</span>
+              <b class="ew-scr__big">Dec 2029</b>
+              <span class="ew-scr__sub">36 months from today</span>
+              <div class="ew-scr__line"><i></i><span>Today</span><span>Debt-free</span></div>
+              <div class="ew-scr__card"><b>You could get there sooner</b><span>See what changes your date</span></div>
+              <span class="ew-scr__cta">Build my 36-month plan <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </div></div></div>
+          <div class="ew-mot__body">
+            <p class="ew-mot__ex"><b>Debt-Free Date</b><span class="cs-tag">Early experiment</span></p>
+            <dl>
+              <div><dt>The hook</dt><dd>“When could you actually be debt-free?”</dd></div>
+              <div><dt>Design opportunity</dt><dd>Reduce uncertainty and give a sense of direction: a finish line makes debt feel finite.</dd></div>
+              <div><dt>Result preview</dt><dd>A personal debt-free date and timeline.</dd></div>
+              <div><dt>The next question</dt><dd><span class="ew-q">How could I get there sooner?</span></dd></div>
+            </dl>
+            <p class="ci-note">Illustrative recreation with example data. This early experiment is where our usability research came from (Chapter 09).</p>
+          </div>
+        </div>
+
+        <div class="ew-mot__panel cs-flip__panel" id="mo-p3" role="tabpanel" aria-labelledby="mo-t3" tabindex="0" hidden>
+          <div class="ew-mot__shot ew-mot__shot--concept" aria-hidden="true"><span>Concept</span><b>Future Millionaire</b><small>Screens not shown</small></div>
+          <div class="ew-mot__body">
+            <p class="ew-mot__ex"><b>Future Millionaire</b><span class="cs-tag cs-tag--exp">Concept</span></p>
+            <dl>
+              <div><dt>The hook</dt><dd>“Could you become a millionaire?”</dd></div>
+              <div><dt>Design opportunity</dt><dd>Make a distant possibility feel understandable and tangible, without overpromising.</dd></div>
+              <div><dt>Result preview</dt><dd>A projected milestone, and what drives it.</dd></div>
+              <div><dt>The next question</dt><dd><span class="ew-q">What habits would get me there?</span></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="ci-note ew-mot__note">Four motivations, one shape: hook → a few questions → personal result → an outcome-named next question. A selection, not every experiment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       06 — THE RESULT WAS THE BRIDGE: Think · Believe · Act on a
+       real results page (ew-time-result-full.png, regions measured
+       on the live page: % of image height).
+       ========================================================== -->
+  <section class="ar-sec" id="bridge" data-rail="The result" aria-labelledby="bridge-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>06</i> The most important moment</p>
+      <h2 class="ar-h2 ew-turn__h reveal" id="bridge-h">The result was <span>the bridge.</span></h2>
+      <p class="ar-deck reveal">
+        The assessment earned someone’s attention. The result had to earn their willingness to
+        continue: <b>answer the original question well, then help them see what to explore next.</b>
+        I organized every results page around three stages.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-tba2 reveal" id="ewTba" data-cs-tabs data-stage="0">
+        <div class="ew-tba2__tabs" role="tablist" aria-label="Think, Believe, Act">
+          <button role="tab" id="tb-t0" aria-controls="tb-p" aria-selected="true" tabindex="0" type="button"><i>1</i><b>Think</b><span>What do I understand?</span></button>
+          <button role="tab" id="tb-t1" aria-controls="tb-p" aria-selected="false" tabindex="-1" type="button"><i>2</i><b>Believe</b><span>What’s possible?</span></button>
+          <button role="tab" id="tb-t2" aria-controls="tb-p" aria-selected="false" tabindex="-1" type="button"><i>3</i><b>Act</b><span>What can I do next?</span></button>
+        </div>
+        <div class="ew-tba2__stage" id="tb-p" role="tabpanel" aria-labelledby="tb-t0" tabindex="0">
+          <div class="ew-tba2__phone ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" id="tbScreen" tabindex="0" aria-label="Time Debt Owns full results page, scrollable">
+            <div class="ew-tba2__img">
+              <img src="assets/ew-time-result-full.png" width="780" height="2884" loading="lazy" decoding="async"
+                   alt="The full Time Debt Owns results page: You work 3 days a month just to make your debt payments, 21 hours, a calendar and Show Me The Math; then Debt is still a thief, zero days is within reach; then Explore Your Next Step with three suggested questions, an ask-your-own field, Start Over and Take Back My 3 Days">
+              <span class="ew-tba2__hl" id="tbHl" aria-hidden="true"></span>
+            </div>
+          </div></div>
+          <div class="ew-tba2__note" id="tbNote" aria-live="polite">
+            <span class="ew-dc__ch" id="tbK">Think · deliver the promise</span>
+            <h3 id="tbH">“What do I understand about my situation?”</h3>
+            <ul id="tbList">
+              <li><b>The promised answer, first:</b> “You work 3 days a month just to make your debt payments.”</li>
+              <li><b>Made tangible:</b> 21 hours, and three crossed-off days on a calendar.</li>
+              <li><b>Credible:</b> “Show Me The Math” opens the full calculation on demand.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="ci-note ew-note">Live results page, captured with sample answers. The stages are design intent; each wasn’t validated on its own.</p>
+      </div>
+
+      <p class="ew-hmw ew-hmw--sm reveal" data-cs-once><span>The better we answered someone’s first question,</span> <em>the more relevant their next question could become.</em></p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       07 — DESIGNING FOR DIFFERENT EMOTIONS (real sentiment question + the two
+            result designs, Consumer Debt Comparison)
+       ========================================================== -->
+  <section class="ar-sec" id="emotion" data-rail="Emotion" aria-labelledby="emotion-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>07</i> Designing for human emotions</p>
+      <h2 class="ar-h2 reveal" id="emotion-h">The same result can mean something different to two people.</h2>
+      <p class="ar-deck reveal">
+        Two people with identical debt can feel completely differently about it. So Consumer Debt
+        Comparison asks, then responds to <b>both the financial result and self-reported sentiment.</b>
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-real ew-real--3 reveal">
+        <figure>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-debt-q3-feeling.png" width="390" height="844" loading="lazy" decoding="async" alt="Step 3 of 3: How do you feel about your debt? No wrong answer. It does not change your score. Five options from I feel in control, I’m not worried to I feel overwhelmed and scared, with I’m concerned about it selected"></div></div>
+          <figcaption>
+            <span class="ew-real__k">The question</span>
+            <b>Ask how they feel, without judgment</b>
+            <p>“No wrong answer. It does not change your score.”</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" role="region" aria-label="Result designed for someone who is not worried, scrollable"><img src="assets/ew-debt-result-less.png" width="390" height="1534" loading="lazy" decoding="async" alt="Result for someone not worried, with a small debt: You’re doing better than 55% of Americans. Keep going. Less debt leaves more room for your future. A debt breakdown follows"></div></div>
+          <figcaption>
+            <span class="ew-real__k">Not worried</span>
+            <b>Encourage, then challenge</b>
+            <p>“Keep going. Less debt leaves more room for your future.”</p>
+            <span class="ew-real__crop"><img src="assets/ew-debt-result-less.png" width="390" height="1534" loading="lazy" decoding="async" alt="Suggested questions: What could I be missing? Is my debt a problem?"></span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" role="region" aria-label="Result designed for someone who is worried, scrollable"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="Result for someone worried, with a large balance: You have more debt than 89% of Americans. But small steps can make a big difference. A breakdown by debt type follows"></div></div>
+          <figcaption>
+            <span class="ew-real__k">Worried</span>
+            <b>Reassure, then give a first step</b>
+            <p>“But small steps can make a big difference.”</p>
+            <span class="ew-real__crop"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="Suggested questions: Where do I even start? Is this fixable?"></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="ci-note ew-note"><span class="cs-tag ew-tag--test">Prototype</span> Real Consumer Debt Comparison screens with sample answers, in testing. Scroll inside the results to see the full page. The two samples also differ in how much is owed.</p>
+
+      <div class="ew-pers reveal">
+        <div>
+          <span class="ew-pers__k"><svg aria-hidden="true"><use href="#i-calc"/></svg>Financial personalization</span>
+          <p class="ew-pers__q">“What’s your situation?”</p>
+          <p>Changes the <b>numbers</b>: the date, the breakdown, the math.</p>
+        </div>
+        <div class="ew-pers__plus" aria-hidden="true">+</div>
+        <div>
+          <span class="ew-pers__k"><svg aria-hidden="true"><use href="#i-heart"/></svg>Behavioral personalization</span>
+          <p class="ew-pers__q">“How do you feel about it?”</p>
+          <p>Changes the <b>framing</b>: the interpretation, the opportunity, and the next step worth offering.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-read">
+      <p class="ar-key reveal">
+        <b>Why it matters:</b> most calculators personalize the math and stop there. The next
+        action depends on motivation, so the results page has to respond to how someone feels,
+        not only what they owe.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       08 — THE TRANSITION INTO ASK RAMSEY
+       ========================================================== -->
+  <section class="ar-sec" id="ai" data-rail="The transition" aria-labelledby="ai-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>08</i> The transition into Ask Ramsey</p>
+      <h2 class="ar-h2 reveal" id="ai-h">Making the next step feel like a continuation.</h2>
+      <p class="ar-deck reveal">
+        Someone who just learned their debt-free date isn’t necessarily looking for an AI chatbot.
+        They’re wondering how much to pay each month, whether the estimate is realistic, or how to
+        get there sooner. <b>Those questions are the natural opening for personalized guidance.</b>
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-hand ew-hand--real ci-flow reveal" data-cs-tabs data-cs-flip>
+        <div class="ci-seg" role="tablist" aria-label="Choose an entryway">
+          <button class="ci-seg__btn" role="tab" id="hand-t0" aria-controls="hand-p0" aria-selected="true" tabindex="0" type="button">Time Debt Owns</button>
+          <button class="ci-seg__btn" role="tab" id="hand-t1" aria-controls="hand-p1" aria-selected="false" tabindex="-1" type="button">Debt Comparison</button>
+          <span class="ci-seg__thumb" aria-hidden="true"></span>
+        </div>
+
+        <div class="ew-hand__panel is-anim" id="hand-p0" role="tabpanel" aria-labelledby="hand-t0" tabindex="0">
+          <div class="ew-real ew-real--2">
+            <figure>
+              <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-next.png" width="780" height="1688" loading="lazy" decoding="async" alt="Time Debt Owns next steps: Explore Your Next Step. Get personalized answers to these questions based on your results. Three suggested questions, an Or ask your own question field, and the line Free, AI-powered guidance from Ramsey"></div></div>
+              <figcaption>
+                <span class="ew-real__k">The invitation</span>
+                <b>Setting expectations before the tap</b>
+                <p>“Based on your results” and “Free · AI-powered guidance from Ramsey” say what comes next. Three questions written from the result, plus their own.</p>
+              </figcaption>
+            </figure>
+            <svg class="ew-hand__arr" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <figure>
+              <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-chat.png" width="780" height="1688" loading="lazy" decoding="async" alt="Ask Ramsey opened from Time Debt Owns with the first message written from the results: My debt payments take 12% of my take-home pay, about 3 workdays of every month. How can I take back my time from debt? The reply breaks the time down by debt"></div></div>
+              <figcaption>
+                <span class="ew-real__k">Ask Ramsey</span>
+                <b>Context carried into the conversation</b>
+                <p>“Take Back My 3 Days” opens with a first message already written from the result. The reply starts from their numbers: cards cost about 0.9 workdays, the car about 1.7.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="ci-note ew-note"><span class="cs-tag cs-tag--obs">Live</span> Real screens, captured with sample answers.</p>
+        </div>
+
+        <div class="ew-hand__panel" id="hand-p1" role="tabpanel" aria-labelledby="hand-t1" tabindex="0" hidden>
+          <div class="ew-real ew-real--2">
+            <figure>
+              <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-real__end"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="End of the Consumer Debt Comparison result: the breakdown by debt type, then Ask about your results with suggested questions Where do I even start? and Is this fixable?, an open question field, and Powered by Ask Ramsey"></div></div>
+              <figcaption>
+                <span class="ew-real__k">The invitation</span>
+                <b>The question is already on the results page</b>
+                <p>“Ask about your results” offers “Where do I even start?” or a blank field, and says it’s “Powered by Ask Ramsey.”</p>
+              </figcaption>
+            </figure>
+            <svg class="ew-hand__arr" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <figure>
+              <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-debt-chat.png" width="390" height="844" loading="lazy" decoding="async" alt="Ask Ramsey with a pinned results card: You have more debt than 79% of Americans, $35,000 in debt, 3 debt types, Overwhelmed. The person asks Where do I even start? and the reply uses their numbers, then asks how much extra they could put toward debt each month"></div></div>
+              <figcaption>
+                <span class="ew-real__k">Ask Ramsey</span>
+                <b>The result comes with them</b>
+                <p>The results card stays pinned above the chat, including how they feel. The reply uses their numbers and asks one easy question, with quick answers to tap.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="ci-note ew-note"><span class="cs-tag ew-tag--test">Prototype</span> The clearer handoff I’m proposing. It’s in testing, not released. The two screens use different sample answers, so the totals don’t match.</p>
+        </div>
+      </div>
+
+      <ul class="ew-why6 reveal" aria-label="What the transition has to do">
+        <li><b>Maintain context</b><span>Carry the result forward, so nobody retypes it.</span></li>
+        <li><b>Set expectations</b><span>Say that Ask Ramsey is next, before the tap.</span></li>
+        <li><b>Clarify the destination</b><span>“AI-powered guidance from Ramsey,” not a mystery link.</span></li>
+        <li><b>Make it relevant</b><span>Questions written from their result.</span></li>
+        <li><b>Keep them in control</b><span>Pick a question, or ask their own.</span></li>
+        <li><b>Value before commitment</b><span>The answer comes first; the conversation is optional.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       09 — WHAT RESEARCH CHALLENGED (Debt-Free Date usability)
+       ========================================================== -->
+  <section class="ar-sec" id="research" data-rail="Research" aria-labelledby="research-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>09</i> What research challenged</p>
+      <h2 class="ar-h2 reveal" id="research-h">Four of five people expected a payoff plan. We gave them a chat.</h2>
+      <p class="ar-deck reveal">
+        The early Debt-Free Date assessment asked five quick questions, then estimated when someone
+        could be debt-free. In usability testing with five participants, <b>four expected a payoff plan</b>
+        next. They landed in a chatbot, and the jump felt jarring.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-exp">
+        <div class="ew-exp__side">
+          <blockquote class="ew-quote reveal">
+            <p>“I’ll click the 46-month plan and it’ll show me how much per month.”</p>
+            <footer>Usability participant, Debt-Free Date study</footer>
+          </blockquote>
+          <div class="ew-dots reveal" role="img" aria-label="4 of 5 participants expected a payoff plan">
+            <span class="ew-dots__row"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+            <p><b>4 of 5</b> participants expected a payoff plan.</p>
+          </div>
+        </div>
+
+        <div class="ew-xr reveal" data-cs-tabs>
+          <div class="ew-xr__tabs" role="tablist" aria-label="Expectation versus reality">
+            <button role="tab" id="xr-t0" aria-controls="xr-p0" aria-selected="true" tabindex="0" type="button">What they expected</button>
+            <button role="tab" id="xr-t1" aria-controls="xr-p1" aria-selected="false" tabindex="-1" type="button">What happened</button>
+          </div>
+          <div class="ew-xr__panel cs-flip__panel is-anim" id="xr-p0" role="tabpanel" aria-labelledby="xr-t0" tabindex="0">
+            <div class="ew-xr__plan" aria-hidden="true">
+              <span>Your plan</span>
+              <i style="--w:92%"></i><i style="--w:74%"></i><i style="--w:84%"></i><i style="--w:60%"></i>
+            </div>
+            <p class="ew-xr__say">“I’ll see a personalized plan based on my results.”</p>
+          </div>
+          <div class="ew-xr__panel cs-flip__panel" id="xr-p1" role="tabpanel" aria-labelledby="xr-t1" tabindex="0" hidden>
+            <div class="ew-xr__chat" aria-hidden="true"><span>Ask Ramsey</span><b>Hi! How can I help you today?</b><i></i></div>
+            <p class="ew-xr__say">They landed in an AI conversation and had to start explaining again.</p>
+          </div>
+          <p class="ew-xr__gap"><b>Design opportunity:</b> make the destination and the value of the conversation clear before someone commits to the next step.</p>
+          <p class="ci-note">Expectation and outcome are summaries of what participants described, not additional quotes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-reframe" id="ewReframe">
+        <p class="ew-reframe__k">The design problem shifted from</p>
+        <p class="ew-reframe__old"><span>“How might we get more people to click a button?”</span></p>
+        <p class="ew-reframe__k ew-reframe__k--to">to</p>
+        <p class="ew-reframe__new">“How might we create enough <em>understanding</em>, <em>confidence</em>, and <em>curiosity</em> that personalized guidance becomes a meaningful next step?”</p>
+      </div>
+
+      <p class="ci-sub-k reveal ew-subk">How we responded: what’s live, and what’s still a prototype</p>
+      <ol class="ew-resp reveal">
+        <li><b>Clarify that Ask Ramsey is next</b><span class="cs-tag cs-tag--obs">Live</span><p>“Free · AI-powered guidance from Ramsey” sits right under the next-step questions.</p></li>
+        <li><b>Explain the value of continuing</b><span class="cs-tag cs-tag--obs">Live</span><p>“Get personalized answers to these questions based on your results.”</p></li>
+        <li><b>Make next questions relevant to the result</b><span class="cs-tag cs-tag--obs">Live</span><p>“How to get my 3 days to 0?” instead of “Chat with us.”</p></li>
+        <li><b>Carry the result into the conversation</b><span class="cs-tag cs-tag--obs">Live</span><p>The first message is written from their answers (Chapter 08).</p></li>
+        <li><b>Show the result inside Ask Ramsey</b><span class="cs-tag ew-tag--test">Prototype</span><p>Consumer Debt Comparison pins the results card above the chat.</p></li>
+        <li><b>Answer the “plan” expectation directly</b><span class="cs-tag cs-tag--exp">Exploration</span><p>A payoff breakdown before, or inside, the conversation.</p></li>
+      </ol>
+
+      <details class="ar-x reveal">
+        <summary><span class="ar-x__t">The full synthesis: what we saw, expected, and changed</span><span class="ar-x__arr" aria-hidden="true">↓</span></summary>
+        <div class="ar-x__body">
+          <div class="ew-synth" role="table" aria-label="Research synthesis">
+            <div class="ew-synth__head" role="row">
+              <span role="columnheader">Observation</span><span role="columnheader">Customer expectation</span><span role="columnheader">Design implication</span>
+            </div>
+            <div class="ew-synth__row" role="row">
+              <span role="cell"><svg aria-hidden="true"><use href="#i-file"/></svg>Four of five participants expected a payoff plan</span>
+              <span role="cell">“My result is the start of a plan.”</span>
+              <span role="cell">Treat the result as a promise the next step must keep.</span>
+            </div>
+            <div class="ew-synth__row" role="row">
+              <span role="cell"><svg aria-hidden="true"><use href="#i-calc"/></svg>People asked how their date was calculated</span>
+              <span role="cell">“Show me why I should trust this.”</span>
+              <span role="cell">Make the math visible, on demand.</span>
+            </div>
+            <div class="ew-synth__row" role="row">
+              <span role="cell"><svg aria-hidden="true"><use href="#i-chat"/></svg>The move into a chatbot felt jarring</span>
+              <span role="cell">“I thought I was getting a plan, not a chat.”</span>
+              <span role="cell">Say what happens next, before it happens.</span>
+            </div>
+            <div class="ew-synth__row" role="row">
+              <span role="cell"><svg aria-hidden="true"><use href="#i-login"/></svg>Sign-in added friction at the hand-off</span>
+              <span role="cell">“Why do I need an account for this?”</span>
+              <span role="cell">Earn the sign-in by showing its value first.</span>
+            </div>
+          </div>
+          <p class="ci-note">Expectation lines summarize participant sentiment; the only verbatim quote is the one above.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       10 — DESIGN & DEVELOPMENT
+       A · from brief to build (six activities, Consumer Debt
+           Comparison; real brief + prototype screens; data in JS)
+       B · designing directly in the experience (real behaviors;
+           author-only placeholders shown with ?dev=1)
+       C · an evolving design system (shared vs flexible, real screens
+           from two entryways; overlay boxes measured on the assets)
+       ========================================================== -->
+  <section class="ar-sec" id="build" data-rail="Design &amp; development" aria-labelledby="build-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>10</i> Design &amp; development</p>
+      <h2 class="ar-h2 reveal" id="build-h">Designing at the speed of experimentation.</h2>
+      <p class="ar-deck reveal">
+        We wanted to test many ideas, so the workflow had to be quick. I set up my own AI-assisted development environment, so I could move
+        directly from a customer motivation to a <b>functional experience</b>, exploring
+        interactions, conditional logic, and personalized results in working code while
+        collaborating with product and engineering.
+      </p>
+    </div>
+    <div class="ar-wide">
+      <p class="ew-hmw ew-hmw--sm reveal" data-cs-once><span>The faster I could make an idea tangible,</span> <em>the sooner we could tell whether it was worth pursuing.</em></p>
+    </div>
+
+    <!-- A · From brief to build -->
+    <div class="ar-read">
+      <h3 class="ars-h3 ew-h3 reveal" id="wf-h">From brief to build.</h3>
+      <p class="ar-deck reveal">Follow one entryway, Consumer Debt Comparison, from its content brief to a working prototype. Switch between my thinking and where AI helped.</p>
+    </div>
+    <div class="ar-wide">
+      <div class="ew-dc ew-wf reveal" id="ewWf" data-cs-tabs data-view="me">
+        <div class="ew-jr__bar">
+          <div class="ew-jr__view ew-wf__view" role="group" aria-label="Perspective">
+            <button type="button" data-view="me" aria-pressed="true">My thinking</button>
+            <button type="button" data-view="ai" aria-pressed="false">AI collaboration</button>
+            <span class="ew-jr__thumb" aria-hidden="true"></span>
+          </div>
+          <span class="ew-wf__loop"><span aria-hidden="true">↺</span> Build, refine, and learn loop back into each other</span>
+        </div>
+        <div class="ew-dc__body">
+          <div class="ew-dc__steps ew-wf__steps" id="wfSteps" role="tablist" aria-label="Workflow activities" aria-orientation="vertical">
+            <button role="tab" id="wf-t0" aria-controls="wf-p" aria-selected="true" tabindex="0" type="button"><i>01</i><b>Frame the opportunity</b><span>What are we trying to learn?</span></button>
+            <button role="tab" id="wf-t1" aria-controls="wf-p" aria-selected="false" tabindex="-1" type="button"><i>02</i><b>Define the psychology</b><span>Why would someone continue?</span></button>
+            <button role="tab" id="wf-t2" aria-controls="wf-p" aria-selected="false" tabindex="-1" type="button"><i>03</i><b>Architect the experience</b><span>What do we need to know?</span></button>
+            <button role="tab" id="wf-t3" aria-controls="wf-p" aria-selected="false" tabindex="-1" type="button"><i>04</i><b>Build the experience</b><span>How should it look and behave?</span></button>
+            <button role="tab" id="wf-t4" aria-controls="wf-p" aria-selected="false" tabindex="-1" type="button"><i>05</i><b>Refine and review</b><span>Does it deliver the promise?</span></button>
+            <button role="tab" id="wf-t5" aria-controls="wf-p" aria-selected="false" tabindex="-1" type="button"><i>06</i><b>Learn and improve</b><span>Did it create the behavior?</span></button>
+          </div>
+          <div class="ew-wf__stage" id="wf-p" role="tabpanel" aria-labelledby="wf-t0" tabindex="0">
+            <div class="ew-wf__vis" id="wfVis">
+              <figure class="ew-wf__art is-on" data-art="brief-top"><img src="assets/ew-brief-top.png" width="1288" height="418" loading="lazy" decoding="async" alt="Entryway brief, How Does Your Debt Compare? Problem this solves: people with debt don’t know where they stand, so a balance feels either too scary to look at or too small to worry about. User outcome: users see how their consumer debt compares to other Americans in debt, feel reassured if scared or challenged if not worried, and start a conversation with Ask Ramsey. Measured by percent of people who see their score and continue into Ask Ramsey"></figure>
+              <figure class="ew-wf__art" data-art="brief-concept"><img src="assets/ew-brief-concept.png" width="1288" height="805" loading="lazy" decoding="async" alt="Brief, post and entryway concept: hook, how does my consumer debt compare with the average American; psychological nudge from content, social comparison; questions on balances, sentiment and debt types; results as a comparison against other Americans; open questions that reassure the scared and confront the not worried; nudges to Ask Ramsey of control and agency, or loss aversion"></figure>
+              <div class="ew-wf__art ew-logic" data-art="logic" role="img" aria-label="Experience architecture: three inputs, debt types, balances and how you feel, feed a comparison against all Americans. The result branches on feeling: concerned or overwhelmed people are reassured and offered control; people who aren’t worried are challenged with what debt costs them. Both lead to an Ask Ramsey invitation written for that branch">
+                <div class="ew-logic__col"><span>Inputs</span><b>Debt types</b><b>Rough balances</b><b>How you feel</b></div>
+                <div class="ew-logic__col ew-logic__col--mid"><span>Logic</span><b>Compare with all Americans</b><b>Percentile + typical balance</b></div>
+                <div class="ew-logic__col"><span>Branch on feeling</span><b class="is-a">Scared → reassure<small>“How can I get my debt under control?”</small></b><b class="is-b">Not worried → confront<small>“So what?”</small></b></div>
+                <div class="ew-logic__col"><span>Next step</span><b>Ask Ramsey invitation, written for the branch</b></div>
+              </div>
+              <div class="ew-wf__art ew-wf__phones" data-art="build">
+                <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-debt-q1-selected.png" width="390" height="844" loading="lazy" decoding="async" alt="Built screen: What kinds of debt do you have? Icon tiles with credit cards and car loans selected"></div></div>
+                <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-debt-q3-feeling.png" width="390" height="844" loading="lazy" decoding="async" alt="Built screen: How do you feel about your debt? No wrong answer. It does not change your score"></div></div>
+              </div>
+              <div class="ew-wf__art ew-wf__phones" data-art="refine">
+                <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" aria-label="Result, less debt than most, scrollable"><img src="assets/ew-debt-result-less.png" width="390" height="1534" loading="lazy" decoding="async" alt="Result for less debt: you’re doing better than 55% of Americans. Keep going"></div></div>
+                <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" aria-label="Result, more debt than most, scrollable"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="Result for more debt: you have more debt than 89% of Americans. But small steps can make a big difference"></div></div>
+              </div>
+              <div class="ew-wf__art ew-learn" data-art="learn" role="img" aria-label="Learning loop: hypothesis, build, measure the share of people who see their score and continue into Ask Ramsey, learn, then a new hypothesis">
+                <ol><li>Hypothesis</li><li>Build</li><li class="is-key">Measure<small>% who see their score and continue into Ask Ramsey</small></li><li>Learn</li></ol>
+                <p>“Shares and comments show reach, not conversion.” <small>From the brief</small></p>
+              </div>
+            </div>
+            <div class="ew-dc__note ew-wf__note" id="wfNote" aria-live="polite">
+              <span class="ew-dc__ch" id="wfK">01 · My thinking</span>
+              <h4 id="wfQ">What are we trying to learn?</h4>
+              <ul id="wfList"></ul>
+              <p class="ew-wf__out" id="wfOut"></p>
+            </div>
+          </div>
+        </div>
+        <p class="ci-note ew-note">Real brief and prototype screens (Consumer Debt Comparison is in testing). The build evolved from the brief: for example, the brief’s 1–100 score became a plain-language percentile.</p>
+      </div>
+    </div>
+
+    <!-- B · Designing directly in the experience -->
+    <div class="ar-read">
+      <h3 class="ars-h3 ew-h3 reveal" id="env-h">Designing directly in the experience.</h3>
+      <p class="ar-deck reveal">
+        Working in my own development environment changed how I approached these projects. I could
+        experience the whole journey, test scenarios, and judge content and behavior together,
+        making decisions <b>inside a working product</b> instead of describing them.
+      </p>
+    </div>
+    <div class="ar-wide">
+      <div class="ew-env reveal" data-cs-tabs>
+        <div class="ew-env__tabs" role="tablist" aria-label="Change something, see it respond">
+          <button role="tab" id="env-t0" aria-controls="env-p0" aria-selected="true" tabindex="0" type="button">Change an answer</button>
+          <button role="tab" id="env-t1" aria-controls="env-p1" aria-selected="false" tabindex="-1" type="button">Change the scenario</button>
+          <button role="tab" id="env-t2" aria-controls="env-p2" aria-selected="false" tabindex="-1" type="button">Open the reasoning</button>
+        </div>
+        <div class="ew-env__panel cs-flip__panel is-anim" id="env-p0" role="tabpanel" aria-labelledby="env-t0" tabindex="0">
+          <div class="ew-env__pair">
+            <figure><figcaption>Before: nothing picked · <b>Step 2 of 3</b></figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-q2-empty.png" width="780" height="1688" loading="lazy" decoding="async" alt="Which debts do you pay on each month? Nothing selected, Step 2 of 3, Next disabled"></div></div></figure>
+            <span class="ew-env__arr" aria-hidden="true">→</span>
+            <figure><figcaption>After: two debts · <b>Step 2 of 4</b></figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-q2-debts.png" width="780" height="1688" loading="lazy" decoding="async" alt="The same screen with credit cards and car payment selected; the progress now reads Step 2 of 4 and Next is enabled"></div></div></figure>
+          </div>
+          <p class="ew-env__say">The flow grows to fit their answers: one payment question per debt they pick, and nothing more. Logic like this is easier to get right when you can click through it.</p>
+        </div>
+        <div class="ew-env__panel cs-flip__panel" id="env-p1" role="tabpanel" aria-labelledby="env-t1" tabindex="0" hidden>
+          <div class="ew-env__pair">
+            <figure><figcaption>Less debt than most</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" aria-label="Scrollable result"><img src="assets/ew-debt-result-less.png" width="390" height="1534" loading="lazy" decoding="async" alt="You’re doing better than 55% of Americans. Keep going. Less debt leaves more room for your future"></div></div></figure>
+            <span class="ew-env__arr" aria-hidden="true">↔</span>
+            <figure><figcaption>More debt than most</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-scroll" tabindex="0" aria-label="Scrollable result"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="You have more debt than 89% of Americans. But small steps can make a big difference"></div></div></figure>
+          </div>
+          <p class="ew-env__say">Same components, different emotional framing. Testing many scenarios end to end is how the tone gets tuned: encouraging without excusing, honest without shaming.</p>
+        </div>
+        <div class="ew-env__panel cs-flip__panel" id="env-p2" role="tabpanel" aria-labelledby="env-t2" tabindex="0" hidden>
+          <div class="ew-env__pair">
+            <figure><figcaption>The result</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-result.png" width="780" height="1688" loading="lazy" decoding="async" alt="You work 3 days a month just to make your debt payments"></div></div></figure>
+            <span class="ew-env__arr" aria-hidden="true">→</span>
+            <figure><figcaption>“Show Me The Math”</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-math.png" width="780" height="1688" loading="lazy" decoding="async" alt="Here’s the Math sheet with take-home pay, payments, share, hours, and workdays"></div></div></figure>
+          </div>
+          <p class="ew-env__say">Every number on the result has to trace back to a visible calculation. Building it myself meant checking the math and the copy against each other as I went.</p>
+        </div>
+        <p class="ci-note">Real entryway behavior, captured from Time Debt Owns (live) and Consumer Debt Comparison (in testing).</p>
+      </div>
+
+    </div>
+
+    <!-- C · An evolving design system -->
+    <div class="ar-read">
+      <h3 class="ars-h3 ew-h3 reveal" id="ds-h">Build quickly. Reuse what works.</h3>
+      <p class="ar-deck reveal">
+        As we built more entryways, recurring patterns emerged. Topics differ, but many share the
+        same underlying structure. We’re gradually turning those patterns into a <b>lightweight,
+        evolving component system</b> that helps us move faster and stay consistent, while leaving
+        room to experiment.
+      </p>
+    </div>
+    <div class="ar-wide">
+      <div class="ew-ds reveal" id="ewDs" data-ew="time" data-show="exp">
+        <div class="ew-ds__bar">
+          <div class="ew-ds__pick" role="group" aria-label="Entryway">
+            <button type="button" data-ew="time" aria-pressed="true">Time Debt Owns</button>
+            <button type="button" data-ew="debt" aria-pressed="false">Consumer Debt Comparison</button>
+          </div>
+          <div class="ew-jr__view ew-ds__view" role="group" aria-label="View">
+            <button type="button" data-show="exp" aria-pressed="true">Experience</button>
+            <button type="button" data-show="sys" aria-pressed="false">Show shared components</button>
+            <span class="ew-jr__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <h4 class="ew-ds__h">One foundation. Different experiences.</h4>
+        <div class="ew-ds__row" id="dsRow">
+          <!-- slots filled by entryways.js; first state written here for no-JS -->
+          <figure class="ew-ds__fig"><figcaption>Question</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-ds__scr"><img src="assets/ew-time-q2-debts.png" width="780" height="1688" loading="lazy" decoding="async" alt="Multi-select question with icon tiles"><span class="ew-ds__boxes"></span></div></div></figure>
+          <figure class="ew-ds__fig"><figcaption>Input</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-ds__scr"><img src="assets/ew-time-q1-pay.png" width="780" height="1688" loading="lazy" decoding="async" alt="Currency input with quick picks"><span class="ew-ds__boxes"></span></div></div></figure>
+          <figure class="ew-ds__fig"><figcaption>Result</figcaption><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-ds__scr"><img src="assets/ew-time-result.png" width="780" height="1688" loading="lazy" decoding="async" alt="Result hero with a calendar visualization"><span class="ew-ds__boxes"></span></div></div></figure>
+        </div>
+        <p class="ew-ds__legend"><span class="is-shared">Shared component</span><span class="is-flex">Built for this entryway</span></p>
+
+        <div class="ew-ds__cmp">
+          <div><span class="ew-ds__k">Shared foundation</span><p>Mobile-first layout · typography · spacing · navigation and progress · question layouts · tiles and inputs · quick picks · pinned primary action · core result structure · accessibility and interaction conventions</p></div>
+          <div class="is-flex"><span class="ew-ds__k">Flexible experience</span><p>Social hook · customer motivation · the questions · personalized calculations · emotional tone · result visualization · behavioral strategy · the contextual next step</p></div>
+        </div>
+        <p class="ew-ds__say"><b>Consistency where it helps. Flexibility where it matters.</b> The shared parts carry the speed; the flexible parts carry the psychology of each entryway.</p>
+      </div>
+
+      <!-- One reusable component and one edge case, annotated on real screens -->
+      <div class="ew-real ew-real--2 ew-note2 reveal">
+        <figure>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-ds__scr"><div class="ew-ds__img"><img src="assets/ew-time-q2-debts.png" width="780" height="1688" loading="lazy" decoding="async" alt="Time Debt Owns question: Which debts do you pay on each month? The grid of tappable tiles is outlined"><span class="ew-ds__boxes" aria-hidden="true"><span class="ew-ds__box" style="--t:33.6;--h:28.4;--i:0"></span></span></div></div></div>
+          <figcaption>
+            <span class="ew-real__k">Reusable component · Design systems</span>
+            <b>The multi-select tile grid</b>
+            <p>Each tile is a large tap target with an icon, a label and a clear selected state. Time Debt Owns and Consumer Debt Comparison both use it. Only the labels change.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare ew-ds__scr"><div class="ew-ds__img"><img src="assets/ew-debt-q1-selected.png" width="390" height="844" loading="lazy" decoding="async" alt="Consumer Debt Comparison question: What kinds of debt do you have? The separate I don’t have any debt checkbox below the tiles is outlined"><span class="ew-ds__boxes" aria-hidden="true"><span class="ew-ds__box is-flex" style="--t:62.5;--h:9.2;--i:0"></span></span></div></div></div>
+          <figcaption>
+            <span class="ew-real__k">Edge case · Interaction design</span>
+            <b>Someone with no debt</b>
+            <p>The question assumes you have debt. Without another option, a person with none would be stuck. A separate checkbox lets them answer honestly and keep going.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="ar-read">
+      <div class="ew-ai reveal">
+        <span class="ew-ai__k">The role of AI</span>
+        <h3>AI changed how quickly I could build.</h3>
+        <p>I use AI throughout my workflow to explore ideas, challenge assumptions, implement functionality, and speed up iteration. <b>I stay responsible</b> for what we’re solving, understanding the customer, directing the experience, judging quality, and deciding what we build next. Production infrastructure and deployment stay with engineering.</p>
+      </div>
+      <p class="ar-key reveal"><b>Where it led:</b> this way of working helped us explore many entryway concepts, learn from different motivations, and set patterns we carry forward. It’s one part of the result, alongside the work of the whole team.</p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       11 — THE IMPACT
+       ========================================================== -->
+  <section class="ar-sec" id="impact" data-rail="Impact" aria-labelledby="impact-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>11</i> The impact</p>
+      <h2 class="ar-h2 reveal" id="impact-h">People will go from a personal result into a chat.</h2>
+      <p class="ar-deck reveal">
+        That was the question we set out to answer. Across our first 10 assessments, enough people
+        did it to show this is a real way into Ask Ramsey.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-flow reveal" data-cs-once aria-label="Entryways feeding into Ask Ramsey">
+        <div class="ew-flow__srcs">
+          <figure><div class="ci-phone"><div class="ci-phone__screen ci-phone__screen--bare"><img src="assets/ew-time-result.png" width="780" height="1688" loading="lazy" decoding="async" alt="Time Debt Owns result"></div></div><figcaption>Time Debt Owns</figcaption></figure>
+          <figure><div class="ew-flow__more" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>+ 9 more entryways</figcaption></figure>
+        </div>
+        <div class="ew-flow__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ew-flow__dest">
+          <span class="ew-flow__k">Ask Ramsey</span>
+          <b><span data-count="70000" data-comma="1" data-prefix="~">~70,000</span></b>
+          <span class="ew-flow__l">chats started</span>
+          <span class="cs-tag cs-tag--obs">Observed</span>
+        </div>
+      </div>
+      <p class="ci-note ew-note">This counts chats started, not unique people or finished conversations. It’s a total for all 10 assessments, not a score for each one.</p>
+    </div>
+
+    <div class="ar-read">
+      <h3 class="ars-h3 ew-h3 reveal" id="taught-h">The strategy was working. The experience could still be better.</h3>
+      <p class="ar-deck reveal">The numbers showed people were willing to continue into Ask Ramsey. Our usability research showed the difference between <b>starting a conversation</b> and <b>a seamless transition</b>.</p>
+    </div>
+    <div class="ar-wide">
+      <div class="ew-two reveal">
+        <div class="ew-two__col">
+          <span class="ew-two__k">What the data told us</span>
+          <ul><li>People will <b>start a chat</b> from a personal result</li><li>A personal answer first is a <b>workable way in</b></li></ul>
+        </div>
+        <div class="ew-two__col ew-two__col--q">
+          <span class="ew-two__k">What customers told us</span>
+          <ul><li>The transition could feel <b>unexpected</b></li><li>Most expected a <b>payoff plan</b>, not a chatbot</li><li>They wanted <b>clearer signals</b> about what happens next</li><li>Results and conversation needed to feel <b>connected</b></li></ul>
+          <small>From the earlier Debt-Free Date usability test (Chapter 09).</small>
+        </div>
+      </div>
+      <p class="ew-hmw ew-hmw--sm reveal" data-cs-once><span>Someone starting a conversation doesn’t mean</span> <em>we built the best way to get them there.</em></p>
+    </div>
+
+    <div class="ar-wide">
+      <details class="ar-x reveal">
+        <summary><span class="ar-x__t">How each number is measured</span><span class="ar-x__arr" aria-hidden="true">↓</span></summary>
+        <div class="ar-x__body">
+          <div class="ew-ledger ew-ledger--2">
+            <section class="ew-ledger__col ew-ledger__col--obs" aria-labelledby="led-obs">
+              <h3 id="led-obs"><span class="cs-tag cs-tag--obs">10 shipped assessments</span></h3>
+              <ul><li><b>~30%</b>started a chat <small>(counted from people who saw their result)</small></li></ul>
+            </section>
+            <section class="ew-ledger__col" aria-labelledby="led-dfd">
+              <h3 id="led-dfd"><span class="cs-tag">Debt-Free Date only</span></h3>
+              <ul><li><b>36%</b>started a chat <small>(counted from people who saw the opening screen)</small></li></ul>
+            </section>
+          </div>
+          <p class="ci-note">These two rates start at different screens. One isn’t better than the other, and the gap between them isn’t an improvement or a decline.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       12 — WHAT COMES NEXT + REFLECTION
+       ========================================================== -->
+  <section class="ar-sec" id="next" data-rail="What’s next" aria-labelledby="next-h">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>12</i> The next opportunity</p>
+      <h2 class="ar-h2 reveal" id="next-h">From proving the behavior to improving the experience.</h2>
+      <p class="ar-deck reveal">
+        Our first objective was to learn whether people would move from entryways into Ask Ramsey.
+        With that supported, the next opportunity is to make the transition <b>clearer before the tap, and more useful after it</b>.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-phase ci-flow reveal is-after" data-cs-tabs data-cs-flip>
+        <div class="ci-seg" role="tablist" aria-label="Phases">
+          <button class="ci-seg__btn" role="tab" id="ph-t0" aria-controls="ph-p0" aria-selected="false" tabindex="-1" type="button">Phase 01 · Validate</button>
+          <button class="ci-seg__btn" role="tab" id="ph-t1" aria-controls="ph-p1" aria-selected="true" tabindex="0" type="button">Phase 02 · Optimize</button>
+          <span class="ci-seg__thumb" aria-hidden="true"></span>
+        </div>
+        <div class="ew-phase__panel cs-flip__panel" id="ph-p0" role="tabpanel" aria-labelledby="ph-t0" tabindex="0" hidden>
+          <p class="ew-phase__q">Will customers continue into Ask Ramsey?</p>
+          <div class="ew-phase__grid">
+            <ul><li>Test multiple entryway concepts</li><li>Explore different customer motivations</li><li>Deliver personalized results</li><li>Establish an acquisition benchmark</li><li>Measure results-to-chat conversion</li></ul>
+            <div class="ew-phase__out"><span class="cs-tag cs-tag--obs">Hypothesis supported</span><p>People will continue from a personal result into Ask Ramsey.</p></div>
+          </div>
+        </div>
+        <div class="ew-phase__panel cs-flip__panel is-anim" id="ph-p1" role="tabpanel" aria-labelledby="ph-t1" tabindex="0">
+          <p class="ew-phase__q">How can continuing into Ask Ramsey feel like the natural next step?</p>
+          <div class="ew-phase__grid">
+            <ul><li>Improve the transition experience</li><li>Clarify what people will get</li><li>Strengthen continuity from result to chat</li><li>More relevant follow-up questions</li><li>Better personalization</li><li>Remove unnecessary friction</li><li>Lift results-to-chat conversion</li></ul>
+            <div class="ew-phase__out ew-phase__out--next"><span class="cs-tag cs-tag--goal">Next</span><p>Starting from what research told us about expectations at the hand-off.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ci-sub-k reveal ew-subk">Explorations we’re carrying into Phase 02</p>
+      <ul class="ew-concepts">
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-chat"/></svg><b>Results inside Ask Ramsey</b><span>Prototyped in Consumer Debt Comparison’s pinned results card.</span><em class="cs-tag ew-tag--test">Prototype</em></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><b>First reply as a continuation</b><span>Build on the live hand-off, where the first message is written from the result.</span><em class="cs-tag cs-tag--exp">Hypothesis</em></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-eye"/></svg><b>Preview before the tap</b><span>Show what people will get before they start a chat.</span><em class="cs-tag cs-tag--exp">Exploration</em></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-help"/></svg><b>Sharper follow-up questions</b><span>More personal questions, generated from each result.</span><em class="cs-tag cs-tag--exp">Exploration</em></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-sliders"/></svg><b>Alternative transitions</b><span>Test different results-to-chat hand-offs against each other.</span><em class="cs-tag cs-tag--exp">Hypothesis</em></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-spark"/></svg><b>Value at the moment of transition</b><span>Say why Ask Ramsey is worth it, right when it matters.</span><em class="cs-tag cs-tag--exp">Exploration</em></li>
+      </ul>
+    </div>
+
+    <div class="ar-read">
+      <blockquote class="ci-lesson reveal">
+        <span>Reflection</span>
+        <p>Success gave us a better question to ask.</p>
+        <p>I learned to design around the maturity of an opportunity. First we needed to know the behavior existed. Once people were moving into Ask Ramsey, we could focus on the quality of how they got there. The numbers told us what was happening; customer feedback told us what needed to improve.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="ar-sec cs-more" aria-labelledby="more-h">
+    <div class="ar-wide">
+      <h2 class="cs-more__h" id="more-h">Keep exploring</h2>
+      <div class="cs-more__grid">
+        <a class="cs-more__card" href="ask-ramsey.html"><span>AI Product · 0 to 1</span><b>Ask Ramsey</b><p>How the product these entryways lead into went from zero to thousands of daily conversations.</p><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="cs-more__card" href="chelintel.html"><span>Hockey data</span><b>ChelIntel</b><p>An NHL 26 EASHL lobby scanner, designed and built end to end.</p><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="cs-more__card" href="true-market-insiders.html"><span>FinTech · Product transformation</span><b>Sector Edge</b><p>Unifying 14 financial research services into one brand and one experience.</p><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="contact" id="contact">
+  <h2 class="contact__headline">Want a deeper dive?<br>Let's connect.</h2>
+  <div class="contact__actions">
+    <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
+    <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" download class="btn btn--ghost">Download resume</a>
+  </div>
+  <div class="contact__meta">
+    <span>Open to full-time roles, contract work, and collaborations.</span>
+    <span>© 2026 Brandon Ferguson. Built by hand.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script src="script.js"></script>
+<script src="ask-ramsey.js"></script>
+<script src="chelintel.js?v=3"></script>
+<script src="case-shell.js?v=2"></script>
+<script src="entryways.js?v=6"></script>
+</body>
+</html>

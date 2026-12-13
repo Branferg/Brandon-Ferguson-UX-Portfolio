@@ -51,7 +51,10 @@ document.addEventListener('click', (e) => {
 });
 
 // ---- Active nav link on scroll ----
-const sections = ['home', 'work', 'about', 'contact']
+// The active link is the last section whose top has passed 40% of the
+// viewport, so long sections stay active the whole
+// time you're reading them, and nothing depends on a thin IO band.
+const sections = ['home', 'work', 'about', 'resume', 'contact']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const navLinks = document.querySelectorAll('[data-nav]');
@@ -63,46 +66,25 @@ function setActive(id) {
   });
 }
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) setActive(entry.target.id);
-    });
-  },
-  { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
-);
-
-sections.forEach((section) => observer.observe(section));
-
-// ---- Scroll-linked reveal: elements with .reveal fade + rise into view ----
-function initReveal() {
-  const els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (!els.length) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    els.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-  const parents = [];
-  els.forEach((el) => {
-    const p = el.parentElement;
-    let idx = parents.indexOf(p);
-    if (idx === -1) { parents.push(p); idx = parents.length - 1; }
-    const siblingIndex = Array.prototype.indexOf.call(p.children, el);
-    el.style.transitionDelay = Math.min(siblingIndex * 70, 280) + 'ms';
+let navTicking = false;
+function updateActive() {
+  navTicking = false;
+  const line = window.innerHeight * 0.4;
+  let current = sections[0];
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= line) current = section;
   });
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting);
-      });
-    },
-    { threshold: 0.12, rootMargin: '-8% 0px -8% 0px' }
-  );
-  els.forEach((el) => revealObserver.observe(el));
+  // At the very bottom the footer is too short to reach the line.
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    current = sections[sections.length - 1];
+  }
+  if (current) setActive(current.id);
 }
-
-initReveal();
+window.addEventListener('scroll', () => {
+  if (!navTicking) { navTicking = true; requestAnimationFrame(updateActive); }
+}, { passive: true });
+window.addEventListener('resize', updateActive);
+updateActive();
 
 // ---- Ask Ramsey thumbnail composer, typewriter loop ----
 const arTyped = document.getElementById('arTyped');
@@ -149,4 +131,30 @@ if (arTyped) {
 
     arTick();
   }
+}
+
+// ---- True Market Insiders thumbnail: play the logo entrance once on screen ----
+const tmThumb = document.getElementById('tmThumb');
+
+if (tmThumb && !reducedMotion && 'IntersectionObserver' in window) {
+  tmThumb.classList.add('is-wait');
+  const tmIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      tmThumb.classList.remove('is-wait');
+      tmThumb.classList.add('is-in');
+      tmIO.disconnect();
+    });
+  }, { threshold: 0.35 });
+  tmIO.observe(tmThumb);
+}
+
+// ---- Entryways thumbnail: only animate while on screen ----
+const ewThumb = document.getElementById('ewThumb');
+if (ewThumb && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    entries.forEach((entry) => ewThumb.classList.toggle('is-live', entry.isIntersecting));
+  }, { threshold: 0.2 }).observe(ewThumb);
+} else if (ewThumb) {
+  ewThumb.classList.add('is-live');
 }

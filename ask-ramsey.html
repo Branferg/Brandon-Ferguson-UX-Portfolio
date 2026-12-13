@@ -4,29 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Ramsey, Case Study, Brandon Ferguson</title>
-<meta name="description" content="Building Ask Ramsey from 0 to 1: turning trusted financial guidance into an AI experience at Ramsey Solutions.">
+<meta name="description" content="Ask Ramsey: how a small team took a 0–1 AI product from an early experiment to product-market fit by putting it in front of people and learning from their conversations.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bricolage+Grotesque:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="voice-mode.css">
-<link rel="stylesheet" href="ask-ramsey.css">
-<style>
-  /* Voice Mode tokens, matched to this site's black and white palette with a
-     navy and amber narration accent so the control bar reads as a distinct,
-     purposeful layer rather than part of the page chrome. */
-  :root {
-    --vm-navy: #17233f;
-    --vm-amber: #ffb648;
-    --vm-ink: #0b0f1a;
-    --vm-paper: #f5f3ee;
-    --vm-font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
-    --vm-font-body: 'Inter', sans-serif;
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Bricolage+Grotesque:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="ask-ramsey.css?v=18">
+<link rel="stylesheet" href="chelintel.css?v=20">
+<link rel="stylesheet" href="case-shell.css?v=2">
+<link rel="stylesheet" href="ask-ramsey-story.css?v=12">
+<link rel="stylesheet" href="ask-ramsey-demo.css?v=6">
 </head>
-<body>
+<body class="ci arx cs ars">
+
+<!-- Icon sprite (Lucide-style, 24px grid, stroke-based) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-thread" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m5.6 18.4 2.1-2.1"/><path d="m16.3 7.7 2.1-2.1"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  </defs>
+</svg>
 
 <div class="bg-noise" aria-hidden="true"></div>
 
@@ -35,7 +53,7 @@
     <a href="index.html#home" class="nav__link">Home</a>
     <a href="index.html#work" class="nav__link is-active">Work</a>
     <a href="index.html#about" class="nav__link">About</a>
-    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+    <a href="index.html#resume" class="nav__link">Resume</a>
   </div>
   <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
     <span>Menu</span>
@@ -46,476 +64,336 @@
   <a href="index.html#home">Home</a>
   <a href="index.html#work">Work</a>
   <a href="index.html#about">About</a>
-  <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a href="index.html#resume">Resume</a>
   <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
 </div>
 
-<main class="case">
+<main class="ar">
 
-  <!-- HERO -->
-  <section class="case-hero" id="overview">
-    <a href="index.html#work" class="case-back">← Back to work</a>
-    <h1 class="case-title">Millions trusted Ramsey. Then left when they needed help.</h1>
-    <p class="case-sub">After a year of discovery, we had enough signal to stop exploring the opportunity and start defining what a first-party Ramsey experience could become.</p>
-
-    <div class="case-hero__actions">
-      <a href="https://www.ramseysolutions.com/ask-ramsey" target="_blank" rel="noopener" class="case-live reveal">See it live on <span>ramseysolutions.com</span></a>
-      <button id="voiceModeTrigger" class="vm-trigger reveal" type="button" aria-label="Listen to this case study, starts a narrated walkthrough">
-        <span class="vm-trigger__orb" aria-hidden="true">
-          <span class="vm-trigger__ring"></span>
-          <span class="vm-trigger__ring vm-trigger__ring--2"></span>
-          <span class="vm-trigger__bars">
-            <span></span><span></span><span></span><span></span><span></span>
-          </span>
-          <span class="vm-trigger__play"></span>
-        </span>
-        <span class="vm-trigger__text">
-          <span class="vm-trigger__eyebrow">Voice mode</span>
-          <span class="vm-trigger__title">Listen to this case study</span>
-        </span>
-      </button>
+  <!-- ===================== HERO ===================== -->
+  <header class="ar-hero ci-hero ars-hero" id="top" data-rail="Overview">
+    <div class="ar-read">
+      <a href="index.html#work" class="ar-back">← Back to work</a>
+      <p class="ar-eyebrow">Ramsey Solutions / 0–1 product / Conversational AI</p>
+      <h1 class="ar-title">Would people choose <span class="cs-em">Ask Ramsey?</span></h1>
+      <p class="ar-sub">
+        I helped take Ask Ramsey from an early AI experiment to <b>product-market fit</b>, working alongside product
+        and engineering to understand how people engaged with personalized financial guidance.
+      </p>
+      <dl class="ard-out" aria-label="Outcomes">
+        <div><dt>Daily conversations</dt><dd>3,000+</dd></div>
+        <div><dt>Product-market fit</dt><dd>Established</dd></div>
+        <div><dt>Company-wide support</dt><dd>Prioritized for growth</dd></div>
+      </dl>
+      <dl class="ar-meta ci-meta">
+        <div><dt>Role</dt><dd>Product Designer</dd></div>
+        <div><dt>Timeline</dt><dd>2025–2026</dd></div>
+        <div><dt>Focus</dt><dd>0–1 product development</dd></div>
+        <div><dt>Objective</dt><dd>Establish product-market fit</dd></div>
+      </dl>
     </div>
 
-    <a href="#contact" class="case-hero__cta reveal">Want to hear more about the discovery that got us here? Let's connect. <span aria-hidden="true">→</span></a>
-
-    <!-- REAL ASK RAMSEY PRODUCT SCREENSHOTS. The outer div breaks out of
-         the hero's narrow text column to full viewport width so the shot
-         can render large; the inner frame caps and centers it. -->
-    <div class="case-hero-devices reveal">
-      <div class="case-hero-devices__frame">
-        <div class="case-hero-devices__desktop">
-          <div class="device-browser">
-            <div class="device-browser__bar">
-              <span class="device-browser__dot"></span>
-              <span class="device-browser__dot"></span>
-              <span class="device-browser__dot"></span>
-            </div>
-            <img class="device-browser__img" src="assets/ask-ramsey-v1-desktop.png" alt="Ask Ramsey desktop homepage: Ask Ramsey, get advice, with a question field and suggested prompts" loading="eager">
-          </div>
-        </div>
-        <div class="case-hero-devices__mobile">
-          <div class="device-phone">
-            <span class="device-phone__notch"></span>
-            <img class="device-phone__img" src="assets/ask-ramsey-v1-mobile.png" alt="Ask Ramsey mobile homepage: Ask Ramsey, get advice, with a question field and suggested prompts" loading="eager">
+    <figure class="ci-wider ard-hero" id="arHero">
+      <div class="ard-hero__stage">
+        <ol class="ard-beats" aria-label="The conversation in three steps">
+          <li><button type="button" data-beat="start" aria-current="step"><b>Ask a question</b><span>In your own words, or start from a familiar topic.</span></button></li>
+          <li><button type="button" data-beat="gather"><b>Share some context</b><span>A few details about your situation, all together.</span></button></li>
+          <li><button type="button" data-beat="continue"><b>Get your next steps</b><span>Guidance that reflects what you shared, and room to keep going.</span></button></li>
+        </ol>
+        <div class="ci-phone ard-phone"><div class="ci-phone__screen ci-phone__screen--bare ard-scr" id="arHeroScr" data-hl="on"><noscript><p class="ard-noscript">This demo needs JavaScript. The rest of the case study reads without it.</p></noscript></div></div>
+        <div class="ard-hero__side">
+          <p><b>It works. Try it.</b>Pick a topic, choose a question, and see where it goes.</p>
+          <div>
+            <button type="button" class="ard-btn ard-btn--go" id="arHeroPlay"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play it for me</span></button>
+            <button type="button" class="ard-btn" id="arHeroReset"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Start over</button>
           </div>
         </div>
       </div>
-    </div>
-
-  </section>
-
-  <!-- CONTEXT: about Ramsey Solutions -->
-  <section class="case-context" id="context">
-    <span class="case-statement__tag case-context__tag reveal">About Ramsey Solutions</span>
-    <div class="case-context__photo reveal">
-      <img src="assets/ramsey-hq.webp" alt="Ramsey Solutions headquarters in Franklin, Tennessee" loading="lazy">
-      <div class="debt-scream reveal" aria-hidden="true">
-        <span class="debt-scream__confetti">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </span>
-        <span class="debt-scream__badge">
-          <span class="debt-scream__emoji">🎉</span>
-          I'M DEBT-FREE!
-        </span>
-      </div>
-    </div>
-    <p class="case-context__text reveal">Ramsey Solutions is a $200M+ personal finance and media company helping millions of people take control of their money through education, digital products, content, and coaching.</p>
-  </section>
-
-  <!-- 1. PROBLEM: one statement, highlighted, no split business/user cards. -->
-  <section class="case-statement case-statement--problem reveal" id="problem">
-    <span class="case-statement__tag">Problem</span>
-    <h2>Ramsey content built trust, but users still had questions specific to their own lives and had to search elsewhere for answers.</h2>
-  </section>
-
-  <!-- Meet Maria: who she is, in numbers, before anything happens to her. -->
-  <div class="maria-intro reveal">
-    <span class="maria-intro__avatar" aria-hidden="true">🙂</span>
-    <span class="maria-intro__eyebrow">Meet Maria</span>
-    <p class="maria-intro__tagline">34. Single mom of two. Works full time, pays her bills, tries to make good decisions.</p>
-    <div class="maria-intro__stats">
-      <div class="maria-intro__stat">
-        <span class="maria-intro__stat-value">$58k</span>
-        <span class="maria-intro__stat-label">Annual income</span>
-      </div>
-      <div class="maria-intro__stat">
-        <span class="maria-intro__stat-value">$9,000</span>
-        <span class="maria-intro__stat-label">Credit card debt</span>
-      </div>
-      <div class="maria-intro__stat">
-        <span class="maria-intro__stat-value">$430</span>
-        <span class="maria-intro__stat-label">Car payment</span>
-      </div>
-      <div class="maria-intro__stat">
-        <span class="maria-intro__stat-value">$600</span>
-        <span class="maria-intro__stat-label">Savings</span>
-      </div>
-    </div>
-    <p class="maria-intro__note">She isn't irresponsible. There is almost no margin.</p>
-  </div>
-
-  <!-- The inciting incident, as its own beat before the timeline starts. -->
-  <div class="maria-spark reveal">
-    <span class="maria-spark__icon" aria-hidden="true">🚗</span>
-    <p>Then her car needs a <strong>$1,700</strong> repair.</p>
-  </div>
-
-  <!-- Maria's journey today, without Ask Ramsey: a scroll-driven story
-       timeline. Each step fades in via the site's existing .reveal
-       IntersectionObserver as it enters view; a fill line tracks scroll
-       progress down the spine for a subtle, continuous sense of motion. -->
-  <div class="maria-timeline" id="mariaTimeline">
-    <span class="maria-timeline__eyebrow reveal">Her journey today, without Ask Ramsey</span>
-
-    <div class="maria-timeline__spine" aria-hidden="true">
-      <div class="maria-timeline__spine-fill" id="mariaSpineFill"></div>
-    </div>
-
-    <ol class="maria-timeline__list">
-      <li class="maria-timeline__step reveal" data-mood="mid">
-        <span class="maria-timeline__node">😰</span>
-        <div class="maria-timeline__card">
-          <span class="maria-timeline__step-no">1</span>
-          <h4>Something breaks</h4>
-          <p>Maria gets the repair estimate while already worrying about rent, groceries, and daycare.</p>
-          <blockquote>&ldquo;I don't have $1,700. What am I supposed to do?&rdquo;</blockquote>
-          <span class="maria-timeline__emotion is-mid">😰 Panic</span>
-        </div>
-      </li>
-
-      <li class="maria-timeline__step reveal" data-mood="mid">
-        <span class="maria-timeline__node">😵</span>
-        <div class="maria-timeline__card">
-          <span class="maria-timeline__step-no">2</span>
-          <h4>She starts searching</h4>
-          <p>She Googles &ldquo;Should I use savings or credit card for car repair?&rdquo; and watches several YouTube videos.</p>
-          <p>One says use the emergency fund. Another says never touch savings. Another recommends a 0% credit card.</p>
-          <span class="maria-timeline__emotion is-mid">😵 Confused</span>
-        </div>
-      </li>
-
-      <li class="maria-timeline__step reveal" data-mood="low">
-        <span class="maria-timeline__node">😔</span>
-        <div class="maria-timeline__card">
-          <span class="maria-timeline__step-no">3</span>
-          <h4>She looks for advice from people like her</h4>
-          <p>She searches Reddit and Facebook groups for single parents in similar situations. Instead of clarity, she gets dozens of opinions.</p>
-          <ul class="maria-timeline__opinions">
-            <li>&ldquo;Sell the car.&rdquo;</li>
-            <li>&ldquo;You shouldn't have a car payment.&rdquo;</li>
-            <li>&ldquo;Get another job.&rdquo;</li>
-            <li>&ldquo;Why don't you already have an emergency fund?&rdquo;</li>
-          </ul>
-          <span class="maria-timeline__emotion is-low">😔 Judged</span>
-        </div>
-      </li>
-
-      <li class="maria-timeline__step reveal" data-mood="low">
-        <span class="maria-timeline__node">🤯</span>
-        <div class="maria-timeline__card">
-          <span class="maria-timeline__step-no">4</span>
-          <h4>She tries to piece together a plan</h4>
-          <p>Now she's weighing every option at once, and every decision affects something else.</p>
-          <ul class="maria-timeline__options">
-            <li>Use savings</li>
-            <li>Add to credit card</li>
-            <li>Refinance the car</li>
-            <li>Cut groceries</li>
-            <li>Pause retirement</li>
-            <li>Pick up extra work</li>
-          </ul>
-          <p>She has spent hours researching, but still doesn't know what she should do first.</p>
-          <span class="maria-timeline__emotion is-low">🤯 Overwhelmed</span>
-        </div>
-      </li>
-
-      <li class="maria-timeline__step reveal" data-mood="low">
-        <span class="maria-timeline__node">😞</span>
-        <div class="maria-timeline__card">
-          <span class="maria-timeline__step-no">5</span>
-          <h4>She chooses the option that solves today</h4>
-          <p>The repair has to happen so she can get to work and take her kids to school. She puts it on the credit card.</p>
-          <p>Her immediate problem is solved, but now she has more debt and no plan for getting out of it.</p>
-          <blockquote>&ldquo;I'll figure it out next month.&rdquo;</blockquote>
-          <span class="maria-timeline__emotion is-low">😞 Defeated</span>
-        </div>
-      </li>
-    </ol>
-  </div>
-
-  <!-- Where the journey ends: the compounding cost of no first-party path. -->
-  <div class="maria-end reveal">
-    <span class="case-statement__tag">Where the journey ends</span>
-    <p class="maria-end__lead">Maria started with one simple question.</p>
-    <div class="case-journey-flow">
-      <span class="case-journey-flow__node">More information</span>
-      <span class="case-journey-flow__arrow">→</span>
-      <span class="case-journey-flow__node">More opinions</span>
-      <span class="case-journey-flow__arrow">→</span>
-      <span class="case-journey-flow__node">More anxiety</span>
-      <span class="case-journey-flow__arrow">→</span>
-      <span class="case-journey-flow__node">More debt</span>
-      <span class="case-journey-flow__arrow">→</span>
-      <span class="case-journey-flow__node case-journey-flow__node--end">Still no clear next step</span>
-    </div>
-    <p class="maria-end__note">And throughout that entire journey, Ramsey never learns who Maria is, what she's struggling with, or has the opportunity to help her move forward.</p>
-  </div>
-
-  <div class="case-highlight case-highlight--takeaway reveal">
-    <span class="case-statement__tag">Takeaway</span>
-    <p class="case-highlight__quote">Maria didn't need more financial content. She needed someone to understand her situation and help her confidently take the next step.</p>
-  </div>
-
-  <!-- The opportunity: the pivot from Maria's takeaway into the solution. -->
-  <div class="case-belief reveal">
-    <p>What if Maria could ask Ramsey directly?</p>
-    <cite>The opportunity</cite>
-  </div>
-
-  <!-- 2. SOLUTION -->
-  <section class="case-statement case-statement--solution reveal" id="solution">
-    <span class="case-statement__tag">Solution</span>
-    <h2>From scattered answers to one trusted place</h2>
-  </section>
-
-  <div class="case-copy reveal">
-    <p>We created Ask Ramsey, a free AI-powered financial guidance experience that lets users bring their real situation, ask personal questions, and receive conversational guidance grounded in Ramsey principles.</p>
-  </div>
-
-  <!-- The flow: what Maria could do instead of bouncing across platforms. -->
-  <div class="case-journey-flow case-journey-flow--tight reveal">
-    <span class="case-journey-flow__node">Ask</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Add context</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Get personalized guidance</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node case-journey-flow__node--end case-journey-flow__node--good">Keep the conversation going</span>
-  </div>
-
-  <div class="case-flow-shots">
-    <figure class="case-flow-shots__item reveal">
-      <span class="case-flow-shots__step">1</span>
-      <img src="assets/ask-ramsey-desktop-landing.png" alt="Ask Ramsey landing screen with a question field and suggested prompts" loading="lazy">
-      <figcaption><strong>Ask.</strong> Maria brings her real question, in her own words, no account or form required.</figcaption>
+      <figcaption class="ci-cap">Interactive portfolio demo, rebuilt in code from product screenshots.
+        <span>Replies are scripted and illustrative. Nothing you type is saved or sent.</span></figcaption>
     </figure>
-    <figure class="case-flow-shots__item reveal">
-      <span class="case-flow-shots__step">2</span>
-      <img src="assets/ask-ramsey-context-question.png" alt="Ask Ramsey follow-up question gathering context about the user's income and goals" loading="lazy">
-      <figcaption><strong>Add context.</strong> A few quick follow-ups ground the advice in her actual numbers, not a generic scenario.</figcaption>
-    </figure>
-    <figure class="case-flow-shots__item reveal">
-      <span class="case-flow-shots__step">3</span>
-      <img src="assets/ask-ramsey-structured-answer.png" alt="Ask Ramsey structured, step-by-step answer" loading="lazy">
-      <figcaption><strong>Get personalized guidance.</strong> A clear, structured answer built on Ramsey principles, not another article to interpret.</figcaption>
-    </figure>
-  </div>
+  </header>
 
-  <p class="case-solution__continue reveal">And from there, she can keep asking, right in the same place, instead of starting the search over from zero.</p>
-
-  <!-- 3. RESULTS -->
-  <section class="case-statement case-statement--impact reveal" id="results">
-    <span class="case-statement__tag">Results</span>
-    <h2>We proved users were willing to leave third-party content and try AI-powered financial guidance from Ramsey.</h2>
+  <!-- ===================== 01 · THE PROBLEM ===================== -->
+  <section class="ar-sec" id="problem" aria-labelledby="problem-h" data-rail="The problem">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>01</i> The problem</p>
+      <h2 class="ar-h2 reveal" id="problem-h">People had financial questions. Finding trusted answers was harder.</h2>
+      <p class="ar-deck reveal">People were already turning to Ramsey for financial guidance. But when a question was specific to their own circumstances, finding an answer could be difficult.</p>
+      <p class="ar-deck reveal">Through <b>customer conversations, surveys, and analysis of other platforms</b>, we learned where people went instead. They met conflicting advice, embarrassment, and uncertainty. Some tried calling The Ramsey Show, but only a limited number could get through.</p>
+    </div>
+    <div class="ar-wide">
+      <div class="ars-con" id="arsCon" data-cs-once>
+        <svg class="ars-con__svg" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g id="arsConLines"></g>
+        </svg>
+        <div class="ars-con__q" id="arsConQ">
+          <span class="ars-con__qk">The question</span>
+          <p>“Should I pay off my debt or save for my family first?”</p>
+          <p class="ars-con__say" id="arsConSay" aria-live="polite">Select a place people looked to see what got in the way.</p>
+        </div>
+        <div class="ars-con__nodes" id="arsConNodes" role="group" aria-label="Where people searched for answers">
+          <button type="button" class="ars-src" style="--x:14;--y:16;--i:0" data-b="Relevant answers can be hard to find among unrelated discussions." aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg><b>YouTube comments</b><span>Hard to find</span></button>
+          <button type="button" class="ars-src" style="--x:50;--y:7;--i:1" data-b="Sharing personal financial struggles publicly can feel uncomfortable." aria-pressed="false"><svg aria-hidden="true"><use href="#i-group"/></svg><b>Facebook groups</b><span>Feels public</span></button>
+          <button type="button" class="ars-src" style="--x:86;--y:16;--i:2" data-b="Different opinions can create conflicting recommendations." aria-pressed="false"><svg aria-hidden="true"><use href="#i-thread"/></svg><b>Reddit</b><span>Conflicting</span></button>
+          <button type="button" class="ars-src" style="--x:92;--y:52;--i:3" data-b="You have to sort through the results and decide what applies to you." aria-pressed="false"><svg aria-hidden="true"><use href="#i-search"/></svg><b>Google Search</b><span>Sort it yourself</span></button>
+          <button type="button" class="ars-src" style="--x:68;--y:90;--i:4" data-b="Money can be an uncomfortable subject to bring up with people you know." aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><b>Friends and family</b><span>Uncomfortable</span></button>
+          <button type="button" class="ars-src" style="--x:32;--y:90;--i:5" data-b="It’s hard to know whether the guidance matches the principles you follow." aria-pressed="false"><svg aria-hidden="true"><use href="#i-spark"/></svg><b>Other AI platforms</b><span>Aligned?</span></button>
+          <button type="button" class="ars-src ars-src--show" style="--x:8;--y:52;--i:6" data-b="Getting through to the live show can be difficult. Only so many callers make it on air." aria-pressed="false"><svg aria-hidden="true"><use href="#i-radio"/></svg><b>The Ramsey Show</b><span>Hard to get through</span></button>
+        </div>
+      </div>
+      <p class="ci-note ars-con__note">Illustrative, informed by research. Not every person used every source.</p>
+      <div class="ard-three reveal">
+        <div><h3>Access</h3><p>Getting personalized guidance was difficult.</p></div>
+        <div><h3>Trust</h3><p>Customers met conflicting advice and questioned whether it was reliable.</p></div>
+        <div><h3>Relevance</h3><p>General information didn’t always address individual circumstances.</p></div>
+      </div>
+      <details class="ar-x reveal">
+        <summary><span class="ar-x__t">See the research behind this</span><span class="ar-x__arr" aria-hidden="true">↓</span></summary>
+        <div class="ar-x__body">
+          <div class="ars-evid ard-evid">
+        <figure class="ars-evid__fig ars-evid__fig--a ar-fig--zoom">
+          <img src="assets/ask-ramsey-evidence-reddit.png" width="1600" height="1204" loading="lazy" decoding="async"
+               alt="A public Reddit thread in a Dave Ramsey community where members argue about whether others follow Dave's advice, with dismissive replies">
+          <figcaption><b>Platform analysis · Reddit</b> In Ramsey communities, a question can turn into an argument.</figcaption>
+        </figure>
+        <figure class="ars-evid__fig ars-evid__fig--b ar-fig--zoom">
+          <img src="assets/ask-ramsey-evidence-facebook.png" width="1140" height="512" loading="lazy" decoding="async"
+               alt="A public Facebook post asking whether $200 a month for car insurance is normal, with a top reply saying a nation's group won't provide value and to find a local broker">
+          <figcaption><b>Platform analysis · Facebook</b> A personal money question, asked in public, answered with a shrug.</figcaption>
+        </figure>
+          </div>
+          <p class="ci-note ars-evid__note">Public posts captured during platform analysis. Select any image to enlarge.</p>
+          <figure class="ar-fig ars-fig-flat ar-fig--zoom">
+        <img src="assets/ask-ramsey-journey-map-detailed.png" width="1448" height="1086" loading="lazy" decoding="async"
+             alt="Research synthesis: a journey map of how a Ramsey audience member tried to get personalized guidance, from discover to learn, search and decide, with pain points, emotions dipping from hopeful to overwhelmed and stuck, and opportunities at each stage">
+        <figcaption class="ci-cap">Research synthesis: the journey before Ask Ramsey. Hope dips into overwhelm at the search stage.</figcaption>
+      </figure>
+        </div>
+      </details>
+    </div>
   </section>
 
-  <!-- The v1 test: a CTA link dropped into Ramsey YouTube video
-       descriptions, driving a smaller sample group into Ask Ramsey. -->
-  <figure class="case-shot case-shot--tight reveal">
-    <img src="assets/ask-ramsey-v1-youtube-cta.png" alt="A Ramsey Show YouTube video description with a CTA link: 'Have a money question? Ask Ramsey is here to help.'" loading="lazy">
-    <figcaption class="case-shot__caption">The v1 test: a link dropped into Ramsey YouTube video descriptions, driving a smaller sample group into Ask Ramsey. It was enough signal to earn the team greater investment.</figcaption>
-  </figure>
-
-  <div class="case-stats case-stats--four reveal" id="resultsStats">
-    <div class="case-stat">
-      <span class="case-stat__value"><span data-count-to="12.4" data-decimals="1">0</span>%</span>
-      <span class="case-stat__label">Clicked from Ramsey content into Ask Ramsey</span>
+  <!-- ===================== 02 · THE BET ===================== -->
+  <section class="ar-sec ars-opp" id="bet" aria-labelledby="bet-h" data-rail="The bet">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>02</i> The bet</p>
+      <h2 class="ar-h2 reveal" id="bet-h">What if everyone could call The Ramsey Show?</h2>
+      <p class="ar-deck reveal">We had an established coaching framework, a trusted brand, and an AI model to work with. That gave us an opportunity to make personalized financial guidance more accessible.</p>
     </div>
-    <div class="case-stat">
-      <span class="case-stat__value"><span data-count-to="68">0</span>%</span>
-      <span class="case-stat__label">Started a conversation after landing</span>
+    <div class="ar-wide">
+      <div class="ars-air" id="arsAir" data-cs-once>
+        <figure class="ars-air__show">
+          <img src="assets/ask-ramsey-show-cast.jpg" width="800" height="800" loading="lazy" decoding="async"
+               alt="The Ramsey Show cast: six Ramsey personalities under The Ramsey Show logo">
+          <span class="ars-air__onair"><i aria-hidden="true"></i>On air</span>
+        </figure>
+        <div class="ars-air__bridge" aria-hidden="true">
+          <span class="ars-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="ars-air__bubble">?</span>
+        </div>
+        <div class="ars-air__hmw">
+          <p>Would people choose Ask Ramsey <em>when they could already ask other AI platforms?</em></p>
+          <p class="ard-air__s">That became the focus of our early product development.</p>
+        </div>
+      </div>
+      <h3 class="ars-h3 reveal" id="want-h">What we wanted to learn.</h3>
+      <ol class="ard-three ard-three--n reveal" aria-labelledby="want-h">
+        <li><i aria-hidden="true">01</i><h4>Would they start?</h4><p>Would customers come from existing platforms and ask their own financial questions?</p></li>
+        <li><i aria-hidden="true">02</i><h4>Would they engage?</h4><p>Would the experience provide enough value to encourage deeper conversations?</p></li>
+        <li><i aria-hidden="true">03</i><h4>Would they return?</h4><p>Would customers come back when another financial question arose?</p></li>
+      </ol>
     </div>
-    <div class="case-stat">
-      <span class="case-stat__value"><span data-count-to="57">0</span>%</span>
-      <span class="case-stat__label">Continued beyond their first question</span>
-    </div>
-    <div class="case-stat">
-      <span class="case-stat__value"><span data-count-to="27">0</span>%</span>
-      <span class="case-stat__label">Returned within 30 days</span>
-    </div>
-  </div>
-
-  <div class="case-copy reveal">
-    <p>We paired behavioral data with user interviews and usability testing to understand not just whether people used Ask Ramsey, but whether they trusted the experience, understood the guidance, and saw enough value to use it again.</p>
-  </div>
-
-  <div class="case-belief reveal">
-    <p>Together, those signals gave leadership confidence that the opportunity was real.</p>
-    <cite>The team moved forward with greater investment and additional resources to continue building Ask Ramsey.</cite>
-  </div>
-
-  <!-- One year later: the outcome, well past the original viability test. -->
-  <div class="case-later reveal">
-    <span class="case-statement__tag">One year later</span>
-    <p class="case-later__lead">What started as a viability test has grown into a meaningful part of Ramsey's ecosystem.</p>
-  </div>
-
-  <div class="case-stats case-stats--two reveal" id="laterStats">
-    <div class="case-stat">
-      <span class="case-stat__value"><span data-count-to="3000">0</span>+</span>
-      <span class="case-stat__label">Daily chat sessions</span>
-    </div>
-    <div class="case-stat">
-      <span class="case-stat__value">$<span data-count-to="500">0</span>K+</span>
-      <span class="case-stat__label">Monthly revenue</span>
-    </div>
-  </div>
-
-  <div class="case-highlight case-highlight--closing reveal">
-    <p class="case-highlight__quote">The early experiment did more than validate an interface. It helped prove that users were willing to build a new kind of relationship with Ramsey through AI, and gave the business confidence to keep investing in the product.</p>
-  </div>
-
-  <!-- 4. PROCESS -->
-  <section class="case-statement case-statement--process reveal" id="process">
-    <span class="case-statement__tag">My process</span>
-    <h2>A continuous loop, not a linear handoff</h2>
   </section>
 
-  <div class="case-copy reveal">
-    <p>I focused on turning the vision into something we could learn from. I led much of the discovery and research, helped shape product direction, defined conversational behaviors, and partnered with PM and engineering to prototype, test, and iterate on the AI experience. Our design lead drove the broader brand, design system, and experience vision, while we collaborated closely on strategy and key product decisions.</p>
-  </div>
-
-  <!-- The loop, at a glance. Not a double diamond, because the work
-       wasn't linear: it cycled back into itself as the model's real
-       outputs kept reshaping what "done" meant. -->
-  <div class="case-journey-flow case-journey-flow--tight reveal" aria-hidden="true">
-    <span class="case-journey-flow__node">Frame the risk</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Understand users</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Define AI behavior</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Test thin slices</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Observe</span>
-    <span class="case-journey-flow__arrow">→</span>
-    <span class="case-journey-flow__node">Iterate</span>
-    <span class="case-journey-flow__arrow case-journey-flow__arrow--loop" title="Loops back to Frame the risk">↺</span>
-  </div>
-
-  <p class="case-copy case-copy--tight reveal">Because the product was non-deterministic, our process wasn't design once and hand off. It was a continuous loop of shaping behavior, observing real outputs, and refining the system.</p>
-
-  <!-- Progressive disclosure: each step's full story stays collapsed
-       until asked for, so the loop above reads first, at a glance. -->
-  <div class="case-accordion reveal" id="processAccordion">
-    <div class="case-accordion__item">
-      <button class="case-accordion__trigger" type="button" aria-expanded="false">
-        <span class="case-accordion__index">01</span>
-        <span class="case-accordion__label">Frame the unknowns</span>
-        <span class="case-accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="case-accordion__panel">
-        <p>I worked with PM and the team to turn a broad idea, &ldquo;What if Ramsey had an AI experience?&rdquo;, into the questions that could make or break the product: Would people want it? Trust it? Leave third-party platforms for it? And could an LLM deliver guidance that felt distinctly Ramsey?</p>
+  <!-- ===================== 03 · THE FIRST EXPERIENCE ===================== -->
+  <section class="ar-sec" id="first" aria-labelledby="first-h" data-rail="First build">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>03</i> The first experience</p>
+      <h2 class="ar-h2 reveal" id="first-h">We started with the simplest version we could learn from.</h2>
+      <p class="ar-deck reveal">Rather than building a comprehensive financial platform upfront, we focused on the core interaction. <b>Someone asks a question, receives guidance, and continues the conversation.</b></p>
+      <p class="ar-deck reveal">The experience drew on The Ramsey Show and Dave’s coaching approach, with familiar Ramsey personalities to connect with the audience we already had. Our priority was seeing how customers responded.</p>
+    </div>
+    <div class="ci-wider">
+      <div class="ard-first" id="arFirst">
+        <div class="ard-first__side">
+          <ol class="ard-beats" aria-label="The first experience in three steps">
+            <li><button type="button" data-step="1" aria-current="step"><i>01</i><b>Ask a question</b></button></li>
+            <li><button type="button" data-step="2"><i>02</i><b>Receive guidance</b></button></li>
+            <li><button type="button" data-step="3"><i>03</i><b>Continue the conversation</b></button></li>
+          </ol>
+          <figure class="ar-fig--zoom"><img src="assets/ask-ramsey-v1-desktop.png" width="3456" height="2234" loading="lazy" decoding="async" alt="The Ask Ramsey desktop homepage: six familiar Ramsey personalities behind the headline Ask Ramsey, get advice, a question field, and three suggested questions"><figcaption>The Labs desktop homepage, led by personalities people knew from the show.</figcaption></figure>
+        </div>
+        <div class="ard-first__ph">
+          <div class="ci-phone ard-phone"><div class="ci-phone__screen ci-phone__screen--bare ard-scr" id="arFirstScr" data-hl="off"></div></div>
+          <p class="ard-cap">A simplified rebuild of the early version, with scripted replies. It leaves out what came later.</p>
+        </div>
       </div>
     </div>
-    <div class="case-accordion__item">
-      <button class="case-accordion__trigger" type="button" aria-expanded="false">
-        <span class="case-accordion__index">02</span>
-        <span class="case-accordion__label">Understand the user</span>
-        <span class="case-accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="case-accordion__panel">
-        <p>Through interviews, journey mapping, surveys, and existing behavior, I dug into what happened after someone consumed Ramsey content but still had a question. Those insights helped us define where AI could meaningfully improve the experience instead of simply adding chat for the sake of AI.</p>
-      </div>
-    </div>
-    <div class="case-accordion__item">
-      <button class="case-accordion__trigger" type="button" aria-expanded="false">
-        <span class="case-accordion__index">03</span>
-        <span class="case-accordion__label">Define the experience behavior</span>
-        <span class="case-accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="case-accordion__panel">
-        <p>Rather than jumping straight into screens, I mapped how conversations should work: what context the AI needed, when it should clarify, how it should respond, and what made an answer feel helpful and Ramsey-aligned.</p>
-      </div>
-    </div>
-    <div class="case-accordion__item">
-      <button class="case-accordion__trigger" type="button" aria-expanded="false">
-        <span class="case-accordion__index">04</span>
-        <span class="case-accordion__label">Experiment in thin slices</span>
-        <span class="case-accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="case-accordion__panel">
-        <p>We worked more like a startup than a traditional feature team. We prototyped conversations, tested model outputs, ran user tests, and launched small experiments, including driving real YouTube viewers into Ask Ramsey, before committing significant resources.</p>
-      </div>
-    </div>
-    <div class="case-accordion__item">
-      <button class="case-accordion__trigger" type="button" aria-expanded="false">
-        <span class="case-accordion__index">05</span>
-        <span class="case-accordion__label">Learn from real conversations</span>
-        <span class="case-accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="case-accordion__panel">
-        <p>After launch, I combined analytics, interviews, usability testing, and actual chat transcripts to identify where the experience succeeded or broke down.</p>
-      </div>
-    </div>
-    <div class="case-accordion__item">
-      <button class="case-accordion__trigger" type="button" aria-expanded="false">
-        <span class="case-accordion__index">06</span>
-        <span class="case-accordion__label">Refine with engineering</span>
-        <span class="case-accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="case-accordion__panel">
-        <p>Those learnings fed directly back into prompts, context gathering, product logic, interaction patterns, and the interface. Then we tested again.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. COLLABORATION -->
-  <section class="case-statement case-statement--collab reveal" id="collaboration">
-    <span class="case-statement__tag">Collaboration</span>
-    <h2>Inside the trio, not downstream of it</h2>
   </section>
 
-  <div class="case-collab reveal">
-    <div class="case-collab__card">
-      <span class="case-collab__role">Design lead</span>
-      <span class="case-collab__focus">Vision + experience</span>
-      <p>I partnered closely with our design lead to translate Ramsey's established brand and coaching philosophy into a new AI experience. He drove the broader experience vision, brand expression, and design system, while I brought user research, behavioral insights, conversation exploration, and experimentation into that vision. We regularly worked through product direction and key experience decisions together.</p>
+  <!-- ===================== 04 · BUILDING AND LEARNING ===================== -->
+  <section class="ar-sec" id="learning" aria-labelledby="learning-h" data-rail="Learning">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>04</i> Building and learning</p>
+      <h2 class="ar-h2 reveal" id="learning-h">Some of our most valuable research happened after we launched.</h2>
+      <p class="ar-deck reveal">I was there <b>from day one in early 2025</b>, designing the experience with our product manager, engineers, design leadership, and QA. Once people were using it, we spent a significant amount of time <b>manually reviewing conversations</b>.</p>
+      <p class="ar-deck reveal">What were people asking? Where did they struggle? What information was missing? What kept them going? Their answers showed us what to change, and then whether the change helped.</p>
     </div>
-    <div class="case-collab__card">
-      <span class="case-collab__role">Product</span>
-      <span class="case-collab__focus">Outcomes + bets</span>
-      <p>My PM and I worked upstream together. Rather than receiving feature requirements, we would start with the product or business outcome, identify the riskiest assumptions, and decide what we needed to learn next.</p>
-      <p>Research and behavioral data often influenced what entered the roadmap. A user problem might turn into a hypothesis, then an experiment, and only become a feature once we had enough evidence.</p>
+    <div class="ar-wide">
+      <div class="ard-loop" data-cs-once data-cs-tabs>
+        <div class="ard-loop__row" role="tablist" aria-label="Our learning loop">
+          <span class="ard-loop__track" aria-hidden="true"></span><span class="ard-loop__dot" aria-hidden="true"></span>
+          <button role="tab" type="button" id="lp-t0" aria-controls="lp-p0" aria-selected="true" tabindex="0" class="ard-loop__n" style="--i:0"><i>1</i><b>Build</b></button><button role="tab" type="button" id="lp-t1" aria-controls="lp-p1" aria-selected="false" tabindex="-1" class="ard-loop__n" style="--i:1"><i>2</i><b>Observe</b></button><button role="tab" type="button" id="lp-t2" aria-controls="lp-p2" aria-selected="false" tabindex="-1" class="ard-loop__n" style="--i:2"><i>3</i><b>Learn</b></button><button role="tab" type="button" id="lp-t3" aria-controls="lp-p3" aria-selected="false" tabindex="-1" class="ard-loop__n" style="--i:3"><i>4</i><b>Iterate</b></button><button role="tab" type="button" id="lp-t4" aria-controls="lp-p4" aria-selected="false" tabindex="-1" class="ard-loop__n" style="--i:4"><i>5</i><b>Repeat</b></button>
+        </div>
+        <div class="ard-loop__p cs-flip__panel is-anim" id="lp-p0" role="tabpanel" aria-labelledby="lp-t0" tabindex="0"><p>Put a working experience in front of customers.</p></div><div class="ard-loop__p cs-flip__panel" id="lp-p1" role="tabpanel" aria-labelledby="lp-t1" tabindex="0" hidden><p>Review conversations and gather feedback.</p></div><div class="ard-loop__p cs-flip__panel" id="lp-p2" role="tabpanel" aria-labelledby="lp-t2" tabindex="0" hidden><p>Identify recurring friction and unmet needs.</p></div><div class="ard-loop__p cs-flip__panel" id="lp-p3" role="tabpanel" aria-labelledby="lp-t3" tabindex="0" hidden><p>Improve the experience alongside product and engineering.</p></div><div class="ard-loop__p cs-flip__panel" id="lp-p4" role="tabpanel" aria-labelledby="lp-t4" tabindex="0" hidden><p>Evaluate how customers respond to those changes.</p></div>
+      </div>
+      <h3 class="ars-h3 reveal" id="rev-h">What we looked for.</h3>
+      <div class="ard-rev reveal" id="arRev" data-cs-tabs data-n="0">
+        <div class="ard-rev__talk">
+          <small>Fictional conversation, written for this case study</small>
+          <p class="is-u">I make <mark data-a="1">decent money</mark> but I’m behind every month. There’s a car payment, two credit cards, and now my daughter needs braces. <mark data-a="0">Should I use my savings to pay off the cards?</mark></p>
+          <p class="is-a">Paying off credit cards is a great goal. List your debts from smallest to largest and start with the smallest.</p>
+          <p class="is-u"><mark data-a="2">OK, but should I use the savings or not?</mark></p>
+        </div>
+        <div>
+          <div class="ard-rev__tabs" role="tablist" aria-labelledby="rev-h"><button role="tab" type="button" id="rv-t0" aria-controls="rv-p0" aria-selected="true" tabindex="0">What they’re asking</button><button role="tab" type="button" id="rv-t1" aria-controls="rv-p1" aria-selected="false" tabindex="-1">What’s missing</button><button role="tab" type="button" id="rv-t2" aria-controls="rv-p2" aria-selected="false" tabindex="-1">Where they struggled</button></div>
+          <div class="ard-rev__p cs-flip__panel is-anim" id="rv-p0" role="tabpanel" aria-labelledby="rv-t0" tabindex="0"><h4>A specific question needs a specific answer.</h4><p>They want to know whether to use their savings. A general explanation of paying off debt won’t settle it.</p></div><div class="ard-rev__p cs-flip__panel" id="rv-p1" role="tabpanel" aria-labelledby="rv-t1" tabindex="0" hidden><h4>We don’t have enough to answer it yet.</h4><p>How much is in savings? How big are the balances? “Decent money” could mean many things.</p></div><div class="ard-rev__p cs-flip__panel" id="rv-p2" role="tabpanel" aria-labelledby="rv-t2" tabindex="0" hidden><h4>Asking again is a sign we missed it.</h4><p>A follow-up can mean curiosity. Here it means the first reply didn’t answer the question.</p></div>
+        </div>
+      </div>
+      <p class="ars-feat reveal" data-cs-once><span>The product itself became</span> <em>one of our most valuable research tools.</em></p>
     </div>
-    <div class="case-collab__card case-collab__card--featured">
-      <span class="case-collab__badge">Where it mattered most</span>
-      <span class="case-collab__role">Engineering</span>
-      <span class="case-collab__focus">Behavior + feasibility</span>
-      <p>With AI, engineering became part of my design process much earlier than a traditional handoff. I partnered directly with engineers to understand what the LLM was capable of, review real outputs, and diagnose why conversations were failing.</p>
-      <p>We would work through questions like: <em>Is this an interface problem, a prompt problem, missing context, retrieval, product logic, or a limitation of the model?</em></p>
-      <p>I defined the desired user behavior and experience; engineers helped expose the technical levers available to create it. Together, we iterated on prompts, context gathering, guardrails, conversation logic, and UI until the behavior matched the experience we were trying to create.</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="case-highlight case-highlight--seniority reveal">
-    <p class="case-highlight__quote">My role wasn't to design screens around an LLM. It was to help the team determine what the AI should do, why users would value it, and how we could know when it was working.</p>
-  </div>
+  <!-- ===================== 05 · ITERATING TOWARD PRODUCT-MARKET FIT ===================== -->
+  <section class="ar-sec" id="iterate" aria-labelledby="iterate-h" data-rail="Iterating">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>05</i> Iterating toward product-market fit</p>
+      <h2 class="ar-h2 reveal" id="iterate-h">What customers taught us.</h2>
+      <p class="ar-deck reveal">As we reviewed conversations and gathered feedback, we found opportunities to improve how customers <b>started, participated in, and continued</b> their conversations.</p>
+    </div>
+    <div class="ci-wider">
+      <div class="ard-it" id="arIt" data-cs-tabs data-n="0">
+        <div class="ard-it__tabs" role="tablist" aria-label="Three design iterations"><button role="tab" type="button" id="it-t0" aria-controls="it-p0" aria-selected="true" tabindex="0"><i>01</i><b>Start</b><span>Suggested questions</span></button><button role="tab" type="button" id="it-t1" aria-controls="it-p1" aria-selected="false" tabindex="-1"><i>02</i><b>Provide context</b><span>Context gatherer</span></button><button role="tab" type="button" id="it-t2" aria-controls="it-p2" aria-selected="false" tabindex="-1"><i>03</i><b>Go deeper</b><span>Follow-up questions</span></button></div>
+        <div class="ard-it__txt">
+          <div class="ard-it__p cs-flip__panel is-anim" id="it-p0" role="tabpanel" aria-labelledby="it-t0" tabindex="0">
+            <h3>An empty input wasn’t always enough.</h3>
+            <dl>
+              <div><dt>What we observed</dt><dd>Customers could arrive with a financial concern without knowing exactly what to ask.</dd></div>
+              <div class="is-key"><dt>What we changed</dt><dd>We introduced suggested questions organized around familiar financial topics. People could still ask their own.</dd></div>
+              <div><dt>Design intention</dt><dd>Make it easier to begin, and show the kinds of questions Ask Ramsey could answer.</dd></div>
+            </dl>
+            <div class="ard-seg" data-i="1" role="group" aria-label="Compare two ways to start"><button type="button" data-start="blank" aria-pressed="false">Empty input</button><button type="button" data-start="start" aria-pressed="true">Suggested questions</button></div>
+          </div><div class="ard-it__p cs-flip__panel" id="it-p1" role="tabpanel" aria-labelledby="it-t1" tabindex="0" hidden>
+            <h3>Getting the context without the back-and-forth.</h3>
+            <dl>
+              <div><dt>What we observed</dt><dd>Relevant guidance often depended on someone’s circumstances. Collecting those details one message at a time created extra effort.</dd></div>
+              <div class="is-key"><dt>What we changed</dt><dd>We introduced a context gatherer, so customers could share several relevant details together, inside the conversation.</dd></div>
+              <div><dt>What we learned</dt><dd>After we introduced it, we observed an increase in conversation depth.</dd></div>
+            </dl>
+            <div class="ard-seg" data-i="1" role="group" aria-label="Compare two ways to gather context"><button type="button" data-cmp="turns" aria-pressed="false">One question at a time</button><button type="button" data-cmp="gather" aria-pressed="true">Context gatherer</button></div><div class="ard-it__n"><p aria-live="polite"><b id="arItN">1</b> <span id="arItL">message sent by the customer</span></p><button type="button" class="ard-btn" id="arItFill"><svg aria-hidden="true"><use href="#i-pen"/></svg>Fill in sample answers</button></div>
+              <p class="ci-note">Same scenario both ways. The count is illustrative, not product data.</p>
+          </div><div class="ard-it__p cs-flip__panel" id="it-p2" role="tabpanel" aria-labelledby="it-t2" tabindex="0" hidden>
+            <h3>Helping customers know what to ask next.</h3>
+            <dl>
+              <div><dt>What we observed</dt><dd>A customer’s first question could lead to other concerns about their financial situation.</dd></div>
+              <div class="is-key"><dt>What we changed</dt><dd>We used suggested follow-up questions to help customers explore related topics and continue the conversation.</dd></div>
+              <div><dt>Design intention</dt><dd>Make meaningful next questions easier to find, while the customer stays in control.</dd></div>
+            </dl>
+            
+          </div>
+        </div>
+        <div class="ard-it__ph">
+          <div class="ci-phone ard-phone"><div class="ci-phone__screen ci-phone__screen--bare ard-scr" id="arItScr" data-hl="on"></div></div>
+          <p class="ard-cap"><span id="arItCap" aria-live="polite"></span> <button type="button" id="arItAgain"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Start over</button></p>
+        </div>
+        <details class="ar-x ard-it__more">
+          <summary><span class="ar-x__t">Designing for better context</span><span class="ar-x__arr" aria-hidden="true">↓</span></summary>
+          <div class="ar-x__body">
+            <p>Prompt engineering helps define what an AI should do. Context engineering helps determine what information is available when it responds.</p>
+            <p>The context gatherer was one way the interface could help customers provide information relevant to their situation. The wider approach was the work of the whole team.</p>
+          </div>
+        </details>
+      </div>
+      <p class="ci-note">Rebuilt from product screenshots. Topics, questions, and replies are reconstructed and aren’t financial advice.</p>
+    </div>
+  </section>
 
-  <div class="case-connect reveal">
-    <p class="case-connect__lead">Want to learn more about this project, or have questions about how we approached it?</p>
-    <a href="#contact" class="case-hero__cta case-connect__cta">Let's connect <span aria-hidden="true">→</span></a>
-  </div>
+  <!-- ===================== 06 · THE OUTCOME ===================== -->
+  <section class="ar-sec" id="impact" aria-labelledby="impact-h" data-rail="The outcome">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>06</i> The outcome</p>
+      <h2 class="ar-h2 reveal" id="impact-h">People chose Ask Ramsey.</h2>
+      <p class="ar-deck reveal">What began as an experiment grew into a product supporting thousands of daily conversations.</p>
+      <p class="ar-deck reveal">Through customer adoption, continued engagement, and the team’s broader evaluation of the product, we <b>established product-market fit internally</b>. Ask Ramsey became one of the organization’s most significant growth initiatives.</p>
+    </div>
+    <div class="ar-wide">
+      <div class="ars-imp" id="arsImp">
+        <div class="ars-imp__num">
+          <b><span data-count="3000" data-suffix="+" data-comma="1">3,000+</span></b>
+          <span>daily conversations</span>
+          <span class="cs-tag cs-tag--obs">Observed</span>
+        </div>
+        <div class="ars-imp__field" id="arsField" role="img" aria-label="A field of 300 message bubbles, each standing for 10 of the more than 3,000 daily conversations"></div>
+        <p class="ars-imp__legend">Each bubble ≈ 10 conversations a day.</p>
+      </div>
+      <div class="ard-won">
+        <div class="reveal"><h3>Product-market fit established</h3><p>Customers demonstrated a willingness to choose Ask Ramsey for personalized financial guidance.</p></div>
+        <div class="reveal"><h3>Company-wide investment</h3><p>Leadership prioritized the continued development and growth of the product.</p></div>
+      </div>
+      <p class="ci-note">These results belong to the whole cross-functional team.<span id="arsRev" hidden> Today, the broader product averages <span></span> <span></span>. Revenue wasn’t the goal of this work.</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== 07 · REFLECTION ===================== -->
+  <section class="ar-sec" id="reflection" aria-labelledby="reflection-h" data-rail="Reflection">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>07</i> Reflection</p>
+      <h2 class="ar-h2 reveal" id="reflection-h">What building a 0–1 AI product taught me.</h2>
+      <ol class="ars-refl">
+        <li class="reveal"><i>01</i><div><b>Get something in front of customers.</b><p>Working on an emerging product reinforced how much I learn once an idea is tangible and real people are using it.</p></div></li>
+        <li class="reveal"><i>02</i><div><b>Conversations are a rich source of customer insight.</b><p>Reviewing how people used the product helped me understand their expectations, motivations, and frustrations in ways that were difficult to anticipate.</p></div></li>
+        <li class="reveal"><i>03</i><div><b>Designing AI is a collaborative effort.</b><p>Working closely with product and engineering helped me see how interface decisions, customer context, and the behavior of AI affect each other.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 08 · WHAT CAME NEXT ===================== -->
+  <section class="ar-sec ars-next" id="next" aria-labelledby="next-h" data-rail="What came next">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>08</i> What came next</p>
+      <h2 class="ar-h2 reveal" id="next-h">We proved people would use it. Now we needed to grow it.</h2>
+      <p class="ar-deck reveal">With product-market fit established and company-wide support behind Ask Ramsey, our focus shifted toward growth. <b>How could we introduce it to people who weren’t actively looking for financial guidance?</b></p>
+      <p class="ar-deck reveal">That question led to my next initiative.</p>
+    </div>
+    <div class="ar-wide">
+      <a class="ars-next__card" href="entryways.html">
+        <span class="ars-next__k">Next case study</span>
+        <h3 class="ars-next__h">Entryways. <em>Turning curiosity into 70,000 chat starts.</em></h3>
+        <span class="ars-next__cta">Explore Entryways <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <div class="ars-next__more">
+        <a href="chelintel.html">ChelIntel <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="true-market-insiders.html">Sector Edge <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
+<!-- Artifact lightbox -->
+<div class="ar-box" id="arBox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+  <button class="ar-box__close" id="arBoxClose" type="button" aria-label="Close">✕</button>
+  <img class="ar-box__img" id="arBoxImg" src="" alt="">
+</div>
+
 <!-- FOOTER -->
 <footer class="contact" id="contact">
-  <h2 class="contact__headline">Let's connect, I'm only<br>one click away</h2>
+  <h2 class="contact__headline">Want a deeper dive?<br>Let's connect.</h2>
   <div class="contact__actions">
     <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
     <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
-    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume</a>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" download class="btn btn--ghost">Download resume</a>
   </div>
   <div class="contact__meta">
     <span>Open to full-time roles, contract work, and collaborations.</span>
@@ -525,178 +403,12 @@
 
 <div class="toast" id="toast">Email copied</div>
 
-<script src="script.js"></script>
-<script>
-  // Scroll-linked reveal: elements with .reveal fade + rise into view and
-  // fade back out as they leave, both directions.
-  function initReveal() {
-    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    if (!els.length) return;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('is-visible'); });
-      return;
-    }
-    var parents = [];
-    els.forEach(function (el) {
-      var p = el.parentElement;
-      var idx = parents.indexOf(p);
-      if (idx === -1) { parents.push(p); idx = parents.length - 1; }
-      var siblingIndex = Array.prototype.indexOf.call(p.children, el);
-      el.style.transitionDelay = Math.min(siblingIndex * 70, 280) + 'ms';
-    });
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting);
-      });
-    }, { threshold: 0.12, rootMargin: '-8% 0px -8% 0px' });
-    els.forEach(function (el) { observer.observe(el); });
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    initReveal();
-  });
-</script>
-<script>
-  // Maria's journey timeline: a spine-fill line that tracks scroll progress
-  // through the timeline (0% as it enters view, 100% once its last step has
-  // scrolled past), layered under the per-step .reveal fade-ins above. Kept
-  // separate and subtle, no gating, so the story just plays as you scroll.
-  (function () {
-    var timeline = document.getElementById('mariaTimeline');
-    var fill = document.getElementById('mariaSpineFill');
-    if (!timeline || !fill) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      fill.style.height = '100%';
-      return;
-    }
-
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      var rect = timeline.getBoundingClientRect();
-      var vh = window.innerHeight;
-      var start = vh * 0.75;
-      var total = rect.height + vh * 0.4;
-      var progress = (start - rect.top) / total;
-      progress = Math.max(0, Math.min(1, progress));
-      fill.style.height = (progress * 100) + '%';
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  })();
-</script>
-<script>
-  // Results stat count-up: each [data-count-to] counts from 0 to its
-  // target once its .case-stats container scrolls into view, subtle and
-  // one-shot, so the numbers read as a result landing rather than a loop.
-  (function () {
-    var groups = Array.prototype.slice.call(document.querySelectorAll('.case-stats'));
-    if (!groups.length) return;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function countUp(group) {
-      var values = Array.prototype.slice.call(group.querySelectorAll('[data-count-to]'));
-      values.forEach(function (el) {
-        var target = parseFloat(el.getAttribute('data-count-to')) || 0;
-        var decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
-        if (reduced) { el.textContent = target.toFixed(decimals); return; }
-        var start = performance.now();
-        var duration = 1000 + Math.random() * 300;
-        function tick(now) {
-          var t = Math.min(1, (now - start) / duration);
-          var eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = (target * eased).toFixed(decimals);
-          if (t < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    }
-
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { countUp(entry.target); io.unobserve(entry.target); }
-        });
-      }, { threshold: 0.4 });
-      groups.forEach(function (group) { io.observe(group); });
-    } else {
-      groups.forEach(countUp);
-    }
-  })();
-</script>
-<script>
-  // Process accordion: progressive disclosure for the six loop steps.
-  // Each panel toggles independently (not exclusive), height driven by
-  // its own scrollHeight so the transition works for uneven paragraph
-  // lengths without a hardcoded max-height.
-  (function () {
-    var accordion = document.getElementById('processAccordion');
-    if (!accordion) return;
-
-    var items = Array.prototype.slice.call(accordion.querySelectorAll('.case-accordion__item'));
-    items.forEach(function (item) {
-      var trigger = item.querySelector('.case-accordion__trigger');
-      var panel = item.querySelector('.case-accordion__panel');
-
-      trigger.addEventListener('click', function () {
-        var isOpen = item.classList.contains('is-open');
-        if (isOpen) {
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-          requestAnimationFrame(function () { panel.style.maxHeight = '0px'; });
-          item.classList.remove('is-open');
-          trigger.setAttribute('aria-expanded', 'false');
-        } else {
-          item.classList.add('is-open');
-          trigger.setAttribute('aria-expanded', 'true');
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-        }
-      });
-
-      panel.addEventListener('transitionend', function () {
-        if (item.classList.contains('is-open')) panel.style.maxHeight = 'none';
-      });
-    });
-
-    window.addEventListener('resize', function () {
-      items.forEach(function (item) {
-        if (!item.classList.contains('is-open')) return;
-        var panel = item.querySelector('.case-accordion__panel');
-        panel.style.maxHeight = 'none';
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-      });
-    });
-  })();
-</script>
-<script src="voice-mode.js" defer></script>
-<script>
-  // Voice Mode narration.
-  var narrationSegments = [
-    { id: 'overview', title: 'Overview', sectionAnchor: '#overview', text: "Millions trusted Ramsey. Then left when they needed help. After a year of discovery, we had enough signal to stop exploring the opportunity and start defining what a first-party Ramsey experience could become.", audioSrc: null },
-    { id: 'context', title: 'About Ramsey Solutions', sectionAnchor: '#context', text: "Ramsey Solutions is a $200 million-plus personal finance and media company helping millions of people take control of their money through education, digital products, content, and coaching.", audioSrc: null },
-    { id: 'problem', title: 'Problem', sectionAnchor: '#problem', text: "Ramsey content built trust, but users still had questions specific to their own lives and had to search elsewhere for answers. Meet Maria: 34, a single mom of two, earning $58,000 a year, with $9,000 in credit card debt and $600 in savings. She isn't irresponsible, she just has almost no margin. Then her car needs a $1,700 repair. She searches Google and YouTube and gets contradictory advice. She turns to Reddit and Facebook groups and gets judged instead of helped. She tries to piece together a plan across six different tradeoffs and ends up overwhelmed. In the end she puts the repair on her credit card and tells herself she'll figure it out next month. She started with one simple question and ended with more information, more opinions, more anxiety, and more debt, but still no clear next step. Ramsey never learns who she is or gets the chance to help. Maria didn't need more financial content, she needed someone to understand her situation and help her confidently take the next step.", audioSrc: null },
-    { id: 'solution', title: 'Solution', sectionAnchor: '#solution', text: "So what if Maria could ask Ramsey directly? We created Ask Ramsey, a free AI-powered financial guidance experience that lets users bring their real situation, ask personal questions, and receive conversational guidance grounded in Ramsey principles. Instead of searching across YouTube, Google, Reddit, and Facebook, Maria could now ask, add context, get personalized guidance, and keep the conversation going, all in one trusted place.", audioSrc: null },
-    { id: 'results', title: 'Results', sectionAnchor: '#results', text: "We proved users were willing to leave third-party content and try AI-powered financial guidance from Ramsey. Our v1 test dropped a simple CTA link into Ramsey YouTube video descriptions, driving a smaller sample group into Ask Ramsey. 12.4% of people clicked from Ramsey content into Ask Ramsey, 68% started a conversation after landing, 57% continued beyond their first question, and 27% returned within 30 days. We paired that behavioral data with user interviews and usability testing to understand not just whether people used Ask Ramsey, but whether they trusted it, understood the guidance, and saw enough value to come back. Together, those signals gave leadership confidence that the opportunity was real, and the team moved forward with greater investment. One year later, what started as a viability test has grown into a meaningful part of Ramsey's ecosystem: over 3,000 daily chat sessions and more than $500,000 in monthly revenue. The early experiment did more than validate an interface, it helped prove that users were willing to build a new kind of relationship with Ramsey through AI.", audioSrc: null },
-    { id: 'process', title: 'My process', sectionAnchor: '#process', text: "I focused on turning the vision into something we could learn from, leading much of the discovery and research, shaping product direction, defining conversational behaviors, and partnering with PM and engineering to prototype, test, and iterate. Because the product was non-deterministic, our process wasn't design once and hand off, it was a continuous loop: frame the risk, understand users, define AI behavior, test thin slices, observe, and iterate, feeding straight back into framing the next risk.", audioSrc: null },
-    { id: 'collaboration', title: 'Collaboration', sectionAnchor: '#collaboration', text: "I was operating inside the trio, not receiving requirements from it. Our design lead drove the broader experience vision and design system while I brought research, behavioral insight, and experimentation into it. My PM and I worked upstream from outcomes and risky assumptions rather than a fixed roadmap. And with engineering, AI moved that partnership earlier than a normal handoff, we worked through prompts, context, retrieval, and product logic together to figure out why conversations were failing and fix them. My role wasn't to design screens around an LLM, it was to help the team determine what the AI should do, why users would value it, and how we'd know it was working.", audioSrc: null }
-  ];
-
-  document.addEventListener('DOMContentLoaded', function () {
-    VoiceMode.init({
-      segments: narrationSegments,
-      trigger: '#voiceModeTrigger'
-    });
-  });
-</script>
+<script src="ask-ramsey-config.js?v=4"></script>
+<script src="script.js?v=3"></script>
+<script src="ask-ramsey.js?v=5"></script>
+<script src="chelintel.js?v=4"></script>
+<script src="case-shell.js?v=2"></script>
+<script src="ask-ramsey-demo.js?v=5"></script>
+<script src="ask-ramsey-story.js?v=8"></script>
 </body>
 </html>

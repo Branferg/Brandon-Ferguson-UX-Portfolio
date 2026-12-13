@@ -1,0 +1,269 @@
+/* =========================================================
+   HOW I WORK WITH AI (index.html, inside #about)
+   One real project in five stages (WAI-ARIA tabs, real screens),
+   one trade-off, then separate proof points (.proof).
+   The earlier illustrated demos are in old/pre-evidence-edit/.
+   ========================================================= */
+
+.aiw {
+  --aiw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --aiw-line: rgba(255,255,255,0.08);
+  --aiw-line-2: rgba(255,255,255,0.16);
+  --aiw-ink-2: rgba(255,255,255,0.72);
+  --aiw-ink-3: rgba(255,255,255,0.6);
+  --aiw-ui: #a78bfa;               /* the one accent, used inside the demos only */
+  margin-top: 120px;
+  padding-top: 100px;
+  border-top: 1px solid var(--aiw-line);
+}
+
+/* ---------- Intro ---------- */
+.aiw__intro { max-width: 900px; }
+.aiw__statement {
+  font-weight: 900;
+  font-size: clamp(30px, 4.6vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.aiw__statement span { color: var(--aiw-ink-3); }
+.aiw__desc { margin-top: 24px; max-width: 60ch; }
+
+/* ---------- Journey: stage list | demo ---------- */
+.aiw__journey {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.aiw__nav { position: sticky; top: 110px; }
+
+.aiw__tabs { display: grid; gap: 6px; }
+.aiw__tab {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  text-align: left;
+  color: var(--aiw-ink-3);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.aiw__tab:hover { background: rgba(255,255,255,0.035); color: var(--aiw-ink-2); }
+.aiw__tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.aiw__tab[aria-selected="true"] {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--aiw-line-2);
+  color: #fff;
+}
+.aiw__tab-n {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--aiw-line-2);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--aiw-ease);
+}
+.aiw__tab:hover .aiw__tab-n { transform: translateX(2px); }
+.aiw__tab[aria-selected="true"] .aiw__tab-n { background: #fff; color: #000; border-color: #fff; }
+.aiw__tab-t b {
+  display: block;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  padding-top: 5px;
+}
+.aiw__tab-t span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--aiw-ink-3); }
+
+.aiw__progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 16px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aiw-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.aiw__progress-n { color: #fff; }
+.aiw__progress-bar { position: relative; flex: 1; height: 2px; border-radius: 2px; background: var(--aiw-line); overflow: hidden; }
+.aiw__progress-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--aiw-step, 1) / 5 * 100%);
+  background: #fff;
+  transition: width 0.5s var(--aiw-ease);
+}
+.aiw__replay {
+  margin: 16px 0 0 16px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--aiw-line-2);
+  background: rgba(255,255,255,0.04);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aiw-ink-2);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.aiw__replay:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.aiw__replay:hover span { display: inline-block; transform: rotate(-90deg); transition: transform 0.3s var(--aiw-ease); }
+.aiw__replay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.aiw__replay[hidden] { display: none; }
+
+/* ---------- Panels ----------
+   Without JS: stacked one after another, all visible (.aiw__tabs
+   are hidden since they couldn't switch anything). With JS
+   (.aiw--ready): all three share one cell so switching crossfades. */
+.aiw__panels { display: grid; gap: 64px; }
+.aiw:not(.aiw--ready) .aiw__tabs,
+.aiw:not(.aiw--ready) .aiw__progress,
+.aiw:not(.aiw--ready) .aiw__replay { display: none; }
+.aiw:not(.aiw--ready) .aiw__journey { grid-template-columns: 1fr; }
+.aiw:not(.aiw--ready) .aiw__tagline { display: block; margin-bottom: 14px; font-size: 20px; font-weight: 800; }
+.aiw--ready .aiw__panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.45s var(--aiw-ease), visibility 0s linear 0.35s;
+}
+.aiw:not(.aiw--ready) .aiw__panel,
+.aiw__panel.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.aiw__panel:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 24px; }
+.aiw__tagline { display: none; }
+
+.aiw__canvas {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: 24px;
+  border: 1px solid var(--aiw-line);
+  background: radial-gradient(140% 120% at 20% 0%, #141414 0%, #070707 65%);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* Who did what, under every demo */
+.aiw__split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.aiw__split p {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--aiw-line);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--aiw-ink-2);
+}
+.aiw__split span {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 100px;
+  border: 1px solid var(--aiw-line-2);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.aiw__split .is-me { border-color: var(--aiw-line-2); color: #fff; background: rgba(255,255,255,0.04); }
+.aiw__split .is-me span { background: #fff; border-color: #fff; color: #000; }
+.aiw__body { margin-top: 20px; max-width: 62ch; font-size: 17px; line-height: 1.7; color: var(--aiw-ink-2); }
+
+/* ---------- Real artifacts inside a stage ---------- */
+.aiw__canvas { display: flex; align-items: flex-start; justify-content: center; gap: clamp(12px, 6vw, 72px); height: 460px; aspect-ratio: auto; padding: 32px 32px 0; }
+.aiw__canvas:has(.aiw-find), .aiw__canvas:has(.aiw-change) { align-items: center; padding: 32px; }
+.aiw-shot { margin: 0; flex: 0 1 210px; min-width: 0; display: flex; flex-direction: column-reverse; gap: 12px; }
+.aiw-shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid var(--aiw-line-2); }
+.aiw-shot figcaption { min-height: 2.8em; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--aiw-ink-2); }
+.aiw-find { display: grid; gap: 28px; max-width: 560px; }
+.aiw-find blockquote { margin: 0; }
+.aiw-find blockquote p { font-size: clamp(21px, 2.6vw, 30px); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; color: #fff; }
+.aiw-find footer { margin-top: 12px; font-size: 14px; color: var(--aiw-ink-2); }
+.aiw-find dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.aiw-find dl > div, .aiw-change > div { padding: 16px; border-radius: 14px; border: 1px solid var(--aiw-line-2); }
+.aiw-find dt, .aiw-change span { font-size: 13px; font-weight: 600; color: var(--aiw-ink-2); }
+.aiw-find dd { margin: 6px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: #fff; }
+.aiw-change { display: grid; grid-template-columns: 1fr auto 1.3fr; gap: 16px; align-items: center; width: 100%; max-width: 620px; }
+.aiw-change b { display: block; margin-top: 8px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+.aiw-change i { font-style: normal; font-size: 24px; color: var(--aiw-ink-2); }
+.aiw-change .is-new { background: rgba(255,255,255,0.06); }
+
+.aiw__k { display: block; font-size: 13px; font-weight: 700; line-height: 1.4; color: rgba(255,255,255,0.6); }
+.aiw__skill { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.6); }
+.aiw__skill b { color: #fff; }
+
+/* ---------- Trade-off + other work ---------- */
+.aiw-trade { margin-top: 72px; padding: 32px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; border-radius: 24px; border: 1px solid var(--aiw-line-2); }
+.aiw-trade h3 { margin-top: 10px; font-size: clamp(24px, 3vw, 34px); font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+.aiw-trade p:not(.aiw__k) { font-size: 17px; line-height: 1.65; color: var(--aiw-ink-2); }
+.aiw-trade p + p:not(.aiw__k) { margin-top: 12px; }
+.aiw-trade b { color: #fff; }
+.aiw-trade .link-arrow { margin-top: 18px; }
+.proof { margin-top: 100px; padding-top: 72px; border-top: 1px solid rgba(255,255,255,0.08); }
+.proof__h { font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; letter-spacing: -0.03em; }
+.proof__grid { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.proof__grid li { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
+.proof__grid h3 { margin-top: 10px; font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+.proof__grid p:not(.aiw__skill) { margin-top: 10px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.72); }
+
+/* ---------- Scroll reveal (only once JS confirms it can run it) ---------- */
+.aiw-js .aiw__intro,
+.aiw-js .aiw__journey { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.8s var(--aiw-ease); }
+.aiw-js .aiw__journey { transition-delay: 0.12s; }
+.aiw-js .aiw.is-in .aiw__intro,
+.aiw-js .aiw.is-in .aiw__journey { opacity: 1; transform: none; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .aiw { margin-top: 90px; padding-top: 80px; }
+  .aiw__journey { grid-template-columns: 1fr; gap: 24px; margin-top: 44px; }
+  .aiw__nav { position: static; }
+  /* Stages become a five-up segmented control */
+  .aiw__tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .aiw__tab {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+  .aiw__tab-n { width: 30px; height: 30px; font-size: 11px; }
+  .aiw__tab-t b { padding-top: 0; font-size: 14px; }
+  .aiw__tab-t span { display: none; }
+  .aiw__progress { margin: 16px 4px 0; }
+  .aiw__replay { margin: 12px 0 0 0; }
+  .aiw__tagline { display: block; margin-bottom: 14px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+}
+@media (max-width: 900px) {
+  .aiw-trade, .proof__grid { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+  .aiw { margin-top: 70px; padding-top: 64px; }
+  .aiw__tab { padding: 10px 2px; border-radius: 14px; }
+  .aiw__tab-t b { font-size: 11.5px; letter-spacing: -0.01em; }
+  .aiw__canvas { height: 360px; gap: 10px; padding: 18px 14px 0; border-radius: 20px; }
+  .aiw__canvas:has(.aiw-find), .aiw__canvas:has(.aiw-change) { height: auto; padding: 20px 16px; }
+  .aiw-shot figcaption { font-size: 12px; }
+  .aiw-shot img { border-radius: 14px; }
+  .aiw-find dl, .aiw-change { grid-template-columns: 1fr; }
+  .aiw-change i { justify-self: center; transform: rotate(90deg); }
+  .aiw__split { grid-template-columns: 1fr; }
+  .aiw__body { font-size: 16px; }
+  .aiw-trade { padding: 22px; margin-top: 48px; }
+  .proof { margin-top: 64px; padding-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiw *, .aiw *::before, .aiw *::after { transition: none !important; }
+  .aiw-js .aiw__intro, .aiw-js .aiw__journey { opacity: 1; transform: none; }
+}

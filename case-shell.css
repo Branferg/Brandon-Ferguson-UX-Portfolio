@@ -1,0 +1,202 @@
+/* ============================================================
+   CASE STUDY SHELL — shared by every case study page.
+   Loaded after ask-ramsey.css + chelintel.css and before the page
+   layer. Pages opt in with <body class="… cs">. Accent comes from
+   each page's own --mint, so one shell serves four colour schemes.
+     · reading progress + chapter rail (built by case-shell.js)
+     · hero entrance stagger + accent underline sweep (.cs-em)
+     · impact-at-a-glance panel (.cs-glance)
+     · status tags: observed / target / exploration (.cs-tag)
+     · "keep exploring" cards (.cs-more)
+     · shared seg-toggle panels (.cs-flip) + small helpers
+   Motion: 150–400ms state changes, loops only where noted, all
+   off under prefers-reduced-motion.
+   ============================================================ */
+
+/* Tab panels often set display:grid; the hidden attribute must still win. */
+body.cs .ar [hidden] { display: none !important; }
+
+/* ---------- Reading progress ---------- */
+.cs-progress { position: fixed; inset: 0 0 auto 0; z-index: 200; height: 2px; pointer-events: none; }
+.cs-progress i {
+  display: block;
+  height: 100%;
+  background: var(--cs-acc, #a78bfa);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  box-shadow: 0 0 10px var(--cs-acc, #a78bfa);
+}
+
+/* ---------- Chapter rail (wide screens) ---------- */
+.cs-rail { position: fixed; z-index: 50; left: clamp(14px, 2vw, 30px); top: 50%; transform: translateY(-50%); display: none; }
+@media (min-width: 1360px) { .cs-rail { display: block; } }
+.cs-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cs-rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font: 500 11px/1.2 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  color: rgba(243,245,251,0.38);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.cs-rail a i { font-style: normal; width: 2.2em; display: inline-flex; align-items: center; gap: 6px; }
+.cs-rail a i::before { content: ""; width: 10px; height: 1.5px; background: currentColor; transition: width 0.25s cubic-bezier(0.16,1,0.3,1); }
+.cs-rail a span { opacity: 0; transform: translateX(-4px); white-space: nowrap; transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); }
+.cs-rail:hover a span, .cs-rail a:focus-visible span, .cs-rail a.is-active span { opacity: 1; transform: none; }
+.cs-rail a:hover { color: #f3f5fb; background: rgba(243,245,251,0.05); }
+.cs-rail a.is-active { color: var(--cs-acc, #a78bfa); }
+.cs-rail a.is-active i::before { width: 18px; }
+.cs-rail a:focus-visible { outline: 2px solid var(--cs-acc, #a78bfa); outline-offset: 2px; }
+
+/* ---------- Hero entrance: the intro column fades up line by line ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  body.cs .ar-hero > .ar-read:first-child > * { animation: cs-up 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+  body.cs .ar-hero > .ar-read:first-child > :nth-child(2) { animation-delay: 0.08s; }
+  body.cs .ar-hero > .ar-read:first-child > :nth-child(3) { animation-delay: 0.16s; }
+  body.cs .ar-hero > .ar-read:first-child > :nth-child(4) { animation-delay: 0.24s; }
+  body.cs .ar-hero > .ar-read:first-child > :nth-child(5) { animation-delay: 0.32s; }
+  body.cs .ar-hero > .ar-read:first-child > :nth-child(n+6) { animation-delay: 0.4s; }
+}
+@keyframes cs-up { from { opacity: 0; transform: translateY(14px); } }
+
+/* Accent phrase in a title, with an underline that sweeps in once. */
+.cs-em { position: relative; color: var(--mint); }
+.cs-em::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.04em;
+  height: 0.07em;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.45;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-em::after { animation: cs-sweep 0.9s cubic-bezier(0.16,1,0.3,1) 0.75s both; }
+}
+@keyframes cs-sweep { from { transform: scaleX(0); } }
+
+/* Pulsing "live" dot */
+.cs-live { display: inline-flex; align-items: center; gap: 8px; }
+.cs-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-live i { animation: cs-ping 2.4s ease-out infinite; }
+}
+@keyframes cs-ping { 0% { box-shadow: 0 0 0 0 rgba(var(--mint-rgb),0.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(var(--mint-rgb),0); } }
+
+/* ---------- Status tags ---------- */
+.cs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--line-2);
+  font: 600 10.5px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.cs-tag--obs { border-color: rgba(var(--mint-rgb),0.5); background: rgba(var(--mint-rgb),0.12); color: var(--mint); }
+.cs-tag--obs::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.cs-tag--goal { border-style: dashed; color: var(--ink-2); }
+.cs-tag--goal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor; }
+.cs-tag--exp { border-color: rgba(180,156,255,0.45); background: rgba(180,156,255,0.1); color: #b49cff; }
+
+/* ---------- Impact at a glance ---------- */
+.cs-glance {
+  margin-top: clamp(48px, 8vw, 80px);
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(243,245,251,0.02);
+}
+.cs-glance__h { font: 600 11px/1.4 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+.cs-glance__grid { margin-top: 18px; display: grid; gap: clamp(16px, 3vw, 24px); }
+@media (min-width: 760px) { .cs-glance__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); } }
+.cs-glance__obs { padding: clamp(18px, 3vw, 26px); border-radius: 16px; border: 1px solid rgba(var(--mint-rgb),0.4); background: rgba(var(--mint-rgb),0.07); }
+.cs-glance__v { display: block; margin-top: 14px; font-family: var(--display); font-size: clamp(56px, 10vw, 84px); font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; color: var(--mint); }
+.cs-glance__obs p { margin-top: 10px; max-width: 30ch; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.cs-glance__goals { padding: clamp(18px, 3vw, 26px); border-radius: 16px; border: 1.5px dashed var(--line-2); }
+.cs-glance__goals--solid { border-style: solid; border-color: var(--line); background: var(--fill); }
+.cs-glance__goals dl { margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cs-glance__goals dt { font-family: var(--display); font-size: clamp(30px, 5.4vw, 44px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+.cs-glance__goals dd { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
+@media (max-width: 520px) {
+  .cs-glance__goals dl { grid-template-columns: 1fr; gap: 0; }
+  .cs-glance__goals dl > div { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .cs-glance__goals dd { margin: 0; }
+}
+.cs-glance__role { margin-top: 18px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.cs-glance__role b { color: var(--ink); }
+
+/* ---------- Seg-toggle panels (pairs with .ci-flow + .ci-seg) ---------- */
+.cs-flip__panel { margin-top: clamp(26px, 4.4vw, 40px); }
+.cs-flip__panel:focus-visible { outline: 2px solid var(--mint); outline-offset: 6px; border-radius: 12px; }
+.cs-flip__panel.is-anim { animation: cs-panel 0.38s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes cs-panel { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .cs-flip__panel.is-anim { animation: none; } }
+
+/* Small white chat mock used by toggles on several pages */
+.cs-chat { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: #fbfcfe; color: #13233f; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8); font-family: 'Inter', sans-serif; }
+.cs-chat__h { font-size: 13px; font-weight: 800; padding-bottom: 8px; border-bottom: 1px solid #e4e8ef; }
+.cs-chat__u { justify-self: end; max-width: 88%; padding: 10px 13px; border-radius: 14px 4px 14px 14px; background: #13233f; color: #fff; font-size: 14px; line-height: 1.45; }
+.cs-chat__bot { justify-self: start; max-width: 92%; padding: 11px 13px; border-radius: 4px 14px 14px 14px; background: #fff; border: 1px solid #e4e8ef; font-size: 14px; line-height: 1.45; }
+.cs-chat__bot b { font-weight: 700; }
+.cs-chat__chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.cs-chat__chips i { padding: 6px 11px; border-radius: 100px; border: 1px solid #1f5fd6; color: #1f5fd6; font-style: normal; font-size: 12.5px; font-weight: 700; }
+.cs-chat__skip { justify-self: start; font-size: 12px; font-weight: 600; color: #8b96a9; }
+.cs-chat__note { justify-self: end; font-size: 13px; font-style: italic; color: #b2452c; }
+.is-anim .cs-chat > * { animation: cs-panel 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.is-anim .cs-chat > :nth-child(2) { animation-delay: 0.15s; }
+.is-anim .cs-chat > :nth-child(3) { animation-delay: 0.35s; }
+.is-anim .cs-chat > :nth-child(4) { animation-delay: 0.55s; }
+.is-anim .cs-chat > :nth-child(5) { animation-delay: 0.75s; }
+.is-anim .cs-chat > :nth-child(6) { animation-delay: 0.95s; }
+@media (prefers-reduced-motion: reduce) { .is-anim .cs-chat > * { animation: none; } }
+
+/* ---------- Keep exploring ---------- */
+.cs-more { padding-block: clamp(56px, 9vw, 96px); }
+.cs-more__h { font-family: var(--display); font-size: clamp(26px, 4.6vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+.cs-more__grid { margin-top: 22px; display: grid; gap: 12px; }
+@media (min-width: 760px) { .cs-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-more__card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 22px 22px 52px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--fill);
+  transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease, background 0.2s ease;
+}
+.cs-more__card span { font: 600 10.5px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.cs-more__card b { font-family: var(--display); font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
+.cs-more__card p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.cs-more__card svg { position: absolute; left: 22px; bottom: 20px; width: 20px; height: 20px; color: var(--mint); transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); }
+.cs-more__card:hover { transform: translateY(-4px); border-color: rgba(var(--mint-rgb),0.45); background: rgba(var(--mint-rgb),0.05); }
+.cs-more__card:hover svg { transform: translateX(6px); }
+.cs-more__card:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+
+/* ---------- Shared hover touches on existing components ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  body.cs .ci-acc__btn:hover .ci-acc__n { transform: translateX(3px); }
+  body.cs .ci-acc__n { display: inline-block; transition: transform 0.2s ease; }
+  body.cs .ar-key { transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease; }
+  body.cs .ar-key:hover { transform: translateX(3px); border-color: rgba(var(--mint-rgb),0.5); }
+  body.cs .ci-lesson { transition: border-color 0.25s ease; }
+  body.cs .ci-lesson:hover { border-color: rgba(var(--mint-rgb),0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-more__card { transition: none; }
+  .cs-more__card:hover, .cs-more__card:hover svg { transform: none; }
+}
+
+/* Device-frame bases overhang by a few px; keep them from adding sideways scroll. */
+main.ar { overflow-x: clip; }

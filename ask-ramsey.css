@@ -1,2129 +1,2464 @@
-/* ============================================================
-   Ask Ramsey case study: page-specific styles. Reuses the
-   shared .case-* card/section language from styles.css where
-   the shape matches, and defines this page's own interactive
-   artifacts (transform diagram, unknowns explorer, learning
-   loop, research snapshot, research-to-decision bridge,
-   behavior translation, collaboration flow, impact tiles)
-   below.
-   ============================================================ */
+/* =========================================================
+   ASK RAMSEY — PMF CASE STUDY
 
-/* Section accent colors, one per beat of the story. Reuses hues
-   already present elsewhere on the site (voice-mode amber, the
-   #4fd8f0/#59e6a8 tag accents) so this page still feels native,
-   it just uses them to make each section scannable at a glance. */
-:root {
-  --ar-problem: #ff6a5c;
-  --ar-solution: #4fd8f0;
-  --ar-process: #ffb648;
-  --ar-impact: #59e6a8;
+   Two layers only:
+     SURFACE — five sections, one headline + one visual each.
+               Readable in 30 seconds with nothing opened.
+     DEEP    — everything inside .ar-x (collapsed <details>).
+
+   Anything that isn't needed for the 30-second read belongs
+   in the deep layer. Keep the surface quiet.
+   ========================================================= */
+
+.ar {
+  --ink:     #f3f5fb;
+  --ink-2:   rgba(243,245,251,0.66);
+  --ink-3:   rgba(243,245,251,0.58);
+  --line:    rgba(243,245,251,0.12);
+  --line-2:  rgba(243,245,251,0.22);
+  --fill:    rgba(243,245,251,0.035);
+  --mint:    #a78bfa;
+  --mint-rgb: 167,139,250;
+  --warn:    #ff8a6d;
+  --display: 'Bricolage Grotesque', 'Inter', sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+  --gut:     clamp(20px, 5vw, 40px);
+  --col:     1040px;
+  --read:    680px;
 }
 
-/* Turn the flat, borderless .case-statement sections into boxed,
-   padded cards so each beat of the story reads as a distinct unit
-   instead of bleeding into the next. A colored eyebrow tag + left
-   accent bar makes the section identifiable before you read a word. */
-.case-statement {
-  max-width: 820px;
-  padding: 48px 44px;
-  margin: 0 auto 56px;
-  border-radius: 24px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-left: 3px solid var(--ar-accent, rgba(255,255,255,0.2));
-  text-align: left;
-}
-.case-statement--problem { --ar-accent: var(--ar-problem); }
-.case-statement--solution { --ar-accent: var(--ar-solution); }
-.case-statement--process { --ar-accent: var(--ar-process); }
-.case-statement--impact { --ar-accent: var(--ar-impact); }
-.case-statement--closing { --ar-accent: rgba(255,255,255,0.3); padding-bottom: 48px; }
-.case-statement--collab { --ar-accent: var(--ar-solution); }
+.ar-wide { width: 100%; max-width: var(--col);  margin-inline: auto; padding-inline: var(--gut); }
+.ar-read { width: 100%; max-width: var(--read); margin-inline: auto; padding-inline: var(--gut); }
 
-.case-statement__tag {
+/* Scroll-triggered entrance: fade + rise once, then stay. Fail-safe
+   by default — .reveal elements are fully visible unless JS confirms
+   it's running (adds .js-reveal to <html> first) and unobserves each
+   element right after triggering it, so this can never end up stuck
+   hidden from a caching hiccup, a blocked script, or a resized
+   <details> retriggering the old toggle-based version's bug. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* One rhythm for every section. No variation, so scanning is effortless. */
+.ar-sec {
+  padding-block: clamp(64px, 11vw, 120px);
+  border-top: 1px solid var(--line);
+  /* Clears the fixed nav when arriving from the section index. */
+  scroll-margin-top: 12px;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* =========================================================
+   SURFACE TYPE
+   ========================================================= */
+.ar-num {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: clamp(10.5px, 2.5vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ar-num i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.ar-h2 {
+  margin-top: 16px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(30px, 6.2vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* The process headline is a flow, not a sentence. Smaller so the whole
+   chain stays on one line rather than orphaning an arrow. */
+.ar-h2--flow { font-size: clamp(24px, 5.2vw, 34px); letter-spacing: -0.03em; }
+
+.ar-deck {
+  margin-top: 18px;
+  max-width: 52ch;
+  font-size: clamp(15.5px, 3.2vw, 18px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.ar-deck b { color: var(--ink); font-weight: 600; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.ar-hero { padding-block: clamp(90px, 14vw, 140px) clamp(56px, 9vw, 96px); }
+.ar-back {
+  display: inline-block;
+  margin-bottom: clamp(26px, 5vw, 44px);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  transition: color 0.2s ease;
+}
+.ar-back:hover { color: var(--ink); }
+
+.ar-eyebrow {
+  font-family: var(--mono);
+  font-size: clamp(10px, 2.4vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--mint);
+  line-height: 1.7;
+}
+.ar-title {
+  margin-top: 18px;
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(36px, 8vw, 70px);
+  line-height: 1.0;
+  letter-spacing: -0.038em;
+}
+.ar-sub {
+  margin-top: 22px;
+  max-width: 54ch;
+  font-size: clamp(15.5px, 3.2vw, 18px);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* The one line that states the opportunity, in the reader's voice. */
+.ar-lede {
+  margin-top: clamp(18px, 3.2vw, 24px);
+  max-width: 46ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(17px, 3.6vw, 23px);
+  line-height: 1.32;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* Link to the shipped product. It's the payoff after the overview and
+   product shot, so it gets a bigger, centered, standalone treatment
+   with a soft pulsing "live" dot and gentle idle float. */
+.ar-read--center { text-align: center; }
+.ar-live {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: 10px;
+  margin-top: clamp(28px, 5vw, 40px);
+  padding: 16px 28px 16px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(var(--mint-rgb),0.35);
+  background: rgba(var(--mint-rgb),0.08);
+  font-size: clamp(14.5px, 3vw, 16px);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ar-accent, rgba(255,255,255,0.5));
-  margin-bottom: 16px;
+  color: var(--ink);
+  animation: ar-live-float 3.6s ease-in-out infinite;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.case-statement__tag::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
+.ar-live__label { text-align: left; }
+.ar-live__label span { color: var(--ink-3); font-weight: 600; }
+.ar-live i { flex: none; color: var(--mint); font-style: normal; transition: transform 0.2s ease; }
+.ar-live:hover {
+  border-color: var(--mint);
+  background: rgba(var(--mint-rgb),0.14);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -12px rgba(var(--mint-rgb),0.5);
+  animation-play-state: paused;
 }
-
-.case-statement h2 { text-align: left; }
-.case-statement p { text-align: left; max-width: 62ch; }
-.case-statement__lead { color: var(--ar-accent, #fff); }
-
-@media (max-width: 640px) {
-  .case-statement { padding: 28px 22px; margin: 0 16px 40px; border-radius: 18px; }
+.ar-live:hover i { transform: translate(2px, -2px); }
+@keyframes ar-live-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
-
-/* Collaboration cards: were flat border-top rules, now real padded
-   boxes that match the rest of the page's card language. */
-.case-needs {
-  max-width: 900px;
-  padding: 0 24px 56px;
-}
-.case-needs__item {
-  padding: 26px 24px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-top: 3px solid var(--ar-process);
-}
-@media (max-width: 720px) {
-  .case-needs { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) {
+  .ar-live { animation: none; }
 }
 
-/* Artifact placeholders: nudge the badge color to match the section
-   it sits in via a data attribute set per instance. */
-.case-artifact { margin-bottom: 64px; }
-.case-artifact[data-accent="problem"] .case-artifact__badge { color: var(--ar-problem); border-color: rgba(255,106,92,0.35); }
-.case-artifact[data-accent="solution"] .case-artifact__badge { color: var(--ar-solution); border-color: rgba(79,216,240,0.35); }
-.case-artifact[data-accent="process"] .case-artifact__badge { color: var(--ar-process); border-color: rgba(255,182,72,0.35); }
-
-/* Stat tiles: tie the impact numbers to the section's accent color
-   instead of plain white, so the payoff stands out on the page. */
-.case-stats .case-stat__value { color: var(--ar-impact); }
-.case-stats { margin-bottom: 56px; }
-
-/* Large centered pull-quote for belief statements, a step below
-   .case-statement (which is uppercase/heavier), for verbatim quotes
-   that should read like a spoken line, not a headline. */
-.case-belief {
-  max-width: 760px;
-  margin: 0 auto 56px;
-  padding: 28px 40px;
-  border-radius: 16px;
-  background: rgba(255,182,72,0.07);
-  border: 1px solid rgba(255,182,72,0.25);
-  text-align: center;
-}
-.case-belief p {
-  font-weight: 700;
-  font-size: clamp(19px, 2.8vw, 27px);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-.case-belief cite {
-  display: block;
-  margin-top: 14px;
-  font-style: normal;
-  font-size: 13px;
-  color: rgba(255,255,255,0.45);
-}
-@media (max-width: 640px) {
-  .case-belief { margin: 0 16px 40px; padding: 22px 22px; border-radius: 14px; }
-}
-
-/* Plain centered supporting paragraph, lighter than .case-statement,
-   for connective narration between bigger set pieces. */
-.case-copy {
-  max-width: 700px;
-  margin: 0 auto 60px;
-  padding: 0 24px;
-  text-align: center;
-  font-size: 17px;
-  line-height: 1.75;
-  color: rgba(255,255,255,0.65);
-}
-.case-copy--tight {
-  max-width: 620px;
-  margin-top: -8px;
-  margin-bottom: 40px;
-  font-size: 14.5px;
-  font-style: italic;
-  color: rgba(255,255,255,0.5);
-}
-
-/* Simple bulleted list matching the site's square-dot marker language */
-.case-list {
-  max-width: 700px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
-  list-style: none;
-  display: grid;
-  gap: 16px;
-}
-.case-list li {
+.ar-live__dot {
   position: relative;
-  padding-left: 26px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.7);
-  text-align: left;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
 }
-.case-list li::before {
-  content: '';
+.ar-live__dot::after {
+  content: "";
   position: absolute;
-  left: 2px;
-  top: 8px;
-  width: 6px;
-  height: 6px;
-  background: #fff;
-  border-radius: 1px;
-  transform: rotate(45deg);
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mint);
+  opacity: 0;
+  animation: ar-live-ping 2.4s ease-out infinite;
 }
-.case-list li strong { color: #fff; }
-
-/* Three-up big-number stat grid for headline impact metrics, no
-   animation, meant to be scanned at a glance. */
-.case-stats {
-  max-width: 940px;
-  margin: 0 auto 72px;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+@keyframes ar-live-ping {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(2); opacity: 0; }
 }
-.case-stat {
-  text-align: center;
-  padding: 36px 22px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.case-stat__value {
-  display: block;
-  font-weight: 900;
-  font-size: clamp(28px, 4.4vw, 42px);
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.case-stat__label {
-  display: block;
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.55);
-}
-@media (max-width: 720px) {
-  .case-stats { grid-template-columns: 1fr; max-width: 420px; }
-}
-.case-stats--two { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
-@media (max-width: 560px) {
-  .case-stats--two { grid-template-columns: 1fr; max-width: 340px; }
-}
-.case-stats--four { grid-template-columns: repeat(4, 1fr); max-width: 1100px; }
-@media (max-width: 900px) {
-  .case-stats--four { grid-template-columns: repeat(2, 1fr); max-width: 480px; }
-}
-@media (max-width: 480px) {
-  .case-stats--four { grid-template-columns: 1fr; max-width: 320px; }
+@media (prefers-reduced-motion: reduce) {
+  .ar-live__dot::after { animation: none; }
 }
 
-/* ---- One year later: the outcome, well past the original test. ---- */
-.case-later {
-  max-width: 640px;
-  margin: 100px auto 40px;
-  padding: 0 24px;
-  text-align: center;
-}
-.case-later__lead {
-  margin-top: 14px;
-  font-size: clamp(20px, 2.6vw, 26px);
+/* Overview: business problem, user problem, solution, role & team —
+   four distinct cards, not a wall of text. The 30-second version for
+   a recruiter skimming before the full case study. Sits right under
+   the hero image, its own beat before the product shot and CTA. */
+.ar-overview { margin-top: clamp(40px, 7vw, 64px); }
+.ar-overview__h {
+  font-family: var(--display);
   font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.01em;
-  line-height: 1.35;
-}
-@media (max-width: 640px) {
-  .case-later { margin-top: 64px; }
-}
-
-.case-highlight--closing { margin: 0 auto 120px; }
-
-/* Real product screenshot or diagram dropped inline in a section,
-   as opposed to the dashed .case-artifact placeholder. */
-.case-shot {
-  max-width: 760px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
+  font-size: clamp(28px, 5.6vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-align: center;
 }
-.case-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-.case-shot--tight { margin: 0 auto 40px; }
-.case-shot__caption {
-  display: block;
-  margin-top: 14px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.45);
+
+.ar-overview__grid {
+  margin-top: clamp(28px, 4.6vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.6vw, 20px);
 }
 
-/* Hero product mockup: real product screenshots, desktop + mobile,
-   shown in lightweight CSS device frames (browser chrome / phone
-   notch) rather than baked-in mockup art, so they stay crisp and
-   easy to swap. */
-.case-hero-devices {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-top: 40px;
-  margin-bottom: 56px;
-  padding: 0 24px 56px;
+.ar-ocard {
+  padding: clamp(20px, 3.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #0c0f18;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.case-hero-devices__frame {
-  position: relative;
-  max-width: 1120px;
-  margin: 0 auto;
+.ar-ocard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--mint-rgb),0.3);
+  box-shadow: 0 16px 32px -20px rgba(0,0,0,0.22);
 }
-.device-browser {
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0a0a0a;
-  border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7);
-}
-.device-browser__bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 14px;
-  background: #17181c;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.device-browser__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-}
-.device-browser__img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.ar-ocard--accent { background: rgba(var(--mint-rgb),0.05); }
 
-.case-hero-devices__mobile {
-  position: absolute;
-  right: 4%;
-  bottom: 5%;
-  width: 22%;
-  max-width: 210px;
-  min-width: 130px;
-}
-.device-phone {
-  position: relative;
-  border-radius: 32px;
-  overflow: hidden;
-  background: #0a0a0a;
-  border: 1px solid rgba(255,255,255,0.12);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.75);
-}
-.device-phone__notch {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 70px;
-  height: 20px;
-  border-radius: 12px;
-  background: #000;
-  z-index: 1;
-}
-.device-phone__img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 640px) {
-  .case-hero-devices { margin-top: 28px; margin-bottom: 40px; padding: 0 20px 40px; }
-  .case-hero-devices__mobile { width: 32%; max-width: none; right: 4%; bottom: 4%; }
-  .device-phone__notch { width: 44%; height: 14px; top: 6px; }
-}
-
-/* ---- Context: about Ramsey Solutions, HQ photo + description ---- */
-.case-context {
-  max-width: 780px;
-  margin: 0 auto 130px;
-  padding: 0 24px;
-  text-align: center;
-}
-.case-context__photo {
-  position: relative;
-  margin: 0 0 36px;
-}
-.case-context__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7);
-}
-.case-context__tag { justify-content: center; margin-bottom: 24px; }
-.case-context__text {
-  max-width: 600px;
-  margin: 16px auto 0;
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255,255,255,0.75);
-}
-
-/* Collaboration tags: click-to-switch role summaries, used in the
-   Collaboration section near the end of the case study. */
-.case-myrole__team {
-  max-width: 720px;
-  margin: 0 auto 24px;
-  padding: 0 24px;
-  text-align: center;
-}
-.case-myrole__team-label {
-  display: block;
-  margin-bottom: 14px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.ar-ocard__k {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(var(--mint-rgb),0.1);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: var(--mint);
 }
-.case-myrole__tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.ar-ocard p {
+  margin-top: 12px;
+  font-size: clamp(14px, 2.9vw, 15.5px);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.ar-ocard__list {
+  margin-top: 12px;
+  display: grid;
   gap: 10px;
 }
-.case-myrole__tag {
+.ar-ocard__list li {
   position: relative;
-  padding: 12px 22px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.14);
-  font-weight: 600;
-  font-size: 14px;
-  color: rgba(255,255,255,0.7);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  padding-left: 18px;
+  font-size: clamp(14px, 2.9vw, 15.5px);
+  line-height: 1.6;
+  color: var(--ink-2);
 }
-.case-myrole__tag::after {
-  content: '';
+.ar-ocard__list li::before {
+  content: "";
   position: absolute;
-  left: 50%;
-  bottom: -9px;
-  width: 8px;
-  height: 8px;
-  background: #ffb648;
-  border-radius: 2px;
-  transform: translateX(-50%) rotate(45deg) scale(0);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  left: 2px;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
 }
-.case-myrole__tag:hover {
-  color: #fff;
-  border-color: rgba(255,255,255,0.3);
-  transform: translateY(-2px);
-}
-.case-myrole__tag.is-active {
-  background: rgba(255,182,72,0.12);
-  border-color: #ffb648;
-  color: #fff;
-}
-.case-myrole__tag.is-active::after { transform: translateX(-50%) rotate(45deg) scale(1); }
+.ar-ocard p b,
+.ar-ocard__list b { color: var(--ink); font-weight: 700; }
 
-.case-myrole__panel {
-  max-width: 720px;
-  margin: 0 auto 90px;
-  padding: 26px 28px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  text-align: left;
-  animation: case-myrole-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.ar-ocard__stats {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 4vw, 28px);
 }
-.case-myrole__panel[hidden] { display: none; }
-@keyframes case-myrole-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.case-myrole__panel p {
-  font-size: 16px;
-  line-height: 1.75;
-  color: rgba(255,255,255,0.7);
-}
-@media (max-width: 560px) {
-  .case-myrole__tags { gap: 8px; }
-  .case-myrole__tag { padding: 10px 16px; font-size: 13px; }
-  .case-myrole__panel { padding: 22px 20px; }
-}
-
-/* Debt-free scream: a nod to Ramsey's signature ritual (paying off
-   the last of your debt, then screaming "I'm debt-free!" live on the
-   show). A confetti-burst badge pinned to the HQ photo, kicked off by
-   the same .reveal/.is-visible scroll observer as the rest of the page. */
-.debt-scream {
-  position: absolute;
-  right: 6%;
-  bottom: -18px;
-  z-index: 2;
-}
-.debt-scream__badge {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #59e6a8, #4fd8f0);
-  color: #04211a;
+.ar-ocard__stats div { display: flex; flex-direction: column; }
+.ar-ocard__stats b {
+  font-family: var(--display);
   font-weight: 800;
-  font-size: 12.5px;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  box-shadow: 0 18px 34px -12px rgba(89,230,168,0.55);
-  transform: scale(0.5) rotate(-8deg);
-  opacity: 0;
-  transition: transform 0.55s cubic-bezier(.2,1.6,.4,1), opacity 0.35s ease;
+  font-size: clamp(17px, 3.4vw, 19px);
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
-.debt-scream__emoji { font-size: 14px; }
-.debt-scream.is-visible .debt-scream__badge {
-  transform: scale(1) rotate(-4deg);
-  opacity: 1;
-}
-
-.debt-scream__confetti {
-  position: absolute;
-  inset: -46px;
-  pointer-events: none;
-}
-.debt-scream__confetti i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 6px;
-  height: 11px;
-  border-radius: 2px;
-  opacity: 0;
-}
-.debt-scream.is-visible .debt-scream__confetti i {
-  animation: debt-confetti 0.85s ease-out forwards;
-  animation-delay: 0.15s;
-}
-.debt-scream__confetti i:nth-child(1)  { background: #59e6a8; --tx: -70px; --ty: -58px; --rot: -50deg; animation-delay: 0.15s; }
-.debt-scream__confetti i:nth-child(2)  { background: #4fd8f0; --tx: -38px; --ty: -78px; --rot: 30deg;  animation-delay: 0.19s; }
-.debt-scream__confetti i:nth-child(3)  { background: #ffb648; --tx: -4px;  --ty: -86px; --rot: -20deg; animation-delay: 0.12s; }
-.debt-scream__confetti i:nth-child(4)  { background: #ff6a5c; --tx: 30px;  --ty: -80px; --rot: 45deg;  animation-delay: 0.22s; }
-.debt-scream__confetti i:nth-child(5)  { background: #59e6a8; --tx: 64px;  --ty: -60px; --rot: -35deg; animation-delay: 0.17s; }
-.debt-scream__confetti i:nth-child(6)  { background: #4fd8f0; --tx: -86px; --ty: -18px; --rot: 60deg;  animation-delay: 0.24s; }
-.debt-scream__confetti i:nth-child(7)  { background: #ffb648; --tx: 86px;  --ty: -18px; --rot: -60deg; animation-delay: 0.13s; }
-.debt-scream__confetti i:nth-child(8)  { background: #ff6a5c; --tx: -56px; --ty: 20px;  --rot: 25deg;  animation-delay: 0.2s; }
-.debt-scream__confetti i:nth-child(9)  { background: #59e6a8; --tx: 56px;  --ty: 22px;  --rot: -25deg; animation-delay: 0.16s; }
-.debt-scream__confetti i:nth-child(10) { background: #4fd8f0; --tx: -20px; --ty: -100px; --rot: 15deg; animation-delay: 0.21s; }
-.debt-scream__confetti i:nth-child(11) { background: #ffb648; --tx: 14px;  --ty: -100px; --rot: -15deg; animation-delay: 0.18s; }
-.debt-scream__confetti i:nth-child(12) { background: #ff6a5c; --tx: 0px;   --ty: -50px;  --rot: 0deg;   animation-delay: 0.26s; }
-
-@keyframes debt-confetti {
-  0%   { opacity: 0; transform: translate(-50%, -50%) translate(0, 0) scale(0.4) rotate(0deg); }
-  18%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .debt-scream__badge { transition: none; transform: none; opacity: 1; }
-  .debt-scream.is-visible .debt-scream__confetti i { animation: none; opacity: 0; }
+.ar-ocard__stats span {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 @media (max-width: 640px) {
-  .case-context { margin: 0 0 88px; padding: 0 18px; }
-  .debt-scream { right: 4%; bottom: -14px; }
-  .debt-scream__badge { padding: 9px 14px; font-size: 11.5px; }
+  .ar-overview__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* =========================================================
-   ASK RAMSEY 2.0 — new artifacts specific to this rebuild.
-   Reuses the .case-* dark-card language above and the
-   .case-loop / .case-assumptions patterns already defined
-   in styles.css wherever the shape matches.
+   SECTION INDEX
+   Sits at the end of the hero: pick a section, or keep scrolling.
    ========================================================= */
-
-/* ---- The problem: established Ramsey -> ? -> conversational AI ---- */
-.case-transform {
-  max-width: 460px;
-  margin: 0 auto 90px;
-  padding: 0 24px;
+.ar-index {
+  margin-top: clamp(34px, 6vw, 56px);
+  padding-top: clamp(24px, 4vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.ar-index__k {
+  font-family: var(--mono);
+  font-size: clamp(9.5px, 2.4vw, 10.5px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ar-index ol {
+  margin: clamp(12px, 2.5vw, 16px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.ar-index li { border-bottom: 1px solid var(--line); }
+.ar-index a {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0;
-}
-.case-transform__node {
-  width: 100%;
-  text-align: center;
-  padding: 26px 28px;
-  border-radius: 18px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-}
-.case-transform__node strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.01em;
-}
-.case-transform__node span {
-  display: block;
-  margin-top: 6px;
-  font-size: 13px;
-  color: rgba(255,255,255,0.5);
-}
-.case-transform__node--unknown {
-  border-color: rgba(255,182,72,0.4);
-  background: rgba(255,182,72,0.06);
-  position: relative;
-}
-.case-transform__node--unknown strong {
-  font-size: 30px;
-  font-weight: 900;
-  color: #ffb648;
-  animation: case-pulse 2.6s ease-in-out infinite;
-}
-.case-transform__arrow {
-  color: rgba(255,255,255,0.25);
-  font-size: 20px;
-  line-height: 1;
-  padding: 10px 0;
-}
-@keyframes case-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .case-transform__node--unknown strong { animation: none; }
-}
-
-/* ---- Unknowns explorer ---- */
-.case-unknowns { max-width: 1100px; margin: 0 auto 100px; padding: 0 24px; }
-.case-unknowns__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
-}
-.case-unknown {
-  text-align: left;
-  padding: 22px;
-  border-radius: 18px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-}
-.case-unknown:hover, .case-unknown:focus-visible { transform: translateY(-3px); border-color: rgba(255,182,72,0.4); }
-.case-unknown.is-open { border-color: #ffb648; background: rgba(255,182,72,0.06); }
-.case-unknown__q {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1.35;
-}
-.case-unknown__icon {
-  float: right;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  color: rgba(255,255,255,0.6);
-  transition: transform 0.25s ease;
-  margin-left: 10px;
-}
-.case-unknown.is-open .case-unknown__icon { transform: rotate(45deg); background: #ffb648; color: #1a1200; }
-.case-unknown__a {
-  display: block;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.case-unknown.is-open .case-unknown__a { max-height: 200px; }
-.case-unknown__a span {
-  display: block;
-  margin: 14px 0 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: rgba(255,255,255,0.6);
-}
-
-/* ---- Learning loop ---- */
-.case-loop__row--5 { grid-template-columns: repeat(5, 1fr); }
-@media (max-width: 900px) { .case-loop__row--5 { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) { .case-loop__row--5 { grid-template-columns: repeat(2, 1fr); } }
-.case-loop__loopback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 10px;
-  color: rgba(255,255,255,0.35);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.case-loop__loopback svg { width: 16px; height: 16px; }
-
-/* ---- Research -> key decision bridge: relational rows, not cards,
-   so this reads as evidence lining up rather than another grid. ---- */
-.case-bridge {
-  max-width: 760px;
-  margin: 0 auto 90px;
-  padding: 0 24px;
-  display: grid;
-  gap: 4px;
-}
-.case-bridge__row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 4px;
-  border-bottom: 1px dashed rgba(255,255,255,0.1);
-}
-.case-bridge__row:last-of-type { border-bottom: none; }
-.case-bridge__need {
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.65);
-  text-align: right;
-}
-.case-bridge__need em { color: #fff; font-style: normal; }
-.case-bridge__arrow { color: rgba(255,255,255,0.25); font-size: 16px; }
-.case-bridge__ai {
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #a4ecfb;
-}
-.case-bridge__result {
-  margin-top: 18px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255,255,255,0.12);
-  text-align: center;
-}
-.case-bridge__result span {
-  display: block;
-  font-size: 13px;
-  color: rgba(255,255,255,0.5);
-}
-.case-bridge__result strong {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(20px, 3vw, 26px);
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: #ffb648;
-}
-@media (max-width: 640px) {
-  .case-bridge__row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    text-align: left;
-    padding: 14px 0;
-  }
-  .case-bridge__need { text-align: left; }
-  .case-bridge__arrow { display: none; }
-}
-
-/* ---- Show -> AI behavior translation ---- */
-.case-translate { max-width: 920px; margin: 0 auto 40px; padding: 0 24px; }
-.case-translate__heads {
-  display: grid;
-  grid-template-columns: 1fr 40px 1fr;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.case-translate__heads span {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.45);
-  text-align: center;
-}
-.case-translate__rows { display: grid; gap: 10px; }
-.case-translate__row {
-  display: grid;
-  grid-template-columns: 1fr 40px 1fr;
-  align-items: stretch;
-  gap: 0;
-}
-.case-translate__cell {
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  transition: border-color 0.2s ease, background 0.2s ease;
-  cursor: pointer;
-}
-.case-translate__cell--show strong { color: #ffb648; }
-.case-translate__cell--ai strong { color: #a4ecfb; }
-.case-translate__cell strong { display: block; font-size: 14.5px; font-weight: 800; }
-.case-translate__cell span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.6); }
-.case-translate__cell--ai span { color: rgba(255,255,255,0.75); }
-.case-translate__connector {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255,255,255,0.2);
-}
-.case-translate__connector svg { width: 100%; height: 20px; }
-.case-translate__connector line { transition: stroke 0.2s ease, stroke-width 0.2s ease; }
-.case-translate__row.is-active .case-translate__cell { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.07); }
-.case-translate__row.is-active .case-translate__connector line { stroke: #ffb648; stroke-width: 2; }
-
-@media (max-width: 680px) {
-  .case-translate__heads { display: none; }
-  .case-translate__row { grid-template-columns: 1fr; gap: 8px; text-align: left; }
-  .case-translate__connector { display: none; }
-}
-
-/* ---- Collaboration decision flow: one representative decision moving
-   through the team, as a linear flow rather than a role grid, so the
-   section shows how the decision emerged instead of just who was involved. ---- */
-.case-collab { max-width: 720px; margin: 0 auto 100px; padding: 0 24px; }
-.case-collab__flow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-.case-collab__flowstep {
-  width: 100%;
-  padding: 18px 24px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  text-align: left;
-}
-.case-collab__flowstep--end {
-  border-color: rgba(79,216,240,0.4);
-  background: rgba(79,216,240,0.07);
-}
-.case-collab__flowstep-who {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #ffb648;
-  margin-bottom: 6px;
-}
-.case-collab__flowstep--end .case-collab__flowstep-who { color: #a4ecfb; }
-.case-collab__flowstep p {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: rgba(255,255,255,0.75);
-}
-.case-collab__flowarrow {
-  color: rgba(255,255,255,0.25);
-  font-size: 18px;
-  line-height: 1;
-  padding: 8px 0;
-}
-.case-collab__credit {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-.case-collab__credit h3 { font-size: 13px; font-weight: 800; color: #fff; }
-.case-collab__credit span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.5); }
-.case-collab__caption {
-  max-width: 640px;
-  margin: 20px auto 0;
-  text-align: center;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.5);
-}
-@media (max-width: 640px) {
-  .case-collab__credit { grid-template-columns: 1fr; gap: 20px; }
-}
-
-/* ---- Impact: qualitative tiles (no verified metrics yet) use a smaller,
-   word-sized value instead of the big numeral treatment above. ---- */
-.case-stats--qualitative .case-stat__value {
-  font-size: clamp(17px, 2.2vw, 20px);
-  letter-spacing: -0.005em;
-}
-
-/* ---- AI behavior proof: real-conversation-ready scaffold. Bracketed
-   [placeholder] copy lives in the same elements real transcript text will
-   use, so dropping in a real exchange requires no markup changes. ---- */
-.case-proof {
-  max-width: 760px;
-  margin: 0 auto 100px;
-  padding: 28px 26px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.03);
-  border: 1.5px dashed rgba(255,255,255,0.2);
-}
-.case-proof__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 100px;
-  padding: 6px 14px;
-  margin-bottom: 22px;
-}
-.case-proof__thread { display: grid; gap: 16px; }
-.case-proof__bubble {
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.case-proof__bubble--user { background: rgba(255,255,255,0.05); }
-.case-proof__who {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.45);
-  margin-bottom: 8px;
-}
-.case-proof__bubble > p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.8);
-  font-style: italic;
-}
-.case-proof__response { display: grid; gap: 8px; }
-.case-proof__mark {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-.case-proof__mark:hover { background: rgba(255,255,255,0.04); }
-.case-proof__mark.is-open { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); }
-.case-proof__tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: 100px;
-  margin-bottom: 8px;
-}
-.case-proof__tag[data-tag="Clarify"] { background: rgba(255,182,72,0.15); color: #ffb648; }
-.case-proof__tag[data-tag="Apply principle"] { background: rgba(79,216,240,0.15); color: #a4ecfb; }
-.case-proof__tag[data-tag="Explain"] { background: rgba(89,230,168,0.15); color: #7fe8b4; }
-.case-proof__tag[data-tag="Guide"] { background: rgba(255,255,255,0.14); color: #fff; }
-.case-proof__text {
-  display: block;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.75);
-}
-.case-proof__note {
-  margin: 4px 0 4px 14px;
-  padding: 12px 14px;
-  border-left: 2px solid rgba(255,255,255,0.16);
-  font-size: 13px;
-  line-height: 1.55;
-  color: rgba(255,255,255,0.55);
-}
-.case-proof__meta {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.4);
-}
-@media (max-width: 640px) {
-  .case-proof { padding: 22px 18px; margin: 0 18px 72px; }
-}
-
-/* ---- Focus states for the new interactive artifacts ---- */
-.case-unknown:focus-visible,
-.case-loop__step:focus-visible,
-.case-translate__cell:focus-visible,
-.case-interviews__synth-toggle:focus-visible,
-.case-proof__mark:focus-visible,
-.case-journey__node:focus-visible {
-  outline: 2px solid #4fd8f0;
-  outline-offset: 2px;
-}
-
-/* ---- Interview snapshots: three real participants, side by side, each
-   a self-contained recreation of the research-board card (recording tag,
-   quote, quick facts, signals, painpoints, journey, expandable synthesis). ---- */
-.case-interviews {
-  max-width: 640px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
-}
-.case-interviews__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.case-interviews__tag {
-  padding: 12px 18px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.14);
-  font-size: 13px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.6);
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-.case-interviews__tag:hover { color: #fff; border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
-.case-interviews__tag.is-active { background: rgba(255,182,72,0.14); border-color: #ffb648; color: #fff; }
-.case-interviews__card {
-  padding: 24px 22px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  animation: case-myrole-fade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.case-interviews__num {
-  display: block;
-  margin-bottom: 14px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #ffb648;
-}
-.case-interviews__top {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-bottom: 16px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.case-interviews__rec {
-  align-self: flex-start;
-  padding: 5px 11px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.08);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: rgba(255,255,255,0.6);
-}
-.case-interviews__quote {
-  font-size: 14.5px;
-  font-weight: 600;
-  font-style: italic;
-  line-height: 1.45;
-  color: #fff;
-}
-.case-interviews__facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.case-interviews__facts span {
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  font-size: 11.5px;
-  color: rgba(255,255,255,0.6);
-}
-.case-interviews__facts strong { display: block; color: rgba(255,255,255,0.9); font-weight: 700; margin-bottom: 2px; }
-
-.case-interviews__notes-label {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255,255,255,0.4);
-  margin-bottom: 10px;
-}
-.case-interviews__notes-label--signals { color: #ffd699; }
-.case-interviews__notes-label--needs { color: #7fe8b4; margin-top: 16px; }
-.case-interviews__chips { display: grid; gap: 8px; }
-.case-interviews__chips span {
-  display: block;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.case-interviews__chips--signals span { background: rgba(255,182,72,0.06); border: 1px solid rgba(255,182,72,0.3); color: #ffe6bb; }
-.case-interviews__chips--needs span { background: rgba(89,230,168,0.06); border: 1px solid rgba(89,230,168,0.3); color: #cdf5e0; }
-
-.case-interviews__journey {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-.case-interviews__journey span:not(.case-interviews__arrow) {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.14);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: rgba(255,255,255,0.8);
-}
-.case-interviews__journey span.is-end { background: rgba(255,182,72,0.1); border-color: rgba(255,182,72,0.4); color: #ffd699; }
-.case-interviews__arrow { color: rgba(255,255,255,0.3); font-size: 14px; flex: none; }
-
-.case-interviews__synth-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 16px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.5);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.case-interviews__synth-toggle:hover { color: #fff; }
-.case-interviews__synth {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.case-interviews__synth.is-open { max-height: 300px; }
-.case-interviews__synth p {
-  margin: 12px 0 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.65);
-}
-
-@media (max-width: 560px) {
-  .case-interviews__facts { grid-template-columns: 1fr; }
-}
-
-/* ---- Problem highlight: reused for both the "Takeaway" close and any
-   other single, large pull-quote statement on the page. ---- */
-.case-highlight {
-  max-width: 720px;
-  margin: 0 auto 56px;
-  padding: 0 24px;
-  text-align: center;
-}
-.case-highlight__quote {
-  margin-top: 16px;
-  font-weight: 800;
-  font-size: clamp(24px, 3.6vw, 36px);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-.case-highlight--takeaway { margin-bottom: 100px; }
-.case-highlight--takeaway .case-statement__tag { color: var(--ar-solution); }
-
-/* ---- Meet Maria: who she is, in numbers, before anything happens to
-   her, so the repair bill later reads as a real emergency, not a plot
-   device. ---- */
-.maria-intro {
-  max-width: 620px;
-  margin: 0 auto 12px;
-  padding: 0 24px;
-  text-align: center;
-}
-.maria-intro__avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  font-size: 38px;
-  background: rgba(255,106,92,0.08);
-  border: 1px solid rgba(255,106,92,0.3);
-  margin-bottom: 16px;
-}
-.maria-intro__eyebrow {
-  display: block;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ar-problem);
-  margin-bottom: 10px;
-}
-.maria-intro__tagline {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.55;
-  color: rgba(255,255,255,0.8);
-}
-.maria-intro__stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 28px 0 20px;
-}
-.maria-intro__stat {
-  padding: 16px 10px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.maria-intro__stat-value { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
-.maria-intro__stat-label { font-size: 10.5px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.04em; }
-.maria-intro__note { font-size: 13.5px; color: rgba(255,255,255,0.45); font-style: italic; }
-
-@media (max-width: 560px) {
-  .maria-intro__stats { grid-template-columns: 1fr 1fr; }
-}
-
-/* ---- The inciting incident: one plain, punchy beat between Maria's
-   profile and the timeline, so the repair reads as the turning point
-   it is instead of just item six in a list. ---- */
-.maria-spark {
-  max-width: 420px;
-  margin: 0 auto 8px;
-  padding: 20px 28px;
-  border-radius: 100px;
-  background: rgba(255,106,92,0.08);
-  border: 1px solid rgba(255,106,92,0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-}
-.maria-spark__icon { font-size: 22px; }
-.maria-spark p { font-size: 15px; font-weight: 700; color: #fff; }
-.maria-spark strong { color: #ffb3ab; }
-@media (max-width: 640px) {
-  .maria-spark { margin: 0 16px 8px; padding: 18px 20px; border-radius: 20px; }
-}
-
-/* ---- Maria's journey today, without Ask Ramsey: a scroll-driven story
-   timeline. A center spine fills with scroll progress (subtle, continuous
-   motion); each step's own .reveal fade/slide handles the discrete
-   step-by-step reveal. Mood face + tiny confidence meter per step carry
-   the emotional decline visually, captions stay to one short line. ---- */
-.maria-timeline {
-  position: relative;
-  max-width: 900px;
-  margin: 48px auto 40px;
-  padding: 0 24px;
-}
-.maria-timeline__eyebrow {
-  display: block;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.4);
-  margin-bottom: 48px;
-}
-.maria-timeline__spine {
-  position: absolute;
-  top: 76px;
-  bottom: 90px;
-  left: 50%;
-  width: 2px;
-  background: rgba(255,255,255,0.08);
-  transform: translateX(-50%);
-}
-.maria-timeline__spine-fill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 0%;
-  background: linear-gradient(var(--ar-process), var(--ar-problem) 65%);
-  transition: height 0.1s linear;
-}
-
-.maria-timeline__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 52px;
-  position: relative;
-}
-.maria-timeline__step {
-  display: grid;
-  grid-template-columns: 1fr 44px 1fr;
-  align-items: start;
-  column-gap: 28px;
-}
-.maria-timeline__node {
-  grid-column: 2;
-  justify-self: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  background: #0b0b0d;
-  border: 1px solid rgba(255,255,255,0.14);
-  opacity: 0.4;
-  filter: grayscale(1);
-  transform: scale(0.85);
-  transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease, border-color 0.4s ease;
-}
-.maria-timeline__step[data-mood="mid"] .maria-timeline__node { border-color: rgba(255,182,72,0.4); }
-.maria-timeline__step[data-mood="low"] .maria-timeline__node { border-color: rgba(255,106,92,0.4); }
-.maria-timeline__step.is-visible .maria-timeline__node {
-  opacity: 1;
-  filter: none;
-  transform: scale(1);
-}
-
-.maria-timeline__card {
-  max-width: 360px;
-  padding: 22px 24px;
-  border-radius: 18px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  position: relative;
-}
-.maria-timeline__step:nth-child(odd) .maria-timeline__card { grid-column: 1; justify-self: end; text-align: right; }
-.maria-timeline__step:nth-child(even) .maria-timeline__card { grid-column: 3; justify-self: start; text-align: left; }
-.maria-timeline__step-no {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.3);
-  margin-bottom: 8px;
-}
-.maria-timeline__card h4 { font-size: 16.5px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.005em; }
-.maria-timeline__card p { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,0.6); }
-.maria-timeline__card p + p { margin-top: 8px; }
-.maria-timeline__card blockquote {
-  margin: 12px 0 0;
-  font-size: 13px;
-  font-style: italic;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.75);
-  border-left: 2px solid rgba(255,255,255,0.15);
-  padding-left: 10px;
-}
-.maria-timeline__step:nth-child(odd) .maria-timeline__card blockquote {
-  border-left: none;
-  border-right: 2px solid rgba(255,255,255,0.15);
-  padding-left: 0;
-  padding-right: 10px;
-}
-
-.maria-timeline__opinions,
-.maria-timeline__options {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-}
-.maria-timeline__opinions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.maria-timeline__opinions li {
-  font-size: 12.5px;
-  font-style: italic;
-  color: rgba(255,255,255,0.55);
-}
-.maria-timeline__options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.maria-timeline__step:nth-child(odd) .maria-timeline__options { justify-content: flex-end; }
-.maria-timeline__options li {
-  padding: 5px 12px;
-  border-radius: 100px;
-  background: rgba(255,182,72,0.08);
-  border: 1px solid rgba(255,182,72,0.25);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #ffd699;
-}
-
-.maria-timeline__emotion {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  padding: 6px 14px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 800;
-}
-.maria-timeline__emotion.is-mid { background: rgba(255,182,72,0.1); color: #ffd699; }
-.maria-timeline__emotion.is-low { background: rgba(255,106,92,0.1); color: #ffb3ab; }
-
-@media (max-width: 760px) {
-  .maria-timeline__spine { left: 21px; }
-  .maria-timeline__step { grid-template-columns: 44px 1fr; column-gap: 18px; }
-  .maria-timeline__node { grid-column: 1; }
-  .maria-timeline__card { max-width: none; }
-  .maria-timeline__step:nth-child(odd) .maria-timeline__card,
-  .maria-timeline__step:nth-child(even) .maria-timeline__card {
-    grid-column: 2;
-    justify-self: start;
-    text-align: left;
-  }
-  .maria-timeline__step:nth-child(odd) .maria-timeline__card blockquote {
-    border-left: 2px solid rgba(255,255,255,0.15);
-    border-right: none;
-    padding-left: 10px;
-    padding-right: 0;
-  }
-  .maria-timeline__step:nth-child(odd) .maria-timeline__options { justify-content: flex-start; }
-}
-
-/* ---- Where the journey ends: the compounding-cost wrap-up, right after
-   the timeline. Reuses .case-journey-flow below for the chain itself. ---- */
-.maria-end {
-  max-width: 900px;
-  margin: 56px auto 0;
-  padding: 0 24px;
-  text-align: center;
-}
-.maria-end__lead {
-  margin-top: 14px;
-  font-size: 20px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.01em;
-}
-.maria-end__note {
-  max-width: 62ch;
-  margin: 8px auto 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.5);
-}
-
-/* ---- Current-state journey: one plain left-to-right chain (wraps on
-   mobile), no interaction required to read it, so the whole path scans
-   in a single pass. ---- */
-.case-journey-flow {
-  max-width: 980px;
-  margin: 0 auto 110px;
-  padding: 0 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 6px;
-}
-.case-journey-flow--tight { margin-bottom: 32px; }
-.case-journey-flow__node {
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.12);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #fff;
-  text-align: center;
-  white-space: nowrap;
-}
-.case-journey-flow__node--wide {
-  max-width: 320px;
-  white-space: normal;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.75);
-  line-height: 1.5;
-}
-.case-journey-flow__node--end {
-  background: rgba(255,106,92,0.08);
-  border-color: rgba(255,106,92,0.3);
-  color: #ffb3ab;
-}
-.case-journey-flow__node--end.case-journey-flow__node--good {
-  background: rgba(89,230,168,0.1);
-  border-color: rgba(89,230,168,0.4);
-  color: #9ff2c6;
-}
-.case-journey-flow__arrow {
-  color: rgba(255,255,255,0.3);
-  font-size: 16px;
+  padding-block: clamp(12px, 2.6vw, 15px);
+  color: var(--ink-2);
+  transition: color 0.2s ease, padding-left 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+.ar-index a:hover, .ar-index a:focus-visible { color: var(--ink); padding-left: 6px; }
+.ar-index a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.ar-index i {
   flex: none;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mint);
 }
-.case-journey-flow__tag {
-  flex: none;
-  padding: 6px 14px;
-  margin-right: 8px;
-  border-radius: 100px;
-  background: rgba(255,106,92,0.1);
-  border: 1px solid rgba(255,106,92,0.3);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #ffb3ab;
+.ar-index span {
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
-.case-journey-flow__tag--good {
-  background: rgba(89,230,168,0.12);
-  border-color: rgba(89,230,168,0.4);
-  color: #9ff2c6;
+/* Arrow appears on hover so the row reads as navigation. */
+.ar-index a::after {
+  content: "↓";
+  margin-left: auto;
+  color: var(--mint);
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
-.case-journey-flow__arrow--loop {
-  font-size: 20px;
-  color: var(--ar-process);
-}
-@media (max-width: 640px) {
-  .case-journey-flow { flex-direction: column; }
-  .case-journey-flow__arrow:not(.case-journey-flow__arrow--loop) { transform: rotate(90deg); }
-  .case-journey-flow__node, .case-journey-flow__node--wide { white-space: normal; max-width: 280px; }
-  .case-journey-flow__tag { margin-right: 0; margin-bottom: 4px; }
-}
+.ar-index a:hover::after, .ar-index a:focus-visible::after { opacity: 1; }
 
-/* ---- Solution flow: the three real product screenshots that carry
-   Maria through Ask, Add context, and Get personalized guidance, each
-   numbered to match the .case-journey-flow chain directly above. ---- */
-.case-flow-shots {
-  max-width: 1160px;
-  margin: 8px auto 32px;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-.case-flow-shots__item { margin: 0; }
-.case-flow-shots__step {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  margin-bottom: 12px;
-  background: rgba(79,216,240,0.1);
-  border: 1px solid rgba(79,216,240,0.35);
-  color: #9fe9f7;
-  font-size: 12px;
-  font-weight: 800;
-}
-.case-flow-shots__item img {
+/* =========================================================
+   FIGURES — one per surface section
+   ========================================================= */
+.ar-fig { margin: clamp(30px, 5.5vw, 54px) 0 0; }
+.ar-fig img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: 0 24px 50px -24px rgba(0,0,0,0.7);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(243,245,251,0.03);
 }
-.case-flow-shots__item figcaption {
-  margin-top: 14px;
-  font-size: 13px;
+/* Diagram figures draw their own container, so no image chrome. */
+.ar-fig--flat { border: 0; }
+.ar-fig figcaption {
+  margin-top: 12px;
+  font-size: clamp(12.5px, 2.8vw, 13.5px);
   line-height: 1.55;
-  color: rgba(255,255,255,0.55);
+  color: var(--ink-3);
 }
-.case-flow-shots__item figcaption strong { color: #fff; }
+.ar-fig--sm { max-width: 300px; }
+.ar-fig--show { max-width: 460px; }
 
-@media (max-width: 860px) {
-  .case-flow-shots { grid-template-columns: 1fr; max-width: 480px; }
-}
+/* Click to enlarge */
+.ar-fig--zoom img { cursor: zoom-in; transition: border-color 0.2s ease; }
+.ar-fig--zoom img:hover { border-color: var(--line-2); }
 
-.case-solution__continue {
-  max-width: 560px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
-  text-align: center;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.5);
-}
-
-/* ---- Condensed affinity map quote cards: reused inside the progressive
-   disclosure detail panel (see .case-affinity-condensed below). ---- */
-.case-patterns__grid {
+/* =========================================================
+   RESEARCH QUESTIONS — a bordered card of short prompts,
+   two columns wide once there's room, so a list of 5-6
+   questions scans as a set instead of a run of paragraphs.
+   ========================================================= */
+.ar-qlist {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.case-patterns__card {
-  padding: 20px 22px;
+  gap: 10px;
+  margin: 0;
+  margin-top: clamp(20px, 3.5vw, 28px);
+  padding: clamp(18px, 3.4vw, 24px);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255,182,72,0.05);
-  border: 1px solid rgba(255,182,72,0.2);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  background: var(--fill);
+  list-style: none;
 }
-.case-patterns__card:hover { transform: translateY(-3px); border-color: rgba(255,182,72,0.4); }
-.case-patterns__card h3 {
-  font-size: 13.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: #ffd699;
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-.case-patterns__card p {
-  font-size: 13px;
-  font-style: italic;
+.ar-qlist li {
+  position: relative;
+  padding-left: 20px;
+  font-size: clamp(13.5px, 2.9vw, 15px);
   line-height: 1.5;
-  color: rgba(255,255,255,0.65);
-}
-.case-patterns__card p + p { margin-top: 8px; }
-
-@media (max-width: 860px) {
-  .case-patterns__grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 560px) {
-  .case-patterns__grid { grid-template-columns: 1fr; }
-}
-
-/* ---- Hero meta: interactive "let's connect" line + Role/Team/Stage
-   pills, so the whole hero scans in a few seconds before any scrolling. ---- */
-.case-hero__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 28px auto 0;
-  padding: 12px 22px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.16);
-  font-size: 14px;
   font-weight: 600;
-  color: rgba(255,255,255,0.8);
-  text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  color: var(--ink);
 }
-.case-hero__cta span {
-  transition: transform 0.2s ease;
+.ar-qlist li::before {
+  content: "?";
+  position: absolute;
+  left: 0; top: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--mint);
 }
-.case-hero__cta:hover {
-  color: #fff;
-  background: rgba(255,255,255,0.1);
-  border-color: rgba(255,255,255,0.3);
-  transform: translateY(-2px);
+@media (min-width: 560px) {
+  .ar-qlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
 }
-.case-hero__cta:hover span { transform: translateX(3px); }
 
-/* ---- Artifact 1: current-state journey, drawn as a short vertical chain
-   that fans out into third-party channels, then converges on how it felt.
-   Nothing here requires a click, it's meant to be understood at a glance. ---- */
-.case-spider {
-  max-width: 640px;
-  margin: 0 auto 110px;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.case-spider__chain {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.case-spider__step {
-  padding: 12px 20px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.12);
-  font-size: 14px;
+/* =========================================================
+   02 / 06 / 07 — THE PULL QUOTES
+   The bet, the role statement, and the closing line. One shared
+   treatment so they read as the same kind of claim.
+   ========================================================= */
+.ar-bet {
+  margin: clamp(24px, 4vw, 34px) 0 0;
+  padding-left: clamp(16px, 3vw, 22px);
+  border-left: 2px solid var(--mint);
+  font-family: var(--display);
   font-weight: 700;
-  color: #fff;
+  font-size: clamp(19px, 4.2vw, 30px);
+  line-height: 1.24;
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
 }
-.case-spider__down {
-  color: rgba(255,255,255,0.25);
-  font-size: 16px;
-  padding: 6px 0;
+.ar-bet--role { margin-top: clamp(18px, 3.2vw, 26px); }
+.ar-bet--close {
+  margin-top: clamp(34px, 6vw, 52px);
+  padding-top: clamp(28px, 4.5vw, 40px);
+  padding-left: 0;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(18px, 3.9vw, 27px);
+  color: var(--ink);
 }
-.case-spider__label {
-  margin: 4px 0 14px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
+
+
+/* =========================================================
+   03 — PROCESS & COLLABORATION
+   Seven stages, each a mutually-exclusive <details> (native
+   name= accordion) so only one stage's detail is on screen
+   at a time — progressive disclosure instead of a wall of text.
+   ========================================================= */
+.ar-proc__hint {
+  margin-top: clamp(20px, 3.5vw, 28px);
+  margin-bottom: clamp(14px, 2.6vw, 18px);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.08em;
-  color: #ffb648;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
-.case-spider__fan {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-.case-spider__fan span {
-  padding: 9px 16px;
-  border-radius: 100px;
-  background: rgba(255,182,72,0.06);
-  border: 1px solid rgba(255,182,72,0.25);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #ffe6bb;
-}
-.case-spider__emotions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-.case-spider__emotions span {
-  padding: 9px 16px;
-  border-radius: 100px;
-  background: rgba(255,106,92,0.07);
-  border: 1px solid rgba(255,106,92,0.28);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #ffb3ab;
-}
-
-/* ---- Artifact 3: condensed affinity map, 6 theme chips with an optional
-   expand to the full quote board (reuses .case-patterns__grid/__card). ---- */
-.case-affinity-condensed {
-  max-width: 900px;
-  margin: 0 auto 40px;
-  padding: 0 24px;
-  text-align: center;
-}
-.case-affinity-condensed__chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.ar-proc {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
   gap: 10px;
 }
-.case-affinity-condensed__chips span {
-  padding: 11px 18px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.14);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.8);
+.ar-proc__step {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #0c0f18;
+  overflow: hidden;
 }
-.case-affinity-condensed__toggle {
+.ar-proc__step[open] {
+  border-color: rgba(var(--mint-rgb),0.3);
+  box-shadow: 0 16px 34px -22px rgba(0,0,0,0.28);
+}
+.ar-proc__step summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 20px);
+  padding: clamp(16px, 3vw, 20px) clamp(18px, 3.4vw, 22px);
+  transition: background 0.2s ease;
+}
+.ar-proc__step summary::-webkit-details-marker { display: none; }
+.ar-proc__step summary:hover { background: rgba(var(--mint-rgb),0.04); }
+.ar-proc__step summary:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.ar-proc__n {
+  flex: none;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--mint);
+}
+.ar-proc__t { flex: 1; min-width: 0; }
+.ar-proc__t b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(15px, 3.2vw, 17px);
+  letter-spacing: -0.015em;
+}
+.ar-proc__t span {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(12.5px, 2.8vw, 13.5px);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.ar-proc__arr {
+  flex: none;
+  color: var(--mint);
+  font-size: 14px;
+  transition: transform 0.28s cubic-bezier(0.16,1,0.3,1);
+}
+.ar-proc__step[open] .ar-proc__arr { transform: rotate(180deg); }
+.ar-proc__body {
+  padding: 0 clamp(18px, 3.4vw, 22px) clamp(20px, 3.6vw, 26px);
+  padding-left: calc(clamp(18px, 3.4vw, 22px) + 13px + clamp(14px, 3vw, 20px));
+  animation: ar-open 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+.ar-proc__body > * + * { margin-top: 14px; }
+.ar-proc__body > * + h3 { margin-top: clamp(20px, 3.4vw, 26px); }
+
+.ar-proc__teamh {
+  margin-top: clamp(40px, 6vw, 56px);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(20px, 4vw, 26px);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.ar-overview__grid--team { margin-top: clamp(18px, 3vw, 24px); }
+
+@media (max-width: 640px) {
+  .ar-proc__body { padding-left: clamp(18px, 3.4vw, 22px); }
+}
+
+/* =========================================================
+   04 — SOLUTION: core loop
+   ========================================================= */
+.ar-core {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(20px, 3.5vw, 26px);
+}
+.ar-core span {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: rgba(243,245,251,0.05);
+  font-size: clamp(12.5px, 2.8vw, 14px);
+  font-weight: 600;
+}
+.ar-core i { color: var(--ink-3); font-style: normal; font-size: 12px; }
+.ar-core__end { border-color: rgba(var(--mint-rgb),0.4) !important; color: var(--mint); background: rgba(var(--mint-rgb),0.08) !important; }
+
+/* =========================================================
+   05 — OUTCOME: metrics
+   ========================================================= */
+.ar-nums {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 40px);
+  margin-top: clamp(34px, 6vw, 54px);
+}
+.ar-nums__v {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(44px, 11vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.ar-nums__l {
+  display: block;
+  margin-top: 11px;
+  font-size: clamp(13.5px, 2.9vw, 14.5px);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* Placeholder metrics (Measure section) — same shape as .ar-nums,
+   dashed and muted so it reads honestly as "fill this in," not as
+   an invented result. */
+.ar-nums--tbd {
+  padding: clamp(18px, 3.4vw, 24px);
+  border: 1px dashed var(--line-2);
+  border-radius: 16px;
+  gap: clamp(18px, 3.4vw, 26px);
+}
+.ar-nums--tbd .ar-nums__v { color: var(--ink-3); font-size: clamp(28px, 7vw, 40px); }
+.ar-nums--tbd .ar-nums__l { color: var(--ink-3); }
+
+.ar-quote {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(15px, 3.2vw, 17px);
+  color: var(--ink-2);
+}
+
+/* Today vs. desired behavior, stacked contrast rows. */
+.ar-compare {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(20px, 3.5vw, 28px);
+  margin-bottom: clamp(24px, 4vw, 32px);
+}
+.ar-compare__row {
+  padding: clamp(14px, 3vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--fill);
+}
+.ar-compare__k {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ar-core--tight { margin-top: 0; }
+.ar-core__warn { border-color: rgba(209,89,47,0.35) !important; color: var(--warn); background: rgba(209,89,47,0.08) !important; }
+
+/* Footnote / caveat line under a headline stat. */
+.ar-footnote {
+  margin-top: clamp(18px, 3vw, 24px);
+  padding-top: clamp(16px, 2.8vw, 20px);
+  border-top: 1px solid var(--line);
+  font-size: clamp(12.5px, 2.7vw, 13.5px);
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 56ch;
+}
+
+/* =========================================================
+   THE LOOP — Learn feeds the next Observe/Question cycle.
+   A small vertical timeline: question, learned, question,
+   learned, opportunity — each row keyed by type.
+   ========================================================= */
+.ar-loop {
+  position: relative;
+  margin: 0;
+  margin-top: clamp(20px, 3.5vw, 28px);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  max-width: var(--read);
+}
+.ar-loop li {
+  position: relative;
+  padding: clamp(14px, 2.8vw, 18px) clamp(16px, 3vw, 20px) clamp(14px, 2.8vw, 18px) clamp(30px, 5vw, 38px);
+  border-radius: 12px;
+}
+.ar-loop li::before {
+  content: "";
+  position: absolute;
+  left: clamp(10px, 2vw, 13px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.ar-loop li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(clamp(10px, 2vw, 13px) + 3px);
+  top: calc(50% + 8px);
+  width: 2px;
+  height: calc(100% - 4px);
+  background: var(--line-2);
+}
+.ar-loop__k {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ar-loop p {
+  margin-top: 4px;
+  font-size: clamp(13.5px, 2.9vw, 15px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ar-loop__q { background: rgba(243,245,251,0.03); }
+.ar-loop__a { background: rgba(var(--mint-rgb),0.045); }
+.ar-loop__a .ar-loop__k { color: var(--mint); }
+.ar-loop__a::before { background: var(--mint); }
+.ar-loop__opp {
+  background: rgba(var(--mint-rgb),0.09);
+  border: 1px solid rgba(var(--mint-rgb),0.3);
+}
+.ar-loop__opp .ar-loop__k { color: var(--mint); }
+.ar-loop__opp::before { background: var(--mint); box-shadow: 0 0 0 3px rgba(var(--mint-rgb),0.2); }
+.ar-loop__opp p { color: var(--ink); font-weight: 600; }
+
+/* =========================================================
+   PROGRESSIVE DISCLOSURE — the Explore panels
+   ========================================================= */
+.ar-x { margin-top: clamp(26px, 4.5vw, 40px); }
+.ar-x summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(15px, 3.2vw, 19px) clamp(17px, 3.4vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--fill);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ar-x summary::-webkit-details-marker { display: none; }
+.ar-x summary:hover { border-color: rgba(var(--mint-rgb),0.45); background: rgba(var(--mint-rgb),0.05); }
+.ar-x summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.ar-x__t {
+  font-size: clamp(13.5px, 3vw, 15px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ar-x__arr {
+  margin-left: auto;
+  flex: none;
+  color: var(--mint);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.28s cubic-bezier(0.16,1,0.3,1);
+}
+.ar-x summary:hover .ar-x__arr { transform: translateY(2px); }
+.ar-x[open] > summary { border-radius: 16px; border-color: rgba(var(--mint-rgb),0.35); background: rgba(var(--mint-rgb),0.05); }
+.ar-x[open] > summary .ar-x__arr { transform: rotate(180deg); }
+.ar-x[open] > summary:hover .ar-x__arr { transform: rotate(180deg) translateY(2px); }
+
+.ar-x__body {
+  padding: clamp(24px, 4.5vw, 34px) 0 clamp(8px, 2vw, 14px);
+  animation: ar-open 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes ar-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Deep-layer type sits on the same measure as the surface prose, so
+   opening a panel doesn't shift the column the reader is following.
+   Only artifacts (.ar-fig, .ar-pair) use the panel's full width. */
+.ar-x__body > p,
+.ar-x__body > .ar-h3,
+.ar-x__body > .ar-list,
+.ar-x__body > .ar-qlist,
+.ar-x__body > .ar-key,
+.ar-x__body > .ar-bet,
+.ar-x__body > .ar-compare,
+.ar-x__body > .ar-core,
+.ar-x__body > .ar-defs,
+.ar-x__body > .ar-ph {
+  max-width: calc(var(--read) - var(--gut) * 2);
+  margin-inline: auto;
+}
+.ar-x__body > * + * { margin-top: 16px; }
+.ar-x__body > * + .ar-h3 { margin-top: clamp(26px, 4vw, 34px); }
+.ar-x__body > * + .ar-fig,
+.ar-x__body > * + .ar-pair,
+.ar-x__body > * + .ar-defs,
+.ar-x__body > * + .ar-snap-stack,
+.ar-x__body > * + .ar-qlist,
+.ar-x__body > * + .ar-core,
+.ar-x__body > * + .ar-ph-row,
+.ar-x__body > * + .ar-ph { margin-top: clamp(20px, 3.5vw, 28px); }
+
+/* Snapshot cards get a bit more room than the prose column, since
+   each one packs facts + two callouts + a journey chain. */
+.ar-x__body > .ar-snap-stack { max-width: 720px; margin-inline: auto; }
+
+.ar-x__body p {
+  font-size: clamp(14px, 2.9vw, 15.5px);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.ar-x__body p b { color: var(--ink); font-weight: 600; }
+
+.ar-h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(17px, 3.6vw, 21px);
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+}
+
+.ar-list { display: grid; gap: 9px; list-style: none; padding: 0; margin: 0; }
+.ar-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: clamp(14px, 2.9vw, 15.5px);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.ar-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 10px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+/* Term + definition rows — decisions, criteria, roles. */
+.ar-defs { display: grid; gap: 10px; margin: 0; }
+.ar-defs > div {
+  padding: clamp(15px, 3.2vw, 19px);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--fill);
+}
+.ar-defs--trio > div { background: rgba(243,245,251,0.03); }
+.ar-defs dt {
+  font-weight: 700;
+  font-size: clamp(14px, 3vw, 15px);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.ar-defs dd {
+  margin: 6px 0 0;
+  font-size: clamp(13.5px, 2.9vw, 14.5px);
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+/* Two artifacts side by side, deep layer only. */
+.ar-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 3vw, 22px); }
+.ar-pair .ar-fig { margin-top: 0; }
+
+/* The line worth remembering out of a panel. */
+.ar-key {
+  margin-top: clamp(20px, 3.5vw, 28px);
+  padding: clamp(16px, 3.4vw, 22px);
+  border: 1px solid rgba(var(--mint-rgb),0.3);
+  border-radius: 14px;
+  background: rgba(var(--mint-rgb),0.055);
+  font-size: clamp(14.5px, 3vw, 16.5px) !important;
+  line-height: 1.6 !important;
+  color: var(--ink) !important;
+}
+.ar-key b { color: var(--mint) !important; }
+
+/* =========================================================
+   INTERVIEW SNAPSHOTS
+   One consistent card per participant: quote, quick facts,
+   opportunities/insights, and their experience-map chain.
+   Recreated as markup (not screenshots) so all ~50 can share
+   one template and stay legible at any size.
+   ========================================================= */
+.ar-snap-stack { display: flex; flex-direction: column; gap: clamp(24px, 4vw, 32px); }
+
+.ar-snap {
+  padding: clamp(22px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--fill);
+}
+.ar-snap__badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 20px;
-  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgba(var(--mint-rgb),0.1);
+  font-family: var(--mono);
+  font-size: 10.5px;
   font-weight: 700;
-  color: rgba(255,255,255,0.5);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.case-affinity-condensed__toggle:hover { color: #fff; }
-.case-affinity-condensed__detail {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease;
-}
-.case-affinity-condensed__detail.is-open { max-height: 900px; margin-top: 28px; }
-
-/* ---- Artifact 6: unknowns triad, three lenses on the same open
-   questions, plain text so it reads instantly without interaction. ---- */
-.case-triad {
-  max-width: 900px;
-  margin: 0 auto 110px;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.case-triad__col {
-  padding: 22px 20px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.case-triad__col h3 {
-  font-size: 11px;
-  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255,255,255,0.45);
-  margin-bottom: 14px;
+  color: var(--mint);
 }
-.case-triad__col ul { list-style: none; display: grid; gap: 10px; }
-.case-triad__col li {
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: rgba(255,255,255,0.75);
+.ar-snap__quote {
+  margin: 16px 0 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(17px, 3.2vw, 21px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
 }
-@media (max-width: 700px) {
-  .case-triad { grid-template-columns: 1fr; }
+.ar-snap__meta {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
 }
 
-/* ---- Key decisions: "we thought / we learned / so we changed", the
-   same three-beat shape for every decision section. ---- */
-.case-decision {
-  max-width: 700px;
-  margin: 0 auto 56px;
-  padding: 0 24px;
-  display: grid;
-  gap: 2px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(255,255,255,0.06);
+.ar-snap__facts {
+  margin-top: clamp(18px, 3vw, 24px);
+  padding-top: clamp(18px, 3vw, 24px);
+  border-top: 1px solid var(--line);
 }
-.case-decision__row {
-  padding: 20px 24px;
-  background: rgba(255,255,255,0.03);
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 16px;
+.ar-snap__facts h4,
+.ar-snap__box h4,
+.ar-snap__journey h4 {
+  display: flex;
   align-items: baseline;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: -0.005em;
+  color: var(--ink);
 }
-.case-decision__label {
-  font-size: 11px;
-  font-weight: 800;
+.ar-snap__facts h4 span,
+.ar-snap__box h4 span,
+.ar-snap__journey h4 span {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255,255,255,0.4);
+  color: var(--ink-3);
 }
-.case-decision__row p {
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.75);
-}
-.case-decision__row--changed { background: rgba(79,216,240,0.06); }
-.case-decision__row--changed .case-decision__label { color: #4fd8f0; }
-.case-decision__row--changed p { color: #fff; font-weight: 600; }
-@media (max-width: 560px) {
-  .case-decision__row { grid-template-columns: 1fr; gap: 6px; }
-}
-
-/* ---- Behavior principles: 2x2 grid of the coaching principles the team
-   translated from The Ramsey Show into product behavior. ---- */
-.case-principles {
-  max-width: 700px;
-  margin: 0 auto 56px;
-  padding: 0 24px;
+.ar-snap__facts dl {
+  margin: 12px 0 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+.ar-snap__facts dl div { display: flex; justify-content: space-between; gap: 10px; }
+.ar-snap__facts dt { font-size: 12.5px; color: var(--ink-3); }
+.ar-snap__facts dd { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); text-align: right; }
+
+.ar-snap__cols {
+  margin-top: clamp(18px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
-.case-principles__item {
-  padding: 20px 22px;
-  border-radius: 14px;
-  background: rgba(255,182,72,0.05);
-  border: 1px solid rgba(255,182,72,0.22);
-}
-.case-principles__item h3 {
-  font-size: 14px;
-  font-weight: 800;
-  color: #ffd699;
-  margin-bottom: 6px;
-}
-.case-principles__item p {
+.ar-snap__box { padding: 16px 18px; border-radius: 14px; }
+.ar-snap__box--good { background: rgba(var(--mint-rgb),0.07); }
+.ar-snap__box--insight { background: rgba(243,245,251,0.035); }
+.ar-snap__box ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.ar-snap__box li {
+  position: relative;
+  padding-left: 15px;
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255,255,255,0.7);
+  color: var(--ink-2);
 }
-@media (max-width: 560px) {
-  .case-principles { grid-template-columns: 1fr; }
+.ar-snap__box li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 7px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ar-snap__box--good li::before { color: var(--mint); }
+.ar-snap__box--insight li::before { color: var(--ink-3); }
+
+.ar-snap__journey {
+  margin-top: clamp(18px, 3vw, 24px);
+  padding-top: clamp(18px, 3vw, 24px);
+  border-top: 1px solid var(--line);
+}
+.ar-snap__chain {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ar-snap__chain span {
+  padding: 8px 12px;
+  border-radius: 100px;
+  background: rgba(var(--mint-rgb),0.08);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+.ar-snap__chain i { color: var(--ink-3); font-style: normal; font-size: 12px; }
+.ar-snap__line {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-3);
 }
 
-/* ---- Collaboration triangle: not an org chart, just user evidence
-   feeding design, then design/product/engineering meeting in the
-   middle at "product behavior". ---- */
-.case-triangle {
-  max-width: 460px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
+@media (min-width: 560px) {
+  .ar-snap__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Honest gap markers. Deep layer only — never on the surface. */
+.ar-ph {
+  padding: clamp(16px, 3.4vw, 22px);
+  border: 1px dashed var(--line-2);
+  border-radius: 13px;
+  margin: 0;
+}
+.ar-ph > * + * { margin-top: 12px; }
+.ar-ph__k {
+  font-family: var(--mono);
+  font-size: clamp(9.5px, 2.4vw, 10.5px) !important;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warn) !important;
+}
+.ar-ph__d { margin-top: 9px; font-size: clamp(13px, 2.8vw, 14px) !important; line-height: 1.6 !important; color: var(--ink-3) !important; max-width: 56ch; }
+
+/* Several named artifact placeholders side by side, once there's room. */
+.ar-ph-row { display: grid; gap: clamp(12px, 2.4vw, 16px); margin-top: clamp(20px, 3.5vw, 28px); }
+.ar-ph-row > .ar-ph { max-width: none; }
+@media (min-width: 720px) {
+  .ar-ph-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+.ar-box {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+  background: rgba(4,8,14,0.92);
+  backdrop-filter: blur(6px);
+  animation: ar-fade 0.22s ease both;
+}
+.ar-box[hidden] { display: none; }
+@keyframes ar-fade { from { opacity: 0; } to { opacity: 1; } }
+.ar-box__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+}
+.ar-box__close {
+  position: absolute;
+  top: clamp(12px, 3vw, 24px);
+  right: clamp(12px, 3vw, 24px);
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-size: 15px;
+}
+.ar-box__close:hover { background: rgba(255,255,255,0.16); }
+.ar-box__close:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+/* =========================================================
+   BREAKPOINTS
+   ========================================================= */
+@media (min-width: 560px) {
+  .ar-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-nums--tbd { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ar-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 720px) {
+  .ar-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-defs--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ar-pair .ar-fig { display: flex; flex-direction: column; }
+  .ar-pair figcaption { margin-top: auto; padding-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-typing span { animation: none; opacity: 0.55; }
+  .ar-msg, .ar-x__body, .ar-box, .ar-proc__body { animation: none; }
+  .ar-x__arr, .ar-proc__arr { transition: none; }
+}
+
+/* =========================================================
+   ASK RAMSEY — dark ground (same treatment as ChelIntel), blue accent.
+   ========================================================= */
+body.ar-blue { background: #05070a; }
+body.ar-blue .bg-noise {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(80,150,255,0.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(80,150,255,0.10), transparent 60%);
+}
+body.ar-blue .ar {
+  --mint:     #6aaeff;
+  --mint-rgb: 106,174,255;
+  color: var(--ink);
+}
+body.ar-blue .contact { border-top-color: rgba(243,245,251,0.1); color: #f3f5fb; }
+body.ar-blue .contact__meta { color: rgba(243,245,251,0.4); border-top-color: rgba(243,245,251,0.08); }
+body.ar-blue .btn--ghost { background: rgba(243,245,251,0.08); color: #f3f5fb; border-color: rgba(243,245,251,0.18); }
+body.ar-blue .btn--ghost:hover { background: rgba(243,245,251,0.14); }
+body.ar-blue .toast { background: #f3f5fb; color: #0c0f18; }
+
+/* ---- Hero intro + meta, and the pivot line that opens the story ---- */
+.ar-deck--hero { max-width: none; }
+.ar-deck--hero:first-of-type { margin-top: clamp(20px, 3vw, 28px); }
+.ar-meta {
+  margin: clamp(28px, 5vw, 40px) 0 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.ar-meta > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ar-meta dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 3px;
+}
+.ar-meta dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.ar-hero > .ar-wide:first-of-type { margin-top: clamp(36px, 6vw, 56px); }
+
+/* =========================================================
+   INTERACTIVE PROCESS — "Reduce uncertainty through evidence"
+   Each stage carries its own hue as --c (an r,g,b triple). One stage
+   or outcome is "lit" at a time (.is-on); the rest sit back at a
+   lower opacity. JS drives the slow autoplay; CSS does the rest.
+   ========================================================= */
+.ar-flowwrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: clamp(36px, 6vw, 60px) auto 0;
+  padding-inline: var(--gut);
+}
+.ar-flow {
+  position: relative;
+  margin: 0;
+  padding: clamp(28px, 4.5vw, 52px) clamp(18px, 3vw, 40px) clamp(24px, 3.5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: clamp(20px, 3vw, 30px);
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(var(--mint-rgb), 0.10), transparent 70%),
+    linear-gradient(180deg, rgba(10,14,26,0.9), rgba(5,7,12,0.95));
+  overflow: hidden;
+}
+.ar-flow__head { text-align: center; max-width: 720px; margin: 0 auto clamp(28px, 4vw, 44px); }
+.ar-flow__eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.ar-flow__title {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(26px, 4.4vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ar-flow__sub {
+  margin-top: 14px;
+  font-size: clamp(14.5px, 2.4vw, 16.5px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.ar-flow__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(220px, 1.15fr);
+  gap: clamp(28px, 3.4vw, 44px);
+  align-items: stretch;
+}
+.ar-flow__stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 2.6vw, 34px);
+}
+
+/* ---- Stage card ---- */
+.ar-flow__stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  padding: 18px 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(var(--c), 0.24);
+  background: linear-gradient(180deg, rgba(var(--c), 0.10), rgba(var(--c), 0.025));
+  opacity: 0.74;
+  outline: none;
+  cursor: default;
+  transition: opacity 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1);
 }
-.case-triangle__top {
-  padding: 10px 18px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.14);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.75);
+.ar-flow__stage.is-on,
+.ar-flow__stage:focus-visible {
+  opacity: 1;
+  border-color: rgba(var(--c), 0.6);
+  box-shadow: 0 0 0 1px rgba(var(--c), 0.18), 0 18px 50px -24px rgba(var(--c), 0.7);
+  transform: translateY(-3px);
 }
-.case-triangle__down {
-  color: rgba(255,255,255,0.25);
-  font-size: 16px;
-  padding: 6px 0;
-}
-.case-triangle__solo {
-  padding: 12px 22px;
-  border-radius: 12px;
-  background: rgba(79,216,240,0.08);
-  border: 1px solid rgba(79,216,240,0.3);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #a4ecfb;
-  margin-bottom: 14px;
-}
-.case-triangle__pair {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.case-triangle__node {
-  padding: 12px 18px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.14);
-  font-size: 13px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.8);
-  line-height: 1.4;
-}
-.case-triangle__node small { font-weight: 500; color: rgba(255,255,255,0.5); }
-.case-triangle__center {
-  padding: 12px 22px;
-  border-radius: 100px;
-  background: rgba(89,230,168,0.1);
-  border: 1px solid rgba(89,230,168,0.4);
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #9ff2c6;
-}
-
-/* ---- Outcome cards: 3 short qualitative cards alongside the real
-   numbers, tying the launch to what actually changed. ---- */
-.case-outcome-cards {
-  max-width: 940px;
-  margin: 0 auto 56px;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.case-outcome-cards__item {
-  padding: 22px 20px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.case-outcome-cards__item h3 {
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff;
-  margin-bottom: 8px;
-}
-.case-outcome-cards__item p {
-  font-size: 13px;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.6);
-}
-@media (max-width: 720px) {
-  .case-outcome-cards { grid-template-columns: 1fr; }
-}
-
-/* ---- Process accordion: progressive disclosure for the six loop
-   steps. Collapsed by default so the loop chain above carries the
-   first read; each row expands independently to its full paragraph. ---- */
-.case-accordion {
-  max-width: 760px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.case-accordion__item {
-  border-radius: 16px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  overflow: hidden;
-  transition: border-color 0.25s ease;
-}
-.case-accordion__item.is-open { border-color: rgba(255,182,72,0.3); }
-.case-accordion__trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 22px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-}
-.case-accordion__index {
-  flex: none;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--ar-process);
-  letter-spacing: 0.04em;
-}
-.case-accordion__label {
-  flex: 1;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: -0.005em;
-}
-.case-accordion__icon {
-  flex: none;
-  position: relative;
-  width: 18px;
-  height: 18px;
-}
-.case-accordion__icon::before,
-.case-accordion__icon::after {
-  content: '';
+/* Arrow in the gap to the next stage */
+.ar-flow__stage::after {
+  content: "";
   position: absolute;
   top: 50%;
-  left: 50%;
-  background: rgba(255,255,255,0.5);
-  transform: translate(-50%, -50%);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  right: calc(-1 * clamp(22px, 2.6vw, 34px) / 2 - 7px);
+  width: 14px;
+  height: 14px;
+  background: var(--ink-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background 0.4s ease, transform 0.4s ease;
 }
-.case-accordion__icon::before { width: 12px; height: 1.5px; }
-.case-accordion__icon::after { width: 1.5px; height: 12px; }
-.case-accordion__item.is-open .case-accordion__icon::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
-.case-accordion__panel {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s ease;
-}
-.case-accordion__panel p {
-  padding: 0 22px 22px 54px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.65);
-}
-@media (max-width: 560px) {
-  .case-accordion__trigger { padding: 16px 18px; gap: 12px; }
-  .case-accordion__label { font-size: 14.5px; }
-  .case-accordion__panel p { padding: 0 18px 20px 40px; }
-}
+.ar-flow__stage.is-on::after { background: rgb(var(--c)); transform: translateX(3px); }
 
-/* ---- How I collaborated: three roles, read as peers in a trio
-   rather than a design-receives-requirements hierarchy. Engineering
-   gets a visibly different card since that partnership is the point. ---- */
-.case-collab {
-  max-width: 1080px;
-  margin: 0 auto 56px;
-  padding: 0 24px;
+.ar-flow__n {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-.case-collab__card {
-  padding: 28px 26px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  text-align: left;
-}
-.case-collab__role {
-  display: block;
-  font-size: 17px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.01em;
-}
-.case-collab__focus {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ar-solution);
+  color: #05070a;
+  background: rgb(var(--c));
 }
-.case-collab__card p {
-  margin-top: 14px;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.6);
+.ar-flow__icon {
+  width: 60px;
+  height: 60px;
+  margin-top: 6px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--c));
+  border: 1.5px solid rgba(var(--c), 0.55);
+  background: radial-gradient(circle at 50% 40%, rgba(var(--c), 0.26), rgba(var(--c), 0.06) 70%);
+  transition: box-shadow 0.5s ease;
 }
-.case-collab__card p + p { margin-top: 10px; }
-.case-collab__card em { color: #fff; font-style: italic; }
-
-.case-collab__card--featured {
-  background: rgba(79,216,240,0.06);
-  border: 1px solid rgba(79,216,240,0.3);
-  box-shadow: 0 20px 50px -30px rgba(79,216,240,0.4);
+.ar-flow__stage.is-on .ar-flow__icon { animation: ar-flow-ring 2.4s ease-out infinite; }
+@keyframes ar-flow-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--c), 0.45), 0 0 24px rgba(var(--c), 0.35); }
+  70%  { box-shadow: 0 0 0 12px rgba(var(--c), 0), 0 0 24px rgba(var(--c), 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--c), 0), 0 0 24px rgba(var(--c), 0.35); }
 }
-.case-collab__badge {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 5px 12px;
-  border-radius: 100px;
-  background: rgba(79,216,240,0.12);
-  border: 1px solid rgba(79,216,240,0.35);
-  font-size: 10.5px;
+.ar-flow__icon svg,
+.ar-flow__oicon svg,
+.ar-flow__licon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ar-flow__t {
+  margin: 14px 0 0;
+  font-family: var(--display);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #9fe9f7;
+  font-size: clamp(17px, 1.7vw, 20px);
+  letter-spacing: -0.02em;
+}
+.ar-flow__q {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.ar-flow__list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--c), 0.14);
+  background: rgba(5,7,12,0.45);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ar-flow__list li { padding: 2px 0 2px 14px; position: relative; }
+.ar-flow__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(var(--c), 0.7);
 }
 
-@media (max-width: 860px) {
-  .case-collab { grid-template-columns: 1fr; max-width: 560px; }
-  .case-collab__card--featured { order: -1; }
-}
-
-.case-highlight--seniority { margin: 0 auto 64px; }
-
-/* ---- Closing CTA: the explicit "let's talk" ask at the end of the
-   process/collaboration story, separate from the footer's own contact
-   block so the invitation lands right where the reader just finished
-   learning how this person works. ---- */
-.case-connect {
-  max-width: 520px;
-  margin: 0 auto 110px;
-  padding: 0 24px;
-  text-align: center;
-}
-.case-connect__lead {
-  font-size: 16px;
-  line-height: 1.55;
-  color: rgba(255,255,255,0.6);
-  margin-bottom: 20px;
-}
-.case-connect__cta {
+/* ---- Decision outcomes ---- */
+.ar-flow__outs {
+  list-style: none;
   margin: 0;
-  font-size: 15px;
-  padding: 14px 26px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  align-content: center;
+}
+.ar-flow__out {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--c), 0.24);
+  background: linear-gradient(90deg, rgba(var(--c), 0.10), rgba(var(--c), 0.03));
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  opacity: 0.74;
+  outline: none;
+  transition: opacity 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.ar-flow__out b { display: block; font-size: 14.5px; font-weight: 700; color: rgb(var(--c)); }
+.ar-flow__out.is-on,
+.ar-flow__out:focus-visible {
+  opacity: 1;
+  border-color: rgba(var(--c), 0.6);
+  box-shadow: 0 14px 40px -22px rgba(var(--c), 0.8);
+  transform: translateX(4px);
+}
+/* Branch line from Decide into each outcome */
+.ar-flow__out::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: clamp(16px, 2.4vw, 30px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(var(--c), 0.35));
+  transition: background 0.4s ease;
+}
+.ar-flow__out.is-on::before { background: linear-gradient(90deg, transparent, rgb(var(--c))); }
+.ar-flow__oicon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--c));
+  border: 1.5px solid rgba(var(--c), 0.5);
+  background: rgba(var(--c), 0.14);
+}
+.ar-flow__oicon svg { width: 20px; height: 20px; }
+
+/* ---- Loop back to Understand ---- */
+.ar-flow__loop {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: clamp(26px, 3.6vw, 40px);
+}
+.ar-flow__line {
+  flex: 1;
+  height: 1.5px;
+  background-image: linear-gradient(90deg, rgba(var(--mint-rgb), 0.55) 50%, transparent 0);
+  background-size: 10px 1.5px;
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+.ar-flow.is-looping .ar-flow__line { opacity: 1; animation: ar-flow-march 0.9s linear infinite; }
+.ar-flow__line--l { animation-direction: reverse !important; }
+@keyframes ar-flow-march { to { background-position: 10px 0; } }
+.ar-flow__pill {
+  flex: none;
+  max-width: min(560px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--line-2);
+  background: rgba(10,14,26,0.85);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.ar-flow__pill b { color: var(--ink); font-weight: 700; }
+.ar-flow__licon { flex: none; color: var(--mint); display: grid; }
+.ar-flow.is-looping .ar-flow__pill { border-color: rgba(var(--mint-rgb), 0.55); box-shadow: 0 0 30px -10px rgba(var(--mint-rgb), 0.6); }
+.ar-flow.is-looping .ar-flow__licon svg { animation: ar-flow-spin 1.6s cubic-bezier(0.65,0,0.35,1); }
+@keyframes ar-flow-spin { to { transform: rotate(360deg); } }
+
+/* ---- Narrow: stack into a vertical flow ---- */
+@media (max-width: 1000px) {
+  .ar-flow__grid { grid-template-columns: minmax(0, 1fr); }
+  .ar-flow__stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-flow__stage::after { display: none; }
+  .ar-flow__out::before { display: none; }
+  .ar-flow__outs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ar-flow__stages { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .ar-flow__stage::after {
+    display: block;
+    top: auto;
+    right: auto;
+    bottom: -20px;
+    left: calc(50% - 7px);
+    transform: rotate(90deg);
+  }
+  .ar-flow__stage.is-on::after { transform: rotate(90deg) translateX(3px); }
+  .ar-flow__stage:last-child::after { display: block; }
+  .ar-flow__outs { grid-template-columns: minmax(0, 1fr); margin-top: 6px; }
+  .ar-flow__line { display: none; }
+  .ar-flow__pill { border-radius: 18px; }
+}
+/* Last stage hands off to the outcomes column, not another stage */
+@media (min-width: 1001px) {
+  .ar-flow__stage:last-child::after { right: calc(-1 * clamp(28px, 3.4vw, 44px) / 2 - 7px); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ar-flow__stage, .ar-flow__out { opacity: 1; transform: none !important; }
+  .ar-flow__stage.is-on .ar-flow__icon,
+  .ar-flow.is-looping .ar-flow__line,
+  .ar-flow.is-looping .ar-flow__licon svg { animation: none; }
+}
+/* Decide has no checklist; center it so the card doesn't read as empty. */
+.ar-flow__stage:last-child { justify-content: center; }
+.ar-flow__stage:last-child .ar-flow__n { position: absolute; }
+
+/* =========================================================
+   OVERVIEW — six beats: problem, opportunity, solution, proof,
+   outcome, role. Each beat is a mono label + one short headline
+   + one visual, separated by a hairline so the eye can skip from
+   label to label. Only the PMF signals hide behind a panel.
+   ========================================================= */
+.ar-beat {
+  margin-top: clamp(56px, 9vw, 88px);
+  padding-top: clamp(28px, 4.5vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.ar-beat__k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: clamp(10.5px, 2.5vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.ar-beat__k::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mint);
+}
+.ar-beat__h {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(22px, 4.6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.ar-beat__h + .ar-deck { margin-top: 14px; }
+.ar-beat__k + .ar-deck,
+.ar-beat__k + .ar-bet { margin-top: 16px; }
+
+.ar-beat__pair {
+  margin-top: clamp(20px, 3.5vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2.4vw, 16px);
+}
+.ar-beat__pair .ar-ocard p { margin-top: 14px; }
+
+.ar-beat .ar-x { margin-top: clamp(20px, 3.5vw, 28px); }
+.ar-beat .ar-x__body { padding-top: clamp(18px, 3vw, 24px); }
+
+.ar-beat .ar-nums { margin-top: clamp(24px, 4vw, 34px); }
+.ar-nums--trio { grid-template-columns: minmax(0, 1fr); gap: clamp(22px, 4vw, 28px); }
+.ar-nums--trio .ar-nums__v { font-size: clamp(40px, 9vw, 48px); }
+.ar-nums--trio .ar-nums__l { margin-top: 9px; max-width: 22ch; line-height: 1.45; }
+
+.ar-ov .ar-index { margin-top: clamp(56px, 9vw, 88px); }
+
+@media (min-width: 560px) {
+  .ar-beat__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) {
+  .ar-nums--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Slightly tighter pills so each overview chain holds one line on desktop. */
+.ar-ov .ar-core { gap: 6px; }
+.ar-ov .ar-core span { padding: 9px 14px; }
+
+/* =========================================================
+   ASK RAMSEY (.arx) — case study on the ChelIntel system.
+   ask-ramsey.html loads chelintel.css after this file and sets
+   <body class="ci arx">, so these rules use body.ci.arx to win
+   over the ChelIntel tokens without touching chelintel.html.
+   ========================================================= */
+body.ci.arx .bg-noise {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(80,150,255,0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(80,150,255,0.08), transparent 60%);
+}
+body.ci.arx .ar {
+  --mint:     #6aaeff;          /* Ramsey blue — the one accent */
+  --mint-rgb: 106,174,255;
+}
+.arx .ar-live { margin-top: clamp(28px, 5vw, 40px); }
+.arx .arx-left { text-align: left; }
+
+/* Phone mockup for a screenshot that already draws its own status bar. */
+.ci-phone .ci-phone__screen--bare { padding-top: 0; background: #fff; }
+.ci-phone .ci-phone__screen--bare::before,
+.ci-phone .ci-phone__screen--bare::after { content: none; }
+.ci-phone .ci-phone__screen--bare img { aspect-ratio: 402 / 874; }
+
+/* 01 — today vs. the bet, side by side */
+.arx-pair {
+  margin-top: clamp(34px, 6vw, 56px);
+  display: grid;
+  gap: clamp(28px, 4vw, 40px);
+  align-items: center;
+}
+.arx-pair__fig { margin: 0; }
+.arx-pair__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.arx-pair__fig--bare img { border: 0; border-radius: 0; }
+.arx-pair .ci-cap b { color: var(--mint); font-weight: 700; }
+@media (min-width: 820px) { .arx-pair { grid-template-columns: 1fr 1fr; } }
+
+.arx .arx-metrics > div:last-child dt { color: var(--mint); }
+.arx .arx-metrics__word { font-size: clamp(26px, 4vw, 36px); padding-top: 0.18em; }
+@media (max-width: 560px) {
+  .arx .arx-metrics > div { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* =========================================================
+   02 — BEFORE vs. WITH ASK RAMSEY (journey comparison)
+   Desktop: both journeys as horizontal rows on one 5-column grid,
+   so they split at the same column (the dashed "fork" band). The
+   toggle brings one row into focus and quiets the other.
+   Mobile: one vertical timeline at a time.
+   Neutral for shared steps, restrained amber for friction, the
+   page accent for Ask Ramsey. Motion off under reduced motion.
+   ========================================================= */
+.arx-j {
+  margin-top: clamp(30px, 5vw, 48px);
+  padding: clamp(20px, 4vw, 36px) clamp(16px, 3.5vw, 36px) clamp(18px, 3.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #080a0e;
+}
+.arx-j__seg .ci-seg__btn[aria-pressed="true"] { color: #05070d; }
+.arx-j.is-with .ci-seg__thumb { transform: translateX(100%); background: var(--mint); }
+
+.arx-j__rows { position: relative; margin-top: clamp(26px, 4vw, 36px); display: grid; gap: 8px; padding-top: 30px; }
+.arx-j__fork {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40%;
+  width: 20%;
+  border: 1px dashed rgba(var(--mint-rgb),0.32);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(var(--mint-rgb),0.07), rgba(var(--mint-rgb),0.02));
+  pointer-events: none;
+}
+.arx-j__fork span {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 700 9.5px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.arx-j__row {
+  position: relative;
+  padding: 14px 0 10px;
+  opacity: 0.4;
+  filter: saturate(0.35);
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+.arx-j__row:hover { opacity: 0.7; }
+.arx-j__row.is-focus { opacity: 1; filter: none; }
+.arx-j__row--with { border-top: 1px solid var(--line); padding-top: 22px; }
+
+.arx-j__label { display: grid; gap: 3px; max-width: 38%; }
+.arx-j__label b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(16px, 2vw, 18px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.arx-j__label span { font: 500 11px/1.4 var(--mono); color: var(--ink-3); }
+
+.arx-j__track { position: relative; margin-top: 16px; padding-bottom: 6px; }
+.arx .arx-j__steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.arx-j__step { position: relative; min-width: 0; }
+.arx-j__node {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 8px;
+  border-radius: 12px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(12.5px, 1.35vw, 14px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: background 0.16s ease;
+}
+.arx-j__node:hover { background: var(--fill); }
+.arx-j__node:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.arx-j__i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink-2);
+  transition: box-shadow 0.2s ease, transform 0.2s var(--ease);
+}
+.arx-j__i svg { width: 20px; height: 20px; }
+/* Small "+" affordance: every step opens. Turns to × when open. */
+.arx-j__i::after {
+  content: "+";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: #080a0e;
+  font: 600 11px/1 var(--mono);
+  color: var(--ink-3);
+  transition: transform 0.25s var(--ease), color 0.2s ease;
+}
+.arx-j__node:hover .arx-j__i { transform: translateY(-2px); }
+.arx-j__node[aria-expanded="true"] .arx-j__i { box-shadow: 0 0 0 4px rgba(243,245,251,0.08); }
+.arx-j__node[aria-expanded="true"] .arx-j__i::after { transform: rotate(45deg); color: var(--ink); }
+.arx-j__forktag { display: none; }
+
+/* Connectors between steps */
+.arx-j__step + .arx-j__step::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: calc(-50% + 32px);
+  right: calc(50% + 32px);
+  height: 1.5px;
+  background: var(--line-2);
+  transform-origin: left;
+}
+.arx-j__step.is-warn::before {
+  background: repeating-linear-gradient(90deg, rgba(245,185,66,0.6) 0 5px, transparent 5px 9px) !important;
+}
+.arx-j__step.is-accent::before { background: rgba(var(--mint-rgb),0.65) !important; }
+
+/* Friction: restrained amber. Ask Ramsey: the accent. */
+.arx-j__step.is-warn .arx-j__i { color: var(--warn); border-color: rgba(245,185,66,0.45); border-style: dashed; background: rgba(245,185,66,0.06); }
+.arx-j__step.is-accent .arx-j__i { color: var(--mint); border-color: rgba(var(--mint-rgb),0.5); }
+.arx-j__step.is-key .arx-j__i { background: var(--mint); color: #05070d; border-color: var(--mint); box-shadow: 0 0 0 6px rgba(var(--mint-rgb),0.12); }
+.arx-j__step.is-key .arx-j__t { color: var(--mint); }
+
+/* Step details: need / opportunity / evidence */
+.arx-j__details:has(.arx-j__panel:not([hidden])) { margin-top: 6px; }
+.arx-j__panel {
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(243,245,251,0.03);
+}
+.arx-j__panel.is-open { animation: ci-acc-in 0.32s var(--ease) both; }
+.arx-j__panel dl { margin: 0; display: grid; gap: 16px 28px; }
+.arx-j__panel dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font: 600 10.5px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.arx-j__panel dd { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.arx-j__panel em {
+  padding: 3px 7px;
+  border-radius: 100px;
+  border: 1px dashed var(--line-2);
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+.arx-j__panel em.is-research { border-style: solid; color: var(--ink); }
+.arx-j__panel em.is-signal { border-style: solid; border-color: rgba(var(--mint-rgb),0.5); color: var(--mint); }
+@media (min-width: 721px) { .arx-j__panel dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Focus change: the newly focused row plays in, left to right. */
+.arx-j__row.is-anim .arx-j__step { animation: ci-step-in 0.4s var(--ease) both; animation-delay: calc(var(--n, 0) * 60ms); }
+.arx-j__row.is-anim .arx-j__step + .arx-j__step::before { animation: ci-line 0.4s var(--ease) both; animation-delay: calc(var(--n, 0) * 60ms); }
+.arx-j__step:nth-child(2) { --n: 1; }
+.arx-j__step:nth-child(3) { --n: 2; }
+.arx-j__step:nth-child(4) { --n: 3; }
+.arx-j__step:nth-child(5) { --n: 4; }
+
+/* Mobile: a single vertical timeline */
+@media (max-width: 720px) {
+  .arx-j__rows { padding-top: 0; gap: 0; }
+  .arx-j__fork { display: none; }
+  .arx-j__row { display: none; padding: 0; opacity: 1; filter: none; }
+  .arx-j__row.is-focus { display: block; }
+  .arx-j__row--with { border-top: 0; }
+  .arx-j__label { max-width: none; }
+  .arx-j__track { padding-bottom: 0; }
+  .arx .arx-j__steps { grid-template-columns: 1fr; }
+  .arx-j__step { padding-bottom: 14px; }
+  .arx-j__node {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    padding: 0;
+    text-align: left;
+    font-size: 15px;
+  }
+  .arx-j__node:hover { background: none; }
+  .arx-j__i { width: 44px; height: 44px; grid-row: 1 / span 2; }
+  .arx-j__forktag {
+    display: block;
+    grid-column: 2;
+    justify-self: start;
+    font: 700 9.5px/1.2 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .arx-j__step + .arx-j__step::before {
+    top: -14px;
+    left: 21.25px;
+    right: auto;
+    width: 1.5px;
+    height: 14px;
+    transform-origin: top;
+  }
+  .arx-j__step.is-warn::before {
+    background: repeating-linear-gradient(180deg, rgba(245,185,66,0.6) 0 4px, transparent 4px 7px) !important;
+  }
+  .arx-j__details { margin-top: 14px; }
+  @keyframes ci-line { from { transform: scaleY(0); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arx-j__row, .arx-j__i, .arx-j__i::after { transition: none; }
+  .arx-j__row.is-anim .arx-j__step,
+  .arx-j__row.is-anim .arx-j__step + .arx-j__step::before,
+  .arx-j__panel.is-open { animation: none; }
+}
+
+.arx-fig-md { max-width: 760px; margin-inline: auto; }
+.arx-tbd {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border: 1px dashed rgba(245,185,66,0.5);
+  border-radius: 100px;
+  font: 600 9.5px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warn);
+}
+
+/* =========================================================
+   03 — ConversationComparison: early concept vs. evolved
+   direction, each with its flow as a short chain.
+   ========================================================= */
+.arx-cmp { margin-top: clamp(30px, 5vw, 48px); display: grid; gap: clamp(16px, 2.6vw, 24px); }
+@media (min-width: 820px) { .arx-cmp { grid-template-columns: 1fr 1fr; } }
+.arx-cmp__col {
+  margin: 0;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(243,245,251,0.02);
+}
+.arx-cmp__col.is-new { border-color: rgba(var(--mint-rgb),0.35); background: rgba(var(--mint-rgb),0.045); }
+.arx-cmp__k { font: 700 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.is-new .arx-cmp__k { color: var(--mint); }
+.arx-cmp__col img { display: block; width: 100%; height: auto; margin-top: 8px; }
+.arx .arx-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin-top: 6px; }
+.arx-chain li { display: flex; align-items: center; gap: 6px; }
+.arx-chain li + li::before { content: "→"; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.arx-chain span {
+  padding: 6px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.is-new .arx-chain span { border-color: rgba(var(--mint-rgb),0.45); color: var(--ink); }
+.is-new .arx-chain li:last-child span { background: var(--mint); border-color: var(--mint); color: #05070d; }
+.arx-cmp__note { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+
+/* =========================================================
+   04 — BeyondTheScreen: a light product-style chat beside the
+   design layers behind it. Picking a layer lights its part.
+   ========================================================= */
+.arx-bts {
+  margin-top: clamp(30px, 5vw, 48px);
+  display: grid;
+  gap: clamp(22px, 4vw, 40px);
+  padding: clamp(18px, 3.4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #080a0e;
+}
+@media (min-width: 860px) { .arx-bts { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; } }
+.arx-chat {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1b2430;
+}
+.arx-chat [data-part] { border-radius: 12px; transition: box-shadow 0.28s ease, opacity 0.28s ease; }
+.arx-chat [data-part].is-lit { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--mint), 0 0 0 10px rgba(var(--mint-rgb),0.22); }
+.arx-chat__msg {
+  justify-self: end;
+  max-width: 88%;
+  padding: 12px 14px;
+  background: #eef1f5;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.arx-chat__card { padding: 14px; background: #eaf2fb; }
+.arx-chat__card span { display: block; font-size: 11px; color: #5b6573; }
+.arx-chat__card b { display: block; margin: 4px 0 6px; font-size: 14px; }
+.arx-chat i { display: block; height: 9px; margin-top: 8px; border-radius: 6px; background: #cfdbea; }
+.arx-chat__card i:nth-of-type(1) { width: 70%; }
+.arx-chat__card i:nth-of-type(2) { width: 84%; }
+.arx-chat__card i:nth-of-type(3) { width: 58%; }
+.arx-chat__reply { padding: 4px 2px; }
+.arx-chat__reply b { font-size: 14px; color: #0b2a4a; }
+.arx-chat__reply i { background: #e2e6ec; }
+.arx-chat__reply i:nth-of-type(2) { width: 92%; }
+.arx-chat__reply i:nth-of-type(3) { width: 96%; }
+.arx-chat__reply i:nth-of-type(4) { width: 64%; }
+.arx-chat__fb { display: flex; align-items: center; gap: 10px; justify-self: start; padding: 6px 8px; font-size: 12px; color: #5b6573; }
+.arx-chat__fb svg { width: 16px; height: 16px; }
+.arx-chat__fb svg.is-down { transform: rotate(180deg); }
+.arx-chat__input {
+  padding: 11px 14px;
+  border: 1.5px solid #3dd6c4;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #8a94a3;
+}
+
+.arx .arx-bts__layers { position: relative; display: grid; gap: 2px; }
+.arx-bts__layers::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  border-left: 1px solid var(--line-2);
+}
+.arx-bts__btn {
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 6px;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--ink-2);
+  transition: background 0.16s ease, color 0.2s ease;
+}
+.arx-bts__btn:hover { background: var(--fill); color: var(--ink); }
+.arx-bts__btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.arx-bts__btn span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: #080a0e;
+  font: 700 11px/1 var(--mono);
+  color: var(--ink-3);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.arx-bts__btn b { font-family: var(--display); font-weight: 700; font-size: clamp(16px, 2.2vw, 18px); letter-spacing: -0.02em; }
+.arx-bts__btn[aria-expanded="true"] { color: var(--ink); }
+.arx-bts__btn[aria-expanded="true"] span { background: var(--mint); border-color: var(--mint); color: #05070d; }
+.arx-bts__d { padding: 0 6px 12px 52px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.arx-bts__d.is-open, .arx-collab__panel.is-open { animation: ci-acc-in 0.28s var(--ease) both; }
+
+/* =========================================================
+   05 — CollaborationFlow: six steps, one open at a time, each
+   naming who contributed. Then the four partnerships.
+   ========================================================= */
+.arx-collab { margin-top: clamp(28px, 5vw, 44px); }
+.arx .arx-collab__steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.arx-collab__steps li { position: relative; }
+.arx-collab__steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: calc(-50% + 24px);
+  right: calc(50% + 24px);
+  height: 1.5px;
+  background: var(--line-2);
+}
+.arx-collab__step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-2);
+  transition: color 0.2s ease, background 0.16s ease;
+}
+.arx-collab__step:hover { background: var(--fill); color: var(--ink); }
+.arx-collab__step:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.arx-collab__step span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  font: 700 11px/1 var(--mono);
+  color: var(--ink-3);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.arx-collab__step[aria-expanded="true"] { color: var(--ink); }
+.arx-collab__step[aria-expanded="true"] span { background: var(--mint); border-color: var(--mint); color: #05070d; }
+.arx-collab__panel {
+  margin-top: 14px;
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(243,245,251,0.03);
+}
+.arx-collab__panel dl { margin: 0; display: grid; gap: 12px; }
+.arx-collab__panel dl > div { display: grid; gap: 4px 20px; }
+.arx-collab__panel dt { font: 600 10.5px/1.5 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.arx-collab__panel .is-me dt { color: var(--mint); }
+.arx-collab__panel dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.arx-collab__panel .is-me dd { color: var(--ink); }
+@media (min-width: 720px) { .arx-collab__panel dl > div { grid-template-columns: 170px minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .arx .arx-collab__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+  .arx-collab__steps li + li::before { display: none; }
+}
+
+.arx-partners { margin: clamp(32px, 5vw, 44px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.arx-partners li { display: grid; gap: 2px 28px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.arx-partners b { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.02em; color: var(--ink); }
+.arx-partners span { font: 500 11px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.arx-partners p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+@media (min-width: 720px) {
+  .arx-partners li { grid-template-columns: 200px minmax(0, 1fr); align-items: baseline; }
+  .arx-partners span { grid-column: 2; grid-row: 1; }
+}
+
+/* =========================================================
+   07 — ExperimentTimeline: the snapshot columns, with a dot on
+   the top rule so the three read as a sequence.
+   ========================================================= */
+.arx-exps { margin-top: clamp(36px, 6vw, 52px); }
+.arx-exps .ci-snap { position: relative; }
+.arx-exps .ci-snap::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #05070a;
+}
+@media (min-width: 860px) {
+  .arx-exps .ci-snap + .ci-snap::before { left: clamp(18px, 2.4vw, 30px); }
+}
+@media (max-width: 859px) { .arx-exps .ci-snap + .ci-snap::before { display: none; } }
+
+/* =========================================================
+   08 — ResultsShowcase: large screen, numbers, and the
+   question the work answered vs. the one it opened.
+   ========================================================= */
+.arx-showcase { margin: clamp(28px, 5vw, 48px) auto 0; max-width: 1040px; }
+.arx-showcase img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1120; object-fit: cover; object-position: center 62%; }
+.arx .arx-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.arx .arx-metrics > div:last-child dt { color: var(--ink); }
+.arx-evo { margin-top: clamp(32px, 5vw, 44px); display: grid; gap: 12px; align-items: center; }
+.arx-evo > i { justify-self: center; font: 600 18px/1 var(--mono); font-style: normal; color: var(--mint); transform: rotate(90deg); }
+.arx-evo__item { padding: clamp(16px, 3vw, 22px); border: 1px solid var(--line); border-radius: 16px; }
+.arx-evo__item.is-next { border-color: rgba(var(--mint-rgb),0.4); background: rgba(var(--mint-rgb),0.06); }
+.arx-evo__item span { font: 700 10.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.arx-evo__item.is-next span { color: var(--mint); }
+.arx-evo__item p { margin-top: 10px; font-family: var(--display); font-weight: 700; font-size: clamp(17px, 2.4vw, 19px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+@media (min-width: 720px) {
+  .arx-evo { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .arx-evo > i { transform: none; }
+}
+.arx-quotes { margin-top: clamp(32px, 5vw, 44px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .arx-chat [data-part], .arx-bts__btn, .arx-bts__btn span, .arx-collab__step, .arx-collab__step span { transition: none; }
+  .arx-bts__d.is-open, .arx-collab__panel.is-open { animation: none; }
+}
+
+/* =========================================================
+   07 — PMF experiment: the loop has no side output here, so
+   the nodes take the full width. Secondary evidence is a ruled
+   three-up: what we heard, and the direction it set.
+   ========================================================= */
+.arx-pipe { grid-template-columns: 1fr; }
+.arx .ci-sub-k + .arx-exps { margin-top: 14px; }
+.arx-why { margin: 14px 0 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line); }
+.arx-why li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.arx-why b { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+.arx-why p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.arx-why span { display: block; margin-top: 8px; font: 500 12px/1.5 var(--mono); color: var(--mint); }
+@media (min-width: 860px) {
+  .arx-why { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .arx-why li { padding: 20px clamp(18px, 2.4vw, 30px); border-bottom: 0; }
+  .arx-why li + li { border-left: 1px solid var(--line); }
+  .arx-why li:first-child { padding-left: 0; }
+  .arx-why li:last-child { padding-right: 0; }
+}
+
+/* =========================================================
+   08 — PMF results: three measures with value placeholders,
+   plus sample size and period. Placeholders are dashed and
+   muted so they can't read as real results.
+   ========================================================= */
+.arx .arx-pmf { margin-top: clamp(32px, 5vw, 44px); }
+.arx .arx-pmf > div:last-child dt { color: var(--ink); }
+.arx-val {
+  display: inline-block;
+  min-width: 2.4em;
+  padding: 0 0.18em;
+  border-bottom: 2px dashed rgba(245,185,66,0.55);
+  color: var(--ink-3);
+}
+.arx-pmf dd b {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 10.5px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.arx-pmf__meta {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.arx-pmf__meta b { margin-right: 8px; font: 600 10.5px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.arx-pmf__meta i { font-style: normal; font-family: var(--mono); color: var(--ink-2); }
+@media (max-width: 560px) {
+  .arx .arx-pmf > div { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* =========================================================
+   ONE YEAR LATER — a boxed retrospective, set apart from the
+   numbered PMF story by its frame, label, and lack of a number.
+   ========================================================= */
+.arx-later { padding-block: clamp(48px, 8vw, 88px); }
+.arx-later__box {
+  padding: clamp(22px, 4.4vw, 40px);
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(243,245,251,0.04), rgba(243,245,251,0.015));
+}
+.arx-later__k { font: 700 10.5px/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.arx-later__h {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(26px, 4.4vw, 36px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.arx-later__p { margin-top: 12px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.arx-later__p b { color: var(--ink); font-weight: 600; }
+.arx .arx-later__nums { margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.arx .arx-later__nums > div:last-child dt { color: var(--ink); }
+.arx-later__nums dt { font-size: clamp(30px, 5vw, 44px); }
+.arx-later .arx-evo { margin-top: 22px; }
+.arx-pipe .ci-pipe__nodes li:last-child::after { display: none; }
+
+/* =========================================================
+   ASK RAMSEY — PMF story (current ask-ramsey.html)
+   Only what the shared .ar / .ci system doesn't already cover:
+   framed product shots, the had / didn't-have ledger, the four
+   decision forces, the three PMF signals, and the caveat.
+   ========================================================= */
+.arx .arx-title { max-width: 20ch; font-size: clamp(32px, 6.4vw, 58px); line-height: 1.04; }
+.arx .ar-sub b { color: var(--ink); font-weight: 600; }
+.arx-meta-out dd b { color: var(--mint); font-weight: 700; }
+.arx-bet-k {
+  display: block;
+  margin-bottom: 10px;
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+/* Screens that ship with their own device frame on transparency.
+   Cropped to the device so the empty canvas doesn't eat the page. */
+.arx-shot { margin: clamp(32px, 6vw, 56px) auto 0; }
+.arx-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 1150;
+  object-fit: cover;
+  object-position: center 56%;
+}
+.arx-shot--crop img { aspect-ratio: 1920 / 1160; object-position: center 52%; }
+/* On phones the two-phone mock would shrink past reading, so crop in
+   to the devices (they sit in the middle ~45% of the canvas). */
+@media (max-width: 640px) { .arx-shot--crop img { aspect-ratio: 880 / 1120; } }
+.arx-shot--in { margin: 0; padding: 0 8px clamp(22px, 4vw, 30px) 62px; }
+.arx-shot--in .ci-cap { color: var(--ink-3); }
+
+/* 02 — had / didn't have / so we: three ruled columns, like .ci-snaps */
+.arx-ledger { display: grid; border-top: 1px solid var(--line); }
+.arx-ledger > div { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.arx-ledger dt { font: 600 10.5px/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.arx-ledger dd { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.arx-ledger .is-accent dt { color: var(--mint); }
+.arx-ledger .is-accent dd { color: var(--ink); font-weight: 500; }
+@media (min-width: 860px) {
+  .arx-ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .arx-ledger > div { padding: 22px clamp(18px, 2.4vw, 30px); }
+  .arx-ledger > div + div { border-left: 1px solid var(--line); }
+  .arx-ledger > div:first-child { padding-left: 0; }
+  .arx-ledger > div:last-child { padding-right: 0; }
+}
+
+/* Disclosures under a section: same accordion, a little air above */
+.arx .arx-acc { margin-top: clamp(36px, 6vw, 52px); }
+/* Wide figures between reading-column copy get the same air on both
+   sides. body.ci.arx beats chelintel's `body.ci .ar ol` margin reset. */
+body.ci.arx .arx-ledger,
+body.ci.arx .arx-sig,
+.arx .arx-metrics-wide { margin-block: clamp(30px, 5vw, 48px); }
+.arx-acc .ci-acc__n { font-size: 18px; font-weight: 500; }
+.arx-acc .ci-acc__body b { color: var(--ink); font-weight: 600; }
+.arx-cmp--flat { margin-top: 0; padding: 0 8px 0 62px; }
+.arx-cmp--flat .arx-cmp__col img { border-radius: 8px; cursor: zoom-in; }
+/* The early concept ships inside its own laptop frame: crop to it. */
+.arx-cmp--flat .arx-cmp__framed { aspect-ratio: 1920 / 1150; object-fit: cover; object-position: center 56%; }
+.arx-acc__note { padding: 0 8px clamp(22px, 4vw, 30px) 62px; }
+@media (max-width: 560px) {
+  .arx-cmp--flat, .arx-acc__note, .arx-shot--in { padding-left: 8px; }
+}
+
+/* 04 — the four forces every decision weighed */
+.arx .arx-balance {
+  margin: clamp(24px, 4vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.arx-balance li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(15px, 2.2vw, 18px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.arx-balance span { font: 700 11px/1 var(--mono); letter-spacing: 0; color: var(--mint); }
+@media (min-width: 860px) { .arx .arx-balance { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 05 — three PMF signals as a sequence. Questions only, no values. */
+.arx .arx-sig {
+  position: relative;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+.arx-sig li { position: relative; padding: 22px 0 22px 28px; border-left: 1.5px solid var(--line-2); }
+.arx-sig li::before {
+  content: "";
+  position: absolute;
+  left: -5.5px;
+  top: 27px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #05070a;
+}
+.arx-sig__n { font: 700 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
+.arx-sig__q {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(19px, 2.6vw, 24px);
+  line-height: 1.22;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.arx-sig__a { margin-top: 8px; font: 500 12px/1.5 var(--mono); color: var(--ink-3); }
+.arx-sig__a::before { content: "Told us about → "; color: var(--ink-3); opacity: 0.75; }
+@media (min-width: 860px) {
+  .arx .arx-sig { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+  .arx-sig li { padding: 30px 0 0; border-left: 0; border-top: 1.5px solid var(--line-2); }
+  .arx-sig li::before { left: 0; top: -5.5px; }
+}
+
+.arx-caveat {
+  margin-top: clamp(24px, 4vw, 32px);
+  padding: clamp(16px, 3vw, 20px);
+  border: 1px dashed var(--line-2);
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.arx-caveat b { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 600; }
+
+.arx .arx-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.arx .arx-metrics dd { max-width: 30ch; }
+@media (max-width: 560px) { .arx .arx-metrics { grid-template-columns: 1fr; } }
+
+/* ---- "From an idea" revision: approach steps, chain-only compare ---- */
+.arx-ledger--steps dt {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(17px, 2.4vw, 20px);
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--ink);
+}
+.arx-ledger--steps dt i { font: 700 11px/1 var(--mono); font-style: normal; color: var(--mint); }
+.arx-ledger--steps .is-accent dt { color: var(--ink); }
+.arx .ci-acc__body b { color: var(--ink); font-weight: 600; }
+.arx .ci-metrics dd b { display: block; margin-bottom: 2px; color: var(--ink); font-weight: 600; }
+/* A plain screenshot (no device frame) inside a disclosure */
+.arx-shot--flat { max-width: 760px; margin-inline: auto; }
+.arx-shot--flat img { aspect-ratio: auto; object-fit: initial; border: 1px solid var(--line); border-radius: 12px; cursor: zoom-in; }
+.arx-shot--flat .ci-cap { text-align: left; }
+.arx-cmp--top { padding-top: 4px; }
+.arx-cmp--chains { margin-top: 16px; }
+.arx-cmp--chains .arx-cmp__k { display: block; margin-bottom: 12px; }
+
+/* =========================================================
+   ASK RAMSEY — interactive layer (case-shell.css era)
+   Signals tabs, the search → coaching chat toggle, and the
+   approach steps lighting in order.
+   ========================================================= */
+.arx-glance-dl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width: 520px) { .arx-glance-dl { grid-template-columns: 1fr !important; } }
+
+/* Signals: three tabs, each opens what we watched + what we saw */
+.arx-sx { margin-top: clamp(28px, 5vw, 44px); }
+.arx-sx__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.arx-sx__tabs button {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-height: 64px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--fill);
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.arx-sx__tabs button:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.arx-sx__tabs button:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.arx-sx__tabs i { font: 700 11px/1 var(--mono); font-style: normal; color: var(--ink-3); }
+.arx-sx__tabs b { font-family: var(--display); font-size: clamp(18px, 2.8vw, 22px); font-weight: 800; letter-spacing: -0.02em; }
+.arx-sx__tabs span { font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
+.arx-sx__tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+.arx-sx__tabs [aria-selected="true"] { border-color: rgba(var(--mint-rgb),0.45); background: rgba(var(--mint-rgb),0.07); }
+.arx-sx__tabs [aria-selected="true"] i { color: var(--mint); }
+.arx-sx__tabs [aria-selected="true"]::after { transform: none; }
+@media (max-width: 600px) { .arx-sx__tabs span { display: none; } .arx-sx__tabs button { padding: 12px; } }
+.arx-sx__panel {
+  margin-top: 14px !important;
+  display: grid;
+  gap: clamp(18px, 3vw, 28px);
+  align-items: center;
+  padding: clamp(20px, 3.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(243,245,251,0.02);
+}
+@media (min-width: 680px) { .arx-sx__panel { grid-template-columns: 160px minmax(0, 1fr); } }
+.arx-sx__panel dl { margin: 0; display: grid; gap: 16px; }
+.arx-sx__panel dt { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 600 10.5px/1.4 var(--mono); letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); }
+.arx-sx__panel dd { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.arx-sx__panel dd b { color: var(--ink); }
+.arx-sx__vis { position: relative; display: grid; place-items: center; height: 130px; }
+.arx-sx__dots { display: grid; grid-template-columns: repeat(4, 14px); gap: 9px; }
+.arx-sx__dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--mint); }
+.is-anim .arx-sx__dots i { animation: arx-pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+.arx-sx__dots i:nth-child(n+5) { animation-delay: 0.12s !important; }
+.arx-sx__dots i:nth-child(n+9) { animation-delay: 0.24s !important; }
+.arx-sx__bubbles { display: grid; gap: 7px; width: 120px; }
+.arx-sx__bubbles i { height: 16px; border-radius: 9px; background: rgba(243,245,251,0.14); }
+.arx-sx__bubbles i:nth-child(odd) { width: 70%; justify-self: end; background: rgba(var(--mint-rgb),0.6); }
+.arx-sx__bubbles i:nth-child(even) { width: 85%; }
+.is-anim .arx-sx__bubbles i { animation: arx-pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+.is-anim .arx-sx__bubbles i:nth-child(2) { animation-delay: 0.12s; }
+.is-anim .arx-sx__bubbles i:nth-child(3) { animation-delay: 0.24s; }
+.is-anim .arx-sx__bubbles i:nth-child(4) { animation-delay: 0.36s; }
+.arx-sx__ring { width: 120px; height: 120px; transform: rotate(-90deg); }
+.arx-sx__ring circle { fill: none !important; stroke: rgba(243,245,251,0.1) !important; stroke-width: 10 !important; }
+.arx-sx__ring .is-val { stroke: var(--mint) !important; stroke-linecap: round; }
+.is-anim .arx-sx__ring .is-val { animation: arx-ring 1s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+.arx-sx__ringv { position: absolute; font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+@keyframes arx-pop { from { transform: scale(0); opacity: 0; } }
+@keyframes arx-ring { from { stroke-dasharray: 0 100; } }
+
+/* Search → coaching toggle */
+.arx-conv { margin-top: 16px !important; }
+.arx-conv__grid { display: grid; gap: clamp(20px, 4vw, 40px); align-items: center; max-width: 860px; margin-inline: auto; }
+@media (min-width: 760px) { .arx-conv__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.arx-conv .arx-cmp__note { margin-top: 12px; }
+.arx-conv__meta { justify-content: center; margin-top: 26px !important; }
+.arx-conv__note { text-align: center; }
+.arx-conv:not(.is-after) .arx-conv__meta { opacity: 0.35; }
+.arx-conv .arx-conv__meta { transition: opacity 0.3s ease; }
+
+/* Approach steps light up in order once on screen */
+.arx-ledger--steps[data-cs-once] > div { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+.arx-ledger--steps[data-cs-once]:not(.is-on) > div { opacity: 0.25; transform: translateY(6px); }
+.arx-ledger--steps[data-cs-once] > div:nth-child(2) { transition-delay: 0.25s; }
+.arx-ledger--steps[data-cs-once] > div:nth-child(3) { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-anim .arx-sx__dots i, .is-anim .arx-sx__bubbles i, .is-anim .arx-sx__ring .is-val { animation: none; }
+  .arx-sx__tabs button { transition: none; transform: none !important; }
+}

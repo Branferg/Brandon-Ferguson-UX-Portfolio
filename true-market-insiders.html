@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sector Edge, Case Study, Brandon Ferguson</title>
+<meta name="description" content="Sector Edge: a proposed rebrand of True Market Insiders that brought 14 financial research services together under one brand and one product experience. Designed end to end; not launched.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,900&family=Bricolage+Grotesque:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="ask-ramsey.css?v=18">
+<link rel="stylesheet" href="chelintel.css?v=20">
+<link rel="stylesheet" href="case-shell.css?v=2">
+<link rel="stylesheet" href="ask-ramsey-story.css?v=9">
+<link rel="stylesheet" href="entryways.css?v=11">
+<link rel="stylesheet" href="true-market-insiders.css?v=5">
+</head>
+<body class="ci tmi cs">
+
+<!-- Icon sprite (Lucide paths, 24px grid, stroke-based), chart gradient,
+     and the Sector Edge logo split into its three parts so the brand
+     chapter can highlight each one. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="tmaFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e63ff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#1e63ff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="seP-sector" fill-rule="evenodd" clip-rule="evenodd" d="M28.8582 26.8386C31.9157 26.8386 34.9735 25.4641 34.9735 22.2742V19.6684H30.2659V22.2742H27.4505V9.7251H30.2659V12.3313H34.9735V9.72551C34.9735 6.53563 31.9157 5.16113 28.8582 5.16113C25.8008 5.16113 22.7429 6.53563 22.7429 9.72551V22.2742C22.7429 25.4641 25.8004 26.8386 28.8582 26.8386ZM10.1825 18.3353C11.1455 21.1164 9.87356 24.2501 7.99691 26.5382H0.337507V21.8591H5.86612C6.349 19.6515 5.17966 18.8181 3.74345 17.7945C2.50732 16.9135 1.07349 15.8916 0.325249 13.7313C-0.610828 11.0278 0.598186 7.98928 2.36492 5.71183H9.93444V10.3909H4.60603C4.24785 12.5022 5.3818 13.3006 6.76702 14.276C7.99694 15.142 9.42495 16.1475 10.1825 18.3353ZM21.0246 21.8591V26.5382H12.2306V5.71183H21.0246V10.3909H16.8304V13.7852H21.0246V18.4643H16.8304V21.8591H21.0246ZM44.2589 10.3909V26.5382H39.6371V10.3909H36.6919V5.71183H47.2042V10.3909H44.2589ZM54.7346 26.8386C57.7921 26.8386 60.8499 25.4636 60.8499 22.2742V9.72551C60.8499 6.53563 57.7921 5.16113 54.7346 5.16113C51.6771 5.16113 48.6193 6.53563 48.6193 9.72551V22.2742C48.6193 25.4636 51.6767 26.8386 54.7346 26.8386ZM53.4711 22.2828H56.3013V9.61677H53.4711V22.2828ZM67.2398 26.2879V19.2418H67.6852L70.3024 26.2879H75.3548L72.4493 18.5629C73.7985 17.7402 74.7047 16.2519 74.7047 14.5627V10.1406C74.7047 7.56739 72.6027 5.46151 70.0332 5.46151H62.5683V26.2879H67.2398ZM67.1169 14.7733H69.9471V10.2676H67.1169V14.7733Z"/>
+    <path id="seP-edge" fill-rule="evenodd" clip-rule="evenodd" d="M111.463 26.3224C114.496 26.3224 117.529 24.9529 117.529 21.7746V14.2589H111.463V18.9132H112.859V21.9936H110.067V9.48995H112.859V12.0867H117.529V9.70899C117.529 6.53106 114.496 5.16113 111.463 5.16113C108.43 5.16113 105.397 6.53106 105.397 9.70899V21.7746C105.397 24.9529 108.43 26.3224 111.463 26.3224ZM90.0935 26.0223V21.3916H85.7718V18.0319H90.0935V13.4012H85.7718V10.042H90.0935V5.41127H81.0322V26.0223H90.0935ZM98.9653 26.0223C101.534 26.0223 103.635 23.9382 103.635 21.3916V10.042C103.635 7.49497 101.533 5.41127 98.9653 5.41127H91.5031V26.0223H98.9653ZM96.3358 21.77H99.1548V9.36337H96.3358V21.77ZM128 21.3916V26.0223H118.939V5.41127H128V10.042H123.678V13.4012H128V18.0319H123.678V21.3916H128Z"/>
+    <path id="seP-mark" fill-rule="evenodd" clip-rule="evenodd" d="M167.742 16C167.742 7.16344 160.579 0 151.742 0C142.906 0 135.742 7.16344 135.742 16C135.742 24.8366 142.906 32 151.742 32C160.579 32 167.742 24.8366 167.742 16ZM152.404 5.54356C152.471 5.49981 152.56 5.51659 152.607 5.58031L152.613 5.58787L155.033 9.31143C155.096 9.40962 155.097 9.53547 155.036 9.63446L155.029 9.64535L149.698 17.5078L147.256 21.2574H149.117L156.1 10.495C156.11 10.4801 156.122 10.4671 156.136 10.4565L156.145 10.4505C156.212 10.4068 156.301 10.4237 156.348 10.4875L156.353 10.4951L158.789 14.2546C158.841 14.3344 158.843 14.4361 158.796 14.5177L158.789 14.5282L156.864 17.4986L154.46 21.2103H156.227L159.635 15.9505C159.647 15.9326 159.662 15.9174 159.68 15.9059C159.747 15.8622 159.836 15.8791 159.883 15.9429L159.888 15.9505L162.066 19.3106L162.146 19.4242C162.366 19.7338 162.382 20.1434 162.187 20.4681L162.177 20.4854L160.866 22.5755L158.878 22.5742L160.645 19.8464L159.762 18.4828L157.111 22.5742H151.994C151.974 22.5742 151.955 22.5686 151.939 22.558C151.895 22.5293 151.881 22.4716 151.905 22.4259L151.909 22.4188L157.111 14.3914L156.227 13.0275L150.041 22.5742L149.637 22.5753L149.637 22.5793H145.961L145.961 22.5742L144.824 22.5742C144.807 22.5742 144.79 22.5699 144.775 22.5617L144.768 22.5573C144.724 22.528 144.711 22.4701 144.736 22.4248L144.74 22.4177L153.373 9.47947L152.487 8.11804L143.178 22.1055L142.866 22.5742L141.082 22.5793L141.44 22.04L152.36 5.58665C152.372 5.56947 152.387 5.5548 152.404 5.54356Z"/>
+    <symbol id="se-logo" viewBox="0 0 168 32"><use href="#seP-sector" fill="currentColor"/><use href="#seP-edge" fill="#0290FC"/><use href="#seP-mark" fill="currentColor"/></symbol>
+    <symbol id="se-mark" viewBox="135.5 -0.25 32.5 32.5"><use href="#seP-mark" fill="currentColor"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 15V9"/><path d="M14 15V9"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="bg-noise" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav__pill">
+    <a href="index.html#home" class="nav__link">Home</a>
+    <a href="index.html#work" class="nav__link is-active">Work</a>
+    <a href="index.html#about" class="nav__link">About</a>
+    <a href="index.html#resume" class="nav__link">Resume</a>
+  </div>
+  <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+    <span>Menu</span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#work">Work</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#resume">Resume</a>
+  <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
+</div>
+
+<main class="ar">
+
+  <!-- ==========================================================
+       HERO
+       ========================================================== -->
+  <header class="ar-hero ci-hero se-hero" id="top" data-rail="Overview">
+    <div class="ar-read">
+      <a href="index.html#work" class="ar-back">← Back to work</a>
+      <p class="ar-eyebrow">True Market Insiders / FinTech / Unshipped redesign concept</p>
+      <h1 class="ar-title">What if customers only had to learn the platform <span class="cs-em">once?</span></h1>
+      <p class="ar-sub">
+        Customers told us they had to relearn every research tool they opened. As the <b>sole UX designer</b>,
+        I proposed one shared way to navigate all of them. <b>The redesign never shipped.</b>
+      </p>
+      <dl class="ar-meta ci-meta">
+        <div><dt>Company</dt><dd>True Market Insiders</dd></div>
+        <div><dt>Role</dt><dd>Sole UX designer</dd></div>
+        
+        <div><dt>Scope</dt><dd>Product, navigation and brand</dd></div>
+        <div><dt>Worked with</dt><dd>CEO</dd></div>
+        <div><dt>Status</dt><dd>Unshipped concept</dd></div>
+      </dl>
+      <p class="se-cta-row"><a class="se-cta" href="#walkthrough" data-se-open>Explore interactive prototype <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <aside class="se-nda" aria-label="A note on confidentiality">
+        <svg aria-hidden="true"><use href="#i-lock"/></svg>
+        <p><b>A note on confidentiality.</b> To respect my NDA, the screens and visual assets presented in this case study have been redesigned for portfolio purposes. They reflect the original design challenges, strategic thinking, and design direction while protecting proprietary information.</p>
+      </aside>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ars-ov ars-ov--4 reveal" aria-label="Summary">
+        <div class="ars-ov__col">
+          <h2 class="ars-ov__k">What I owned</h2>
+          <p>Customer feedback, information architecture, interaction design, visual design and the prototype.</p>
+        </div>
+        <div class="ars-ov__col">
+          <h2 class="ars-ov__k">The decision</h2>
+          <p>Put shared navigation ahead of mandatory onboarding videos, and make that case to the CEO. <a class="ars-jump" href="#tradeoff">See the trade-off</a></p>
+        </div>
+        <div class="ars-ov__col">
+          <h2 class="ars-ov__k">What shipped</h2>
+          <p>Nothing. Priorities and resources changed, and the work ended before it was built.</p>
+        </div>
+        <div class="ars-ov__col ars-ov__col--out">
+          <h2 class="ars-ov__k">What changed</h2>
+          <b class="ars-ov__v">Not measured</b>
+          <p>The result is a design direction. I can’t claim an effect on customers or retention.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Showcase: the concept laptop cycles through tools while the
+         shell (navigation, search, header pattern) stays put. -->
+    <figure class="ci-wider se-show" id="seShow">
+      <div class="ci-devices">
+        <div class="ci-mac">
+          <div class="ci-mac__screen">
+            <div class="tma" role="img" aria-label="Concept dashboard: a market strength score of 64 labelled moderately bullish, a market breadth chart, sector leaders, a watchlist of four fictional stocks, research tool shortcuts, and a lesson in progress">
+              <div class="tma__in tma-shell">
+                <aside class="tma-side">
+                  <svg class="tma-logo se-logo" viewBox="0 0 168 32"><use href="#se-logo"/></svg>
+                  <span class="tma-nav is-active"><svg><use href="#i-dash"/></svg>Dashboard</span>
+                  <span class="tma-nav"><svg><use href="#i-chart"/></svg>Stock analysis</span>
+                  <span class="tma-nav"><svg><use href="#i-layers"/></svg>Sectors</span>
+                  <span class="tma-nav"><svg><use href="#i-columns"/></svg>Compare</span>
+                  <span class="tma-nav"><svg><use href="#i-book"/></svg>Learn</span>
+                  <span class="tma-side__k">Your research</span>
+                  <span class="tma-nav"><svg><use href="#i-star"/></svg>Watchlist</span>
+                  <span class="tma-nav"><svg><use href="#i-bell"/></svg>Alerts</span>
+                  <span class="tma-side__foot"><b>New here?</b>Take the 5-minute tour of the research tools.</span>
+                </aside>
+                <div class="tma-main">
+                  <div class="tma-top">
+                    <span class="tma-search"><svg><use href="#i-search"/></svg>Search a stock, sector or concept<kbd>/</kbd></span>
+                    <span class="tma-top__r"><svg><use href="#i-bell"/></svg><span class="tma-ava">AL</span></span>
+                  </div>
+                  <div class="tma-body">
+                    <div class="tma-screen">
+                      <div class="tma-hd">
+                        <div><h4>Market snapshot</h4><p>Here’s what changed since your last visit.</p></div>
+                        <div class="tma-hd__r"><span class="tma-note">Illustrative data</span></div>
+                      </div>
+                      <div class="tma-dash">
+                        <div class="tma-card tma-str">
+                          <span class="tma-k"><svg><use href="#i-gauge"/></svg>Market strength <span class="tma-q">?</span></span>
+                          <svg class="tma-gauge" viewBox="0 0 100 56"><path class="tma-gauge__track" d="M10 50 A40 40 0 0 1 90 50"/><path class="tma-gauge__val" d="M10 50 A40 40 0 0 1 90 50" pathLength="100" stroke-dasharray="64 100"/><line class="tma-gauge__ndl" x1="50" y1="50" x2="62.8" y2="22.9"/><circle class="tma-gauge__needle" cx="50" cy="50" r="4.5"/></svg>
+                          <div class="tma-str__v"><span class="tma-big">64</span><span class="tma-chip tma-chip--up">Moderately bullish</span></div>
+                          <p class="tma-p">More stocks are rising than falling, and the gap is widening.</p>
+                          <span class="tma-link">What drives this score →</span>
+                        </div>
+                        <div class="tma-card tma-breadth">
+                          <span class="tma-k"><svg><use href="#i-chart"/></svg>Market breadth <em>8 weeks</em></span>
+                          <div class="tma-breadth__v"><span class="tma-big">58%</span><small class="tma-up">▲ 6 pts this week</small></div>
+                          <p class="tma-p">of stocks are trading above their 50-day average.</p>
+                          <svg class="tma-chart" viewBox="0 0 300 90" preserveAspectRatio="none"><path class="tma-grid" d="M0 30H300M0 60H300"/><path class="tma-area" d="M0.0 64.5 C4.2 63.2 16.7 56.1 25.0 56.7 C33.3 57.4 41.7 69.1 50.0 68.4 C58.3 67.8 66.7 56.7 75.0 52.8 C83.3 48.9 91.7 45.6 100.0 45.0 C108.3 44.4 116.7 46.9 125.0 48.9 C133.3 50.9 141.7 58.0 150.0 56.7 C158.3 55.4 166.7 45.0 175.0 41.1 C183.3 37.2 191.7 33.9 200.0 33.3 C208.3 32.6 216.7 37.9 225.0 37.2 C233.3 36.6 241.7 30.1 250.0 29.4 C258.3 28.8 266.7 34.6 275.0 33.3 C283.3 32.0 295.8 23.5 300.0 21.6 L300 90 L0 90 Z"/><path class="tma-line" d="M0.0 64.5 C4.2 63.2 16.7 56.1 25.0 56.7 C33.3 57.4 41.7 69.1 50.0 68.4 C58.3 67.8 66.7 56.7 75.0 52.8 C83.3 48.9 91.7 45.6 100.0 45.0 C108.3 44.4 116.7 46.9 125.0 48.9 C133.3 50.9 141.7 58.0 150.0 56.7 C158.3 55.4 166.7 45.0 175.0 41.1 C183.3 37.2 191.7 33.9 200.0 33.3 C208.3 32.6 216.7 37.9 225.0 37.2 C233.3 36.6 241.7 30.1 250.0 29.4 C258.3 28.8 266.7 34.6 275.0 33.3 C283.3 32.0 295.8 23.5 300.0 21.6"/></svg>
+                        </div>
+                        <div class="tma-card tma-sec">
+                          <span class="tma-k"><svg><use href="#i-layers"/></svg>Sector leaders <em>1 week</em></span>
+                          <div class="tma-sec__row"><span>Technology</span><span class="tma-div"><i class="up" style="--v:42"></i></span><b class="tma-up">+2.4%</b></div>
+                          <div class="tma-sec__row"><span>Industrials</span><span class="tma-div"><i class="up" style="--v:28"></i></span><b class="tma-up">+1.6%</b></div>
+                          <div class="tma-sec__row"><span>Health care</span><span class="tma-div"><i class="up" style="--v:12"></i></span><b class="tma-up">+0.7%</b></div>
+                          <div class="tma-sec__row"><span>Financials</span><span class="tma-div"><i class="up" style="--v:5"></i></span><b class="tma-up">+0.3%</b></div>
+                          <div class="tma-sec__row"><span>Energy</span><span class="tma-div"><i class="dn" style="--v:19"></i></span><b class="tma-dn">−1.1%</b></div>
+                          <div class="tma-sec__row"><span>Utilities</span><span class="tma-div"><i class="dn" style="--v:32"></i></span><b class="tma-dn">−1.8%</b></div>
+                          <span class="tma-link" style="margin-top:auto">Open sector breadth →</span>
+                        </div>
+                        <div class="tma-card tma-watch">
+                          <span class="tma-k"><svg><use href="#i-star"/></svg>Your watchlist <em>Manage</em></span>
+                          <div class="tma-wl">
+                            <div class="tma-wl__row"><span class="tma-tk"><b>HLXR</b><span>Helixr Robotics</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--up" d="M0.0 23.0 C0.9 22.2 3.6 19.6 5.3 18.2 C7.1 16.7 8.9 14.6 10.7 14.2 C12.4 13.7 14.2 15.4 16.0 15.4 C17.8 15.4 19.6 14.5 21.3 14.2 C23.1 13.8 24.9 14.0 26.7 13.4 C28.4 12.8 30.2 11.7 32.0 10.6 C33.8 9.4 35.6 6.5 37.3 6.3 C39.1 6.1 40.9 8.1 42.7 9.2 C44.4 10.3 46.2 12.9 48.0 12.7 C49.8 12.6 51.6 8.9 53.3 8.0 C55.1 7.1 56.9 8.2 58.7 7.4 C60.4 6.7 62.2 3.5 64.0 3.5 C65.8 3.4 67.6 6.8 69.3 7.3 C71.1 7.8 72.9 7.3 74.7 6.6 C76.4 5.8 79.1 3.6 80.0 3.0"/></svg><b class="tma-up">+1.87%</b><span class="tma-chip tma-chip--up">Strengthening</span></div>
+                            <div class="tma-wl__row"><span class="tma-tk"><b>VLTN</b><span>Voltane Software</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--up" d="M0.0 21.6 C0.9 20.7 3.6 16.8 5.3 16.5 C7.1 16.2 8.9 18.8 10.7 19.9 C12.4 21.0 14.2 23.2 16.0 23.0 C17.8 22.8 19.6 20.1 21.3 19.0 C23.1 17.8 24.9 16.8 26.7 15.9 C28.4 14.9 30.2 13.7 32.0 13.4 C33.8 13.2 35.6 14.6 37.3 14.4 C39.1 14.3 40.9 13.2 42.7 12.6 C44.4 11.9 46.2 11.3 48.0 10.7 C49.8 10.1 51.6 9.0 53.3 9.1 C55.1 9.2 56.9 11.1 58.7 11.5 C60.4 11.9 62.2 11.3 64.0 11.3 C65.8 11.3 67.6 12.0 69.3 11.5 C71.1 11.1 72.9 10.0 74.7 8.6 C76.4 7.1 79.1 3.9 80.0 3.0"/></svg><b class="tma-up">+0.92%</b><span class="tma-chip tma-chip--up">Leading sector</span></div>
+                            <div class="tma-wl__row"><span class="tma-tk"><b>NMBH</b><span>Numbra Health</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--dn" d="M0.0 3.0 C0.9 3.1 3.6 3.1 5.3 3.6 C7.1 4.1 8.9 5.6 10.7 6.0 C12.4 6.4 14.2 6.1 16.0 6.0 C17.8 5.9 19.6 4.8 21.3 5.7 C23.1 6.6 24.9 9.4 26.7 11.4 C28.4 13.4 30.2 17.1 32.0 17.7 C33.8 18.3 35.6 15.0 37.3 15.1 C39.1 15.3 40.9 17.5 42.7 18.8 C44.4 20.0 46.2 22.7 48.0 22.7 C49.8 22.6 51.6 18.9 53.3 18.4 C55.1 18.0 56.9 20.0 58.7 19.8 C60.4 19.6 62.2 17.5 64.0 17.3 C65.8 17.1 67.6 18.5 69.3 18.6 C71.1 18.8 72.9 17.5 74.7 18.2 C76.4 18.9 79.1 22.2 80.0 23.0"/></svg><b class="tma-dn">−1.24%</b><span class="tma-chip tma-chip--dn">Weakening</span></div>
+                            <div class="tma-wl__row"><span class="tma-tk"><b>KDRA</b><span>Kedra Energy</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line" d="M0.0 3.0 C0.9 3.8 3.6 6.9 5.3 7.9 C7.1 8.9 8.9 8.1 10.7 8.9 C12.4 9.8 14.2 11.6 16.0 13.2 C17.8 14.8 19.6 17.5 21.3 18.6 C23.1 19.6 24.9 20.3 26.7 19.5 C28.4 18.7 30.2 15.4 32.0 13.7 C33.8 12.0 35.6 10.7 37.3 9.4 C39.1 8.0 40.9 5.6 42.7 5.6 C44.4 5.5 46.2 8.5 48.0 8.9 C49.8 9.3 51.6 7.8 53.3 8.1 C55.1 8.4 56.9 9.6 58.7 10.7 C60.4 11.8 62.2 13.2 64.0 14.7 C65.8 16.2 67.6 18.2 69.3 19.6 C71.1 20.9 72.9 23.4 74.7 23.0 C76.4 22.6 79.1 18.0 80.0 17.0"/></svg><b>+0.11%</b><span class="tma-chip tma-chip--mute">Neutral</span></div>
+                          </div>
+                        </div>
+                        <div class="tma-side-col">
+                          <div class="tma-card">
+                            <span class="tma-k"><svg><use href="#i-compass"/></svg>Research tools</span>
+                            <div class="tma-tools">
+                              <span class="tma-tool"><svg><use href="#i-chart"/></svg>Stock analysis</span>
+                              <span class="tma-tool"><svg><use href="#i-layers"/></svg>Sector breadth</span>
+                              <span class="tma-tool"><svg><use href="#i-gauge"/></svg>Bullish % Index</span>
+                              <span class="tma-tool"><svg><use href="#i-columns"/></svg>Compare</span>
+                            </div>
+                          </div>
+                          <div class="tma-card tma-learn">
+                            <span class="tma-k"><svg><use href="#i-cap"/></svg>Continue learning</span>
+                            <b>What market breadth tells you</b>
+                            <span class="tma-p">Lesson 2 of 5 · 4 min left</span>
+                            <span class="tma-prog" style="--p:40%"><i></i></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ci-mac__base" aria-hidden="true"></div>
+        </div>
+        <div class="ci-phone ci-phone--light ci-devices__phone">
+          <div class="ci-phone__screen">
+            <div class="tma tma--phone" role="img" aria-label="Concept stock analysis on a phone: a fictional stock's price chart, a signal summary reading Strengthening with three plain-language signals, and a link to a three-minute RSI explainer">
+              <div class="tma__in">
+                <div class="tmp-bar"><svg><use href="#i-back"/></svg><b>HLXR</b><svg><use href="#i-star"/></svg></div>
+                <div class="tmp-price"><b>$142.18</b><span class="tma-up">+2.61 (1.87%) today</span><p>Helixr Robotics · Industrials</p></div>
+                <svg class="tma-chart" viewBox="0 0 340 150" preserveAspectRatio="none"><path class="tma-area" d="M0.0 125.2 C2.0 123.1 7.8 114.8 11.7 112.5 C15.6 110.2 19.5 111.3 23.4 111.2 C27.4 111.1 31.3 111.3 35.2 111.8 C39.1 112.4 43.0 116.5 46.9 114.5 C50.8 112.5 54.7 102.8 58.6 99.8 C62.5 96.8 66.4 96.6 70.3 96.6 C74.3 96.6 78.2 99.6 82.1 99.6 C86.0 99.7 89.9 96.8 93.8 96.7 C97.7 96.7 101.6 98.5 105.5 99.1 C109.4 99.8 113.3 102.3 117.2 100.7 C121.1 99.2 125.1 93.0 129.0 90.0 C132.9 86.9 136.8 82.4 140.7 82.3 C144.6 82.3 148.5 93.5 152.4 89.6 C156.3 85.7 160.2 62.6 164.1 58.8 C168.0 55.0 172.0 66.1 175.9 66.9 C179.8 67.7 183.7 64.0 187.6 63.5 C191.5 63.0 195.4 65.6 199.3 63.9 C203.2 62.3 207.1 53.3 211.0 53.5 C214.9 53.7 218.9 64.3 222.8 65.2 C226.7 66.0 230.6 59.6 234.5 58.8 C238.4 58.1 242.3 60.5 246.2 60.6 C250.1 60.6 254.0 60.9 257.9 59.1 C261.8 57.2 265.7 52.2 269.7 49.4 C273.6 46.6 277.5 42.8 281.4 42.3 C285.3 41.8 289.2 49.3 293.1 46.5 C297.0 43.7 300.9 27.8 304.8 25.7 C308.7 23.6 312.6 32.4 316.6 33.9 C320.5 35.4 324.4 36.4 328.3 34.6 C332.2 32.8 338.0 24.9 340.0 23.0 L340 150 L0 150 Z"/><path class="tma-line" d="M0.0 125.2 C2.0 123.1 7.8 114.8 11.7 112.5 C15.6 110.2 19.5 111.3 23.4 111.2 C27.4 111.1 31.3 111.3 35.2 111.8 C39.1 112.4 43.0 116.5 46.9 114.5 C50.8 112.5 54.7 102.8 58.6 99.8 C62.5 96.8 66.4 96.6 70.3 96.6 C74.3 96.6 78.2 99.6 82.1 99.6 C86.0 99.7 89.9 96.8 93.8 96.7 C97.7 96.7 101.6 98.5 105.5 99.1 C109.4 99.8 113.3 102.3 117.2 100.7 C121.1 99.2 125.1 93.0 129.0 90.0 C132.9 86.9 136.8 82.4 140.7 82.3 C144.6 82.3 148.5 93.5 152.4 89.6 C156.3 85.7 160.2 62.6 164.1 58.8 C168.0 55.0 172.0 66.1 175.9 66.9 C179.8 67.7 183.7 64.0 187.6 63.5 C191.5 63.0 195.4 65.6 199.3 63.9 C203.2 62.3 207.1 53.3 211.0 53.5 C214.9 53.7 218.9 64.3 222.8 65.2 C226.7 66.0 230.6 59.6 234.5 58.8 C238.4 58.1 242.3 60.5 246.2 60.6 C250.1 60.6 254.0 60.9 257.9 59.1 C261.8 57.2 265.7 52.2 269.7 49.4 C273.6 46.6 277.5 42.8 281.4 42.3 C285.3 41.8 289.2 49.3 293.1 46.5 C297.0 43.7 300.9 27.8 304.8 25.7 C308.7 23.6 312.6 32.4 316.6 33.9 C320.5 35.4 324.4 36.4 328.3 34.6 C332.2 32.8 338.0 24.9 340.0 23.0"/></svg>
+                <div class="tma-seg"><span>1D</span><span>1W</span><span>1M</span><span class="is-on">3M</span><span>1Y</span></div>
+                <div class="tma-card tma-sig">
+                  <div class="tma-sig__top"><span class="tma-k">Signal summary</span><span class="tma-chip tma-chip--up" style="margin-left:auto">Strengthening</span></div>
+                  <div class="tma-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                  <div class="tma-sig__list">
+                    <div class="tma-sig__row"><span class="tma-dot tma-dot--up"><svg><use href="#i-tick"/></svg></span><div><small>Trend</small><b>Above its 50-day average</b></div><span class="tma-q">?</span></div>
+                    <div class="tma-sig__row"><span class="tma-dot tma-dot--up"><svg><use href="#i-up"/></svg></span><div><small>Relative strength</small><b>Outperforming its sector</b></div><span class="tma-q">?</span></div>
+                    <div class="tma-sig__row"><span class="tma-dot tma-dot--amb"><svg><use href="#i-alert"/></svg></span><div><small>Research risk</small><b>Earnings report in 9 days</b></div><span class="tma-q">?</span></div>
+                  </div>
+                </div>
+                <div class="tmp-learn"><svg><use href="#i-cap"/></svg><div><b>New to RSI?</b><span>3-minute explainer, tied to this stock</span></div></div>
+                <div class="tmp-tabs"><span><svg><use href="#i-dash"/></svg>Home</span><span class="is-on"><svg><use href="#i-chart"/></svg>Analyze</span><span><svg><use href="#i-book"/></svg>Learn</span><span><svg><use href="#i-star"/></svg>Watchlist</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="ci-cap">
+        <span class="se-show__tools" aria-hidden="true"><i data-k="dash" class="is-on">Dashboard</i><i data-k="stock">Stock analysis</i><i data-k="sector">Sectors</i><i data-k="learn">Learn</i></span>
+        Proposed experience: different tools, one familiar frame. <span>Unshipped concept. Reconstructed for this portfolio with fictional tickers and sample data.</span>
+        <button type="button" class="ars-replay se-show__pause" id="seShowPause" aria-pressed="false"><span aria-hidden="true">❚❚</span> Pause</button>
+      </figcaption>
+    </figure>
+  </header>
+
+  <!-- ==========================================================
+       01 — THE PROBLEM · the original dashboard, annotated
+       ========================================================== -->
+  <section class="ar-sec" id="problem" aria-labelledby="problem-h" data-rail="The problem">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>01</i> The problem</p>
+      <h2 class="ar-h2 reveal" id="problem-h">14 services. One company. Multiple experiences.</h2>
+      <div class="ars-story">
+        <p class="reveal">True Market Insiders had grown into an ecosystem of financial research tools, educational resources, and investment services.</p>
+        <p class="reveal">As the business expanded, individual offerings developed their own identities, interfaces, and interaction patterns.</p>
+        <p class="reveal">To the business, these were complementary services. <b class="se-story__b">To customers, they could feel like entirely different products.</b></p>
+      </div>
+      <p class="ar-deck reveal">
+        Customers told us that moving between tools often meant learning the experience all over again,
+        extra effort in an already complex financial research environment.
+      </p>
+    </div>
+
+    <div class="ci-wider">
+      <div class="se-orig reveal" id="seOrig" data-se-state="orig" data-state="orig" data-a="0" data-cs-once>
+        <div class="se-orig__bar">
+          <div class="se-seg" data-se-seg="orig" role="group" aria-label="Screenshot view">
+            <button type="button" data-v="orig" aria-pressed="true">Original experience</button>
+            <button type="button" data-v="fric" aria-pressed="false">Explore the friction</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+          <p class="se-orig__count"><b data-count="14">14</b><span id="seSvcRead" aria-live="polite">services in one sidebar</span></p>
+        </div>
+
+        <figure class="se-browser">
+          <div class="se-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Recreated original experience · member dashboard</span></div>
+          <div class="se-browser__shot">
+            <div class="tmo" role="img" aria-label="Recreation of the original True Market Insiders member dashboard: a sidebar listing 14 services, each with its own icon style, sector urgency rankings with Wait and Buy now signals, and columns of articles and trade alerts. Recreated for portfolio purposes with illustrative data.">
+              <div class="tmo__in">
+                <div class="tmo-top"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span><span class="tmo-search"><svg><use href="#i-search"/></svg>Search all website - tickers, alerts, articles, webinars…<kbd>⌘K</kbd></span><span class="tmo-top__r"><svg><use href="#i-bell"/></svg>Notifications<svg><use href="#i-user"/></svg>Member</span></div>
+                <div class="tmo-side">
+                  <span class="tmo-nav is-on"><svg><use href="#i-dash"/></svg>Dashboard</span>
+                  <span class="tmo-nav"><svg><use href="#i-star"/></svg>Services<svg class="tmo-chev"><use href="#i-chevron"/></svg></span>
+                  <div class="tmo-svcs"><button type="button" class="tmo-svc" data-n="1"><i class="tmo-ic tmo-ic--1" aria-hidden="true"></i><span>Sector Edge</span></button><button type="button" class="tmo-svc" data-n="2"><i class="tmo-ic tmo-ic--2" aria-hidden="true"></i><span>Shadow Spike Scanner</span></button><button type="button" class="tmo-svc" data-n="3"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i><span>CheckPoint Trader</span></button><button type="button" class="tmo-svc" data-n="4"><i class="tmo-ic tmo-ic--4" aria-hidden="true"></i><span>Dark Money Indicator</span></button><button type="button" class="tmo-svc" data-n="5"><i class="tmo-ic tmo-ic--5" aria-hidden="true"></i><span>Deep Market Trader</span></button><button type="button" class="tmo-svc" data-n="6"><i class="tmo-ic tmo-ic--6" aria-hidden="true"></i><span>Monthly Trend Trader</span></button><button type="button" class="tmo-svc" data-n="7"><i class="tmo-ic tmo-ic--7" aria-hidden="true"></i><span>Options Soup</span></button><button type="button" class="tmo-svc" data-n="8"><i class="tmo-ic tmo-ic--8" aria-hidden="true"></i><span>Passive Profit Sweep</span></button><button type="button" class="tmo-svc" data-n="9"><i class="tmo-ic tmo-ic--9" aria-hidden="true"></i><span>Profit Skimmer</span></button><button type="button" class="tmo-svc" data-n="10"><i class="tmo-ic tmo-ic--10" aria-hidden="true"></i><span>Sector Focus</span></button><button type="button" class="tmo-svc" data-n="11"><i class="tmo-ic tmo-ic--11" aria-hidden="true"></i><span>Sector Prophets</span></button><button type="button" class="tmo-svc" data-n="12"><i class="tmo-ic tmo-ic--12" aria-hidden="true"></i><span>Technical Analysis Millionaire</span></button><button type="button" class="tmo-svc tmo-svc--sub" data-n="13"><i class="tmo-ic tmo-ic--13" aria-hidden="true"></i><span>Millionaire Market Crash Course</span></button><button type="button" class="tmo-svc" data-n="14"><i class="tmo-ic tmo-ic--14" aria-hidden="true"></i><span>True Sovereign Profits</span></button></div>
+                  <span class="tmo-nav"><svg><use href="#i-columns"/></svg>My Portfolios</span>
+                  <span class="tmo-nav"><svg><use href="#i-bell"/></svg>Alerts<svg class="tmo-chev"><use href="#i-chevron"/></svg></span>
+                  <span class="tmo-nav"><svg><use href="#i-file"/></svg>Content<svg class="tmo-chev"><use href="#i-chevron"/></svg></span>
+                </div>
+                <div class="tmo-main">
+                  <div class="tmo-card tmo-card--slim"><span>How to read these signals</span><svg class="tmo-chev"><use href="#i-chevron"/></svg></div>
+                  <div class="tmo-card">
+                    <div class="tmo-hd"><svg><use href="#i-up"/></svg><div><b>Top 10% Strongest Sectors to Buy</b><span>The five sectors showing the strongest institutional urgency.</span></div><span class="tmo-btn">Show All Sectors</span></div>
+                    <div class="tmo-tr tmo-tr--h"><span>Urgency ranking (45 sectors)</span><span>Long-Term / Investors</span><span>Short-Term / Traders</span></div>
+                    <div class="tmo-tr"><span>#1 - Regional Banks</span><b class="tmo-wait">WAIT</b><b class="tmo-wait">WAIT</b></div><div class="tmo-tr"><span>#2 - Semiconductors</span><b class="tmo-buy">BUY NOW</b><b class="tmo-wait">WAIT</b></div><div class="tmo-tr"><span>#3 - Medical Devices</span><b class="tmo-wait">WAIT</b><b class="tmo-wait">WAIT</b></div><div class="tmo-tr"><span>#4 - Aerospace</span><b class="tmo-wait">WAIT</b><b class="tmo-buy">BUY NOW</b></div><div class="tmo-tr"><span>#5 - Utilities</span><b class="tmo-wait">WAIT</b><b class="tmo-wait">WAIT</b></div>
+                    <div class="tmo-card--slim tmo-why"><span>Why this matters</span><svg class="tmo-chev"><use href="#i-chevron"/></svg></div>
+                  </div>
+                  <div class="tmo-card">
+                    <div class="tmo-hd"><svg><use href="#i-star"/></svg><div><b>Favorite Sectors Latest Changes</b><span>Latest alert changes across the sectors you follow.</span></div><span class="tmo-btn">Sector Alerts</span></div>
+                    <div class="tmo-tabs"><i class="is-on">All</i><i>Long-Term / Investors</i><i>Short-Term / Traders</i><i>Precision Demand</i></div>
+                    <div class="tmo-tr tmo-tr--h tmo-tr--4"><span>Sector</span><span>Date</span><span>Alert type</span><span>Direction</span></div>
+                    <div class="tmo-tr tmo-tr--4"><span>Aerospace</span><span>Dec 10</span><span>Direction change</span><b class="tmo-wait">WAIT</b></div><div class="tmo-tr tmo-tr--4"><span>Semiconductors</span><span>Dec 10</span><span>Direction change</span><b class="tmo-buy">BUY NOW</b></div><div class="tmo-tr tmo-tr--4"><span>Utilities</span><span>Dec 9</span><span>Strength change</span><b class="tmo-wait">WAIT</b></div><div class="tmo-tr tmo-tr--4"><span>Medical Devices</span><span>Dec 9</span><span>Direction change</span><b class="tmo-wait">WAIT</b></div>
+                  </div>
+                </div>
+                <div class="tmo-rail">
+                  <div class="tmo-card"><div class="tmo-hd tmo-hd--rail"><svg><use href="#i-file"/></svg><b>Latest Articles</b><span class="tmo-btn">View All</span></div><div class="tmo-art"><i class="tmo-logo__mark" aria-hidden="true"></i><div><b>Why sector strength leads individual stocks</b><span>Research desk</span><span>Dec 11</span></div><span class="tmo-art__acts" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="tmo-art"><i class="tmo-logo__mark" aria-hidden="true"></i><div><b>Three signals to watch before earnings season</b><span>Research desk</span><span>Dec 10</span></div><span class="tmo-art__acts" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="tmo-art"><i class="tmo-logo__mark" aria-hidden="true"></i><div><b>Reading a sector rotation in real time</b><span>Research desk</span><span>Dec 10</span></div><span class="tmo-art__acts" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+                  <div class="tmo-card"><div class="tmo-hd tmo-hd--rail"><svg><use href="#i-bell"/></svg><b>Latest Trade Alerts</b><span class="tmo-btn">View All</span></div><div class="tmo-art"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i><div><b>CheckPoint: a new position alert</b><span>Dec 11</span></div></div><div class="tmo-art"><i class="tmo-ic tmo-ic--2" aria-hidden="true"></i><div><b>Shadow Spike Scanner: daily spikes</b><span>Dec 10</span></div></div><div class="tmo-art"><i class="tmo-ic tmo-ic--11" aria-hidden="true"></i><div><b>Sector Prophets: weekly outlook</b><span>Dec 10</span></div></div></div>
+                </div>
+              </div>
+            </div>
+            <span class="se-orig__scan" aria-hidden="true"></span>
+            <span class="se-orig__box" data-a="1" style="--l:0.3;--t:11.2;--w:14.2;--h:66.6" aria-hidden="true"></span>
+            <span class="se-orig__box" data-a="2" style="--l:0.7;--t:15.1;--w:2.8;--h:62.5" aria-hidden="true"></span>
+            <span class="se-orig__box" data-a="3" style="--l:14.7;--t:7.2;--w:58.6;--h:92.2" aria-hidden="true"></span>
+            <span class="se-orig__box" data-a="4" style="--l:73.6;--t:7.2;--w:26;--h:92.2" aria-hidden="true"></span>
+            <button type="button" class="ars-dot se-orig__dot" style="--x:10;--y:13.4" data-a="1" aria-pressed="false" aria-label="Annotation 1: the scale of the ecosystem"><span>1</span></button>
+            <button type="button" class="ars-dot se-orig__dot" style="--x:2.1;--y:46" data-a="2" aria-pressed="false" aria-label="Annotation 2: fragmented product identities"><span>2</span></button>
+            <button type="button" class="ars-dot se-orig__dot" style="--x:44;--y:22" data-a="3" aria-pressed="false" aria-label="Annotation 3: information complexity"><span>3</span></button>
+            <button type="button" class="ars-dot se-orig__dot" style="--x:88;--y:13" data-a="4" aria-pressed="false" aria-label="Annotation 4: multiple customer workflows"><span>4</span></button>
+          </div>
+        </figure>
+
+        <div class="se-orig__panel" aria-live="polite">
+          <div data-for="orig" class="se-orig__intro">
+            <p>A recreation of the member dashboard’s structure. Hover or tap a service in the sidebar to see the range of identities under one roof, or switch to <b>Explore the friction</b>.</p>
+          </div>
+          <div data-for="fric">
+            <div class="se-orig__picks" role="group" aria-label="Annotations">
+              <button type="button" data-a="1" aria-pressed="false"><i>1</i>Scale</button>
+              <button type="button" data-a="2" aria-pressed="false"><i>2</i>Identities</button>
+              <button type="button" data-a="3" aria-pressed="false"><i>3</i>Complexity</button>
+              <button type="button" data-a="4" aria-pressed="false"><i>4</i>Workflows</button>
+            </div>
+            <div class="se-orig__note" id="seOrigNote"></div>
+          </div>
+        </div>
+      </div>
+      <p class="ci-note se-orig__fine">Recreated original experience, for portfolio purposes. Layout, navigation, and service names follow the original; icons, data, and content are redesigned. The recreation shows the breadth of the ecosystem; the claims about workflows and relearning come from customer feedback.</p>
+    </div>
+
+    <div class="ar-wide">
+      <p class="ars-big reveal" data-cs-once><span>14 individual services.</span><span>One shared customer experience to rethink.</span></p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       02 — DISCOVERY · customer insights (ars-ins pattern)
+       ========================================================== -->
+  <section class="ar-sec" id="discovery" aria-labelledby="discovery-h" data-rail="Customer insights">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>02</i> Customer insights</p>
+      <h2 class="ar-h2 reveal" id="discovery-h">The learning curve started over with every tool.</h2>
+      <p class="ar-deck reveal">
+        Customer feedback showed the challenge went beyond the amount of information on the screen.
+        Customers had to understand complex financial tools <b>while repeatedly familiarizing themselves
+        with different interfaces, workflows, and interactions.</b> What they learned in one experience
+        didn’t always carry into the next.
+      </p>
+      <h3 class="ars-h3 reveal" id="insights-h">Three themes framed the opportunity.</h3>
+      <p class="ar-deck reveal">Select one to trace it from the problem to the design opportunity.</p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ars-ins reveal" data-cs-tabs>
+        <div class="ars-ins__tabs" role="tablist" aria-labelledby="insights-h">
+          <button role="tab" id="in-t0" aria-controls="in-p0" aria-selected="true" tabindex="0" type="button"><i>01</i><b>Complexity</b><span>The tools could be difficult to understand.</span></button>
+          <button role="tab" id="in-t1" aria-controls="in-p1" aria-selected="false" tabindex="-1" type="button"><i>02</i><b>Disconnection</b><span>Services felt like separate products.</span></button>
+          <button role="tab" id="in-t2" aria-controls="in-p2" aria-selected="false" tabindex="-1" type="button"><i>03</i><b>Relearning</b><span>Switching tools meant learning again.</span></button>
+        </div>
+        <div class="ars-ins__panel cs-flip__panel is-anim" id="in-p0" role="tabpanel" aria-labelledby="in-t0" tabindex="0">
+          <div class="ars-ins__from"><span>Customer problem</span><p>The tools could be difficult to understand.</p></div>
+          <div class="ars-ins__mid"><span>Underlying need</span><p>Help me understand what I’m looking at.</p></div>
+          <div class="ars-ins__to"><span>Design opportunity</span><p>Establish clearer hierarchy and understandable patterns.</p></div>
+        </div>
+        <div class="ars-ins__panel cs-flip__panel" id="in-p1" role="tabpanel" aria-labelledby="in-t1" tabindex="0" hidden>
+          <div class="ars-ins__from"><span>Customer problem</span><p>Individual services felt like separate products.</p></div>
+          <div class="ars-ins__mid"><span>Underlying need</span><p>Help me recognize how these tools belong together.</p></div>
+          <div class="ars-ins__to"><span>Design opportunity</span><p>Create a unified identity and experience framework.</p></div>
+        </div>
+        <div class="ars-ins__panel cs-flip__panel" id="in-p2" role="tabpanel" aria-labelledby="in-t2" tabindex="0" hidden>
+          <div class="ars-ins__from"><span>Customer problem</span><p>Moving between tools required additional learning.</p></div>
+          <div class="ars-ins__mid"><span>Underlying need</span><p>Let me build on what I already know.</p></div>
+          <div class="ars-ins__to"><span>Design opportunity</span><p>Create transferable interaction patterns across the ecosystem.</p></div>
+        </div>
+        <p class="ci-note ars-ins__note">Summarized from customer feedback. Needs are written as representative statements, not quotes.</p>
+      </div>
+    </div>
+
+    <div class="ar-read">
+      <p class="ar-key reveal"><b>Featured insight:</b> the financial content was already demanding. The interface shouldn’t add a second thing to learn every time a customer opened a new tool.</p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       03 — THE JOURNEY (Entryways ew-dc / ew-jr pattern)
+       Conceptual: no individual tool screenshots exist, so the
+       stage is a familiarity curve, labelled illustrative.
+       ========================================================== -->
+  <section class="ar-sec" id="journey" aria-labelledby="journey-h" data-rail="The journey">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>03</i> The customer journey</p>
+      <h2 class="ar-h2 reveal" id="journey-h">Switching tools shouldn’t mean starting over.</h2>
+      <p class="ar-deck reveal">
+        Follow a customer moving across four real services from the original navigation. In the original
+        journey, familiarity resets at every switch. In the proposed journey, it carries forward.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ew-dc ew-jr se-jr reveal" id="seJourney" data-mode="orig">
+        <div class="ew-jr__bar">
+          <div class="ew-jr__view" role="group" aria-label="Journey">
+            <button type="button" data-mode="orig" aria-pressed="true">Original journey</button>
+            <button type="button" data-mode="prop" aria-pressed="false">Proposed journey</button>
+            <span class="ew-jr__thumb" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="ew-replay" id="seJrPlay"><span aria-hidden="true">▶</span> Play the journey</button>
+        </div>
+
+        <div class="ew-dc__body">
+          <div class="ew-dc__steps ew-jr__steps" id="seJrSteps" role="tablist" aria-label="Journey stages" aria-orientation="vertical"></div>
+
+          <div class="ew-dc__stage se-jr__stage" id="se-jr-p" role="tabpanel" tabindex="0">
+            <figure class="se-curve" aria-hidden="true">
+              <svg viewBox="0 0 600 230" preserveAspectRatio="none">
+                <defs><clipPath id="seCurveClip"><rect id="seCurveRect" x="0" y="0" width="80" height="230"/></clipPath></defs>
+                <g class="se-curve__grid"><path d="M150 14V200M300 14V200M450 14V200"/><path d="M0 200H600"/></g>
+                <path class="se-curve__ghost se-curve__ghost--orig" d="M0 196 C 50 196, 80 62, 140 56 L150 196 C 200 196, 230 62, 290 56 L300 196 C 350 196, 380 62, 440 56 L450 196 C 500 196, 530 62, 590 56"/>
+                <path class="se-curve__ghost se-curve__ghost--prop" d="M0 196 C 50 196, 80 62, 140 56 C 230 46, 380 36, 590 30"/>
+                <g clip-path="url(#seCurveClip)">
+                  <path class="se-curve__line se-curve__line--orig" d="M0 196 C 50 196, 80 62, 140 56 L150 196 C 200 196, 230 62, 290 56 L300 196 C 350 196, 380 62, 440 56 L450 196 C 500 196, 530 62, 590 56"/>
+                  <path class="se-curve__line se-curve__line--prop" d="M0 196 C 50 196, 80 62, 140 56 C 230 46, 380 36, 590 30"/>
+                </g>
+                <circle class="se-curve__dot" id="seCurveDot" cx="80" cy="120" r="7"/>
+              </svg>
+              <span class="se-curve__y">Familiarity with the interface</span>
+              <div class="se-curve__tools">
+                <span data-t="0"><i class="tmo-ic tmo-ic--1" aria-hidden="true"></i>Sector Edge</span>
+                <span data-t="1"><i class="tmo-ic tmo-ic--2" aria-hidden="true"></i>Shadow Spike Scanner</span>
+                <span data-t="2"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i>CheckPoint Trader</span>
+                <span data-t="3"><i class="tmo-ic tmo-ic--4" aria-hidden="true"></i>Dark Money Indicator</span>
+              </div>
+            </figure>
+            <div class="ew-dc__note ew-jr__note" id="seJrNote" aria-live="polite">
+              <span class="ew-dc__ch" id="seJrK">Stage 01</span>
+              <p class="ew-jr__think" id="seJrThink"></p>
+              <dl class="ew-jr__dl"><div><dt>What happens</dt><dd id="seJrDo"></dd></div></dl>
+            </div>
+          </div>
+        </div>
+        <p class="ci-note ew-note">Illustrative. Service names are from the original navigation and icons are recreated; the curve is a conceptual model of the relearning customers described, not measured data, and mindsets aren’t quotes. The proposed journey is a design intention; it was never validated in production.</p>
+      </div>
+    </div>
+
+    <!-- Featured moment + lifecycle: the same friction, earlier -->
+    <div class="ar-wide">
+      <div class="se-moment">
+        <p class="ars-feat reveal" data-cs-once><span>Customers wanted to research the market.</span> <em>First, they had to research our products.</em></p>
+        <p class="se-moment__q reveal">What if customers could experience the value of the platform before committing to it?</p>
+      </div>
+    </div>
+
+    <div class="ar-read">
+      <h3 class="ars-h3 reveal" id="life-h">Reducing friction before and after signup.</h3>
+      <p class="ar-deck reveal">The challenge extended beyond the experience of existing members.</p>
+      <p class="ar-deck reveal">Prospective customers also needed to navigate a collection of financial services, understand what each offered, and determine whether it was worth their time and investment.</p>
+      <p class="ar-deck reveal">I saw an opportunity to create <b>a more connected experience from initial discovery through everyday use.</b></p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="se-opps reveal">
+        <div><span>Before signup</span><b>Acquisition</b><p>Reduce the effort it takes to understand and evaluate the product.</p><small>An additional opportunity I identified while reviewing the experience.</small></div>
+        <div><span>After signup</span><b>Retention</b><p>Reduce the effort it takes to learn, navigate, and keep using the product.</p><small>The project’s primary business objective.</small></div>
+      </div>
+
+      <div class="se-life reveal" id="seLife" data-se-state="life" data-state="was">
+        <div class="se-life__bar">
+          <div class="se-seg" data-se-seg="life" role="group" aria-label="Customer lifecycle">
+            <button type="button" data-v="was" aria-pressed="true">Existing experience</button>
+            <button type="button" data-v="new" aria-pressed="false">Proposed experience</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="se-life__stage">
+          <div class="se-life__chart" aria-hidden="true">
+            <span class="se-life__y">Customer effort</span>
+            <svg viewBox="0 0 700 140" preserveAspectRatio="none"><path class="se-life__area" id="seLifeArea"/><path class="se-life__line" id="seLifeLine"/></svg>
+            <span class="se-life__split"><i>Before signup</i><i>After signup</i></span>
+          </div>
+          <ol class="se-life__steps" id="seLifeSteps" aria-live="polite">
+            <li><i>01</i><b>Discover the company.</b></li><li><i>02</i><b>Navigate multiple branded services.</b></li><li><i>03</i><b>Read promotional material or watch a webinar.</b></li><li><i>04</i><b>Contact sales for additional information when required.</b></li><li><i>05</i><b>Evaluate membership.</b></li><li><i>06</i><b>Learn individual research tools.</b></li><li><i>07</i><b>Reorient when switching between experiences.</b></li>
+          </ol>
+        </div>
+        <p class="se-life__sum">
+          <span data-for="was"><b>The first hands-on moment comes after the commitment.</b> People evaluate a research product mostly by reading and watching.</span>
+          <span data-for="new"><b>The first hands-on moment moves ahead of the commitment.</b> What people learn in the preview carries into the dashboard.</span>
+        </p>
+        <p class="ci-note">Conceptual journeys. Effort levels are my reading of each step, not measured data. The proposed journey was never tested or launched.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       04 — THE STRATEGY · architecture, principle, hypothesis
+       ========================================================== -->
+  <section class="ar-sec" id="strategy" aria-labelledby="strategy-h" data-rail="The strategy">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>04</i> Product strategy</p>
+      <h2 class="ar-h2 reveal" id="strategy-h">From a collection of services to one connected ecosystem.</h2>
+      <p class="ar-deck reveal">
+        Sector Edge began as one of the services inside True Market Insiders. The proposal was to
+        <b>rebrand the whole company as Sector Edge</b> and bring every offering under one identity.
+        A shared look was the starting point, but the experience also had to <b>work</b> consistently,
+        which meant designing the relationships between products, not just the screens.
+      </p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="se-arch reveal" id="seArch" data-se-state="arch" data-state="before">
+        <div class="se-arch__bar">
+          <div class="se-seg" data-se-seg="arch" role="group" aria-label="Architecture">
+            <button type="button" data-v="before" aria-pressed="true">True Market Insiders</button>
+            <button type="button" data-v="after" aria-pressed="false">Sector Edge</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="se-arch__stage">
+          <div class="se-arch__brand">
+            <span class="se-arch__tmi"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span></span>
+            <svg class="se-arch__se se-logo" viewBox="0 0 168 32" role="img" aria-label="Sector Edge"><use href="#se-logo"/></svg>
+            <span class="se-arch__k" data-for="before">14 services, each with its own name and identity</span>
+            <span class="se-arch__k" data-for="after">Specialized tools on one shared foundation</span>
+          </div>
+          <ul class="se-arch__tiles" aria-label="Services">
+            <li class="se-arch__tile" style="--i:0;--r:-3deg;--dx:6px"><i class="tmo-ic tmo-ic--1" aria-hidden="true"></i><span>Sector Edge</span></li>
+            <li class="se-arch__tile" style="--i:1;--r:2deg;--dx:-4px"><i class="tmo-ic tmo-ic--2" aria-hidden="true"></i><span>Shadow Spike Scanner</span></li>
+            <li class="se-arch__tile" style="--i:2;--r:-1.5deg;--dx:8px"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i><span>CheckPoint Trader</span></li>
+            <li class="se-arch__tile" style="--i:3;--r:3deg;--dx:-6px"><i class="tmo-ic tmo-ic--4" aria-hidden="true"></i><span>Dark Money Indicator</span></li>
+            <li class="se-arch__tile" style="--i:4;--r:-2deg;--dx:3px"><i class="tmo-ic tmo-ic--5" aria-hidden="true"></i><span>Deep Market Trader</span></li>
+            <li class="se-arch__tile" style="--i:5;--r:1deg;--dx:-8px"><i class="tmo-ic tmo-ic--6" aria-hidden="true"></i><span>Monthly Trend Trader</span></li>
+            <li class="se-arch__tile" style="--i:6;--r:-3.5deg;--dx:5px"><i class="tmo-ic tmo-ic--7" aria-hidden="true"></i><span>Options Soup</span></li>
+            <li class="se-arch__tile" style="--i:7;--r:2.5deg;--dx:-3px"><i class="tmo-ic tmo-ic--8" aria-hidden="true"></i><span>Passive Profit Sweep</span></li>
+            <li class="se-arch__tile" style="--i:8;--r:-1deg;--dx:7px"><i class="tmo-ic tmo-ic--9" aria-hidden="true"></i><span>Profit Skimmer</span></li>
+            <li class="se-arch__tile" style="--i:9;--r:3deg;--dx:-5px"><i class="tmo-ic tmo-ic--10" aria-hidden="true"></i><span>Sector Focus</span></li>
+            <li class="se-arch__tile" style="--i:10;--r:-2.5deg;--dx:4px"><i class="tmo-ic tmo-ic--11" aria-hidden="true"></i><span>Sector Prophets</span></li>
+            <li class="se-arch__tile" style="--i:11;--r:1.5deg;--dx:-7px"><i class="tmo-ic tmo-ic--12" aria-hidden="true"></i><span>Technical Analysis Millionaire</span></li>
+            <li class="se-arch__tile" style="--i:12;--r:-2deg;--dx:6px"><i class="tmo-ic tmo-ic--13" aria-hidden="true"></i><span>Millionaire Market Crash Course</span></li>
+            <li class="se-arch__tile" style="--i:13;--r:2deg;--dx:-2px"><i class="tmo-ic tmo-ic--14" aria-hidden="true"></i><span>True Sovereign Profits</span></li>
+          </ul>
+          <ol class="se-arch__base" aria-label="Shared foundation">
+            <li style="--i:0">Unified brand</li><li style="--i:1">Shared navigation</li><li style="--i:2">Consistent layouts</li><li style="--i:3">Reusable components</li><li style="--i:4">Common interaction patterns</li><li style="--i:5">Consistent financial data presentation</li>
+          </ol>
+        </div>
+      </div>
+      <p class="ci-note">Illustrative architecture. Service names come from the original navigation; icons are recreated for portfolio purposes. The proposed view shows how specialized tools could sit on one foundation; it doesn’t mean each of the 14 services was individually redesigned.</p>
+    </div>
+
+    <div class="ar-wide">
+      <p class="ars-feat reveal" data-cs-once><span>Learn it once.</span> <em>Use it everywhere.</em></p>
+    </div>
+    <div class="ar-read">
+      <p class="ar-deck reveal se-center">My design direction focused on making knowledge transferable across the ecosystem. Once a customer understood how the platform worked, that familiarity should follow them into every additional tool.</p>
+
+      <h3 class="ars-h3 reveal">Making the platform easier to return to.</h3>
+      <p class="ar-deck reveal">
+        Customer retention was a central business objective. My hypothesis: <b>reducing the effort to learn
+        and navigate the platform could help customers experience more of the value already available to them</b>,
+        and make exploring an additional tool feel more approachable.
+      </p>
+    </div>
+    <div class="ar-wide">
+      <p class="se-hyp-tag reveal"><span class="cs-tag cs-tag--goal">Design hypothesis · not measured</span></p>
+      <ol class="ew-journey se-hyp reveal" aria-label="Design hypothesis">
+        <li style="--s:0"><span class="ew-journey__i"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><b>Shared experience</b><small>One frame across tools</small></li>
+        <li style="--s:1"><span class="ew-journey__i"><svg aria-hidden="true"><use href="#i-repeat"/></svg></span><b>Reduced relearning</b><small>Patterns carry over</small></li>
+        <li style="--s:2"><span class="ew-journey__i"><svg aria-hidden="true"><use href="#i-compass"/></svg></span><b>Easier exploration</b><small>A new tool feels familiar</small></li>
+        <li style="--s:3" class="is-focus"><span class="ew-journey__i"><svg aria-hidden="true"><use href="#i-star"/></svg></span><b>More value experienced</b><small>Time goes to research</small></li>
+        <li style="--s:4" class="is-focus"><span class="ew-journey__i"><svg aria-hidden="true"><use href="#i-up"/></svg></span><b>Potential retention gain</b><small>The intended outcome</small></li>
+      </ol>
+      <p class="ci-note se-center">The product didn’t launch, so this relationship was never measured.</p>
+    </div>
+
+    <div class="ar-read">
+      <h3 class="ars-h3 reveal">Four experience principles.</h3>
+      <ol class="ars-princ">
+        <li class="reveal"><i>01</i><div><b>Familiarity.</b><span>Customers should recognize the experience wherever they go.</span></div></li>
+        <li class="reveal"><i>02</i><div><b>Predictability.</b><span>Similar actions should behave consistently across tools.</span></div></li>
+        <li class="reveal"><i>03</i><div><b>Clarity.</b><span>Complex financial information should have a clear hierarchy.</span></div></li>
+        <li class="reveal"><i>04</i><div><b>Flexibility.</b><span>Individual tools keep the specialized functionality that makes them valuable.</span></div></li>
+      </ol>
+    </div>
+
+    <div class="ar-wide">
+      <blockquote class="tmi-hmw se-hmw reveal">
+        <p>How might we make an entire ecosystem of financial tools feel like <em>one familiar product?</em></p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       05 — MY ROLE AND INFLUENCE
+       ========================================================== -->
+  <section class="ar-sec" id="role" aria-labelledby="role-h" data-rail="My role">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>05</i> My role and influence</p>
+      <h2 class="ar-h2 reveal" id="role-h">Balancing business vision with customer needs.</h2>
+      <p class="ar-deck reveal">
+        I owned the design initiative end to end, working directly with the CEO to translate the vision for
+        Sector Edge into a cohesive product experience. That meant understanding the business objectives,
+        <b>bringing customer feedback into product conversations</b>, setting the visual direction, and
+        challenging assumptions when a proposal added unnecessary complexity.
+      </p>
+      <div class="ars-role reveal">
+        <div>
+          <span class="ars-role__k">What I owned</span>
+          <p class="ars-role__tags"><i>Customer feedback synthesis</i><i>Experience direction</i><i>Information architecture</i><i>User flows</i><i>Interaction design</i><i>Brand identity</i><i>Visual design</i><i>Shared components</i><i>Prototyping</i></p>
+        </div>
+        <div>
+          <span class="ars-role__k ars-role__k--we">Worked directly with</span>
+          <p class="ars-role__tags ars-role__tags--we"><i>CEO · business vision and priorities</i></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ar-wide">
+      <div class="se-persp reveal" data-se-state="persp" data-state="biz">
+        <div class="se-seg" data-se-seg="persp" role="group" aria-label="Perspective">
+          <button type="button" data-v="biz" aria-pressed="true">Business perspective</button>
+          <button type="button" data-v="cust" aria-pressed="false">Customer perspective</button>
+          <button type="button" data-v="shared" aria-pressed="false">Shared direction</button>
+          <span class="se-seg__thumb" aria-hidden="true"></span>
+        </div>
+        <div class="se-persp__stage">
+          <div class="se-persp__c se-persp__c--biz">
+            <span>Business</span>
+            <ul><li>Product vision</li><li>Retention</li><li>Differentiation</li><li>Brand transformation</li></ul>
+          </div>
+          <div class="se-persp__c se-persp__c--cust">
+            <span>Customer</span>
+            <ul><li>Familiarity</li><li>Simplicity</li><li>Predictability</li><li>Ease of use</li></ul>
+          </div>
+          <div class="se-persp__mid" aria-live="polite">
+            <span>Shared direction</span>
+            <p>A cohesive product ecosystem that makes the platform’s value easier to experience.</p>
+          </div>
+        </div>
+        <p class="se-persp__note">
+          <span data-for="biz">What the business needed the transformation to achieve.</span>
+          <span data-for="cust">What customers needed from the experience to get value from it.</span>
+          <span data-for="shared">Where the two met: consistency served customers and the retention goal at the same time.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="ar-read">
+      <blockquote class="ci-pull reveal">Owning the experience also meant advocating for the people using it.</blockquote>
+
+      <div class="ars-trade reveal" id="tradeoff">
+        <span class="ars-trade__k">The design trade-off · Stakeholder influence</span>
+        <h3>Teach people the tools, or make the tools need less teaching?</h3>
+        <p><b>The plan:</b> make every customer watch onboarding videos.</p>
+        <p><b>My concern:</b> customers had told us they were relearning each tool. A video can explain the differences. It can’t remove them.</p>
+        <p><b>What I proposed to the CEO:</b> fix the navigation first, so what you learn in one tool works in the next. In the concept, learning is optional. There’s a short tour, and lessons sit beside the tool they explain.</p>
+        <p>The concept didn’t ship, so neither approach was tested.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       06 — THE WALKTHROUGH · interactive prototype, four stages
+       #seWk moves between this slot and the full-screen dialog, so
+       a visitor's progress is kept either way.
+       ========================================================== -->
+  <section class="ar-sec" id="walkthrough" aria-labelledby="walkthrough-h" data-rail="The prototype">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>06</i> The prototype</p>
+      <h2 class="ar-h2 reveal" id="walkthrough-h">Experience the value before committing.</h2>
+      <p class="ar-deck reveal">
+        I explored how the experience could help self-directed investors understand the product,
+        evaluate its usefulness, and continue into a familiar research environment.
+      </p>
+      <p class="se-cta-row reveal"><a class="se-cta" href="#walkthrough" data-se-open>Explore interactive prototype <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+
+    <div class="ci-wider">
+      <div class="se-wk__slot" id="seWkSlot">
+        <div class="se-wk" id="seWk" data-mode="try">
+          <div class="se-wk__dh">
+            <p><b>Sector Edge</b> Recreated portfolio concept. Never launched or tested with customers.</p>
+            <button type="button" class="se-replay" id="seWkClose"><svg aria-hidden="true"><use href="#i-back"/></svg>Back to case study</button>
+          </div>
+          <div class="se-seg se-wk__stages" data-se-seg="wstage" role="group" aria-label="Journey stage">
+            <button type="button" data-v="discover" aria-pressed="true"><i>01</i><b>Discover</b><span>Understand what the platform offers.</span></button>
+            <button type="button" data-v="explore" aria-pressed="false"><i>02</i><b>Explore</b><span>Experience the research tools firsthand.</span></button>
+            <button type="button" data-v="save" aria-pressed="false"><i>03</i><b>Save</b><span>Create an account around a meaningful action.</span></button>
+            <button type="button" data-v="return" aria-pressed="false"><i>04</i><b>Return</b><span>Continue into a familiar, connected experience.</span></button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+          <div class="se-wk__tools">
+            <div class="se-seg se-seg--sm" data-se-seg="wmode" role="group" aria-label="Walkthrough view">
+              <button type="button" data-v="try" aria-pressed="true">Try the experience</button>
+              <button type="button" data-v="why" aria-pressed="false">Explore my decisions</button>
+              <span class="se-seg__thumb" aria-hidden="true"></span>
+            </div>
+            <span class="se-wk__acts">
+              <button type="button" class="se-replay" id="seWkRestart"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Restart</button>
+              <button type="button" class="se-replay" id="seWkFull" data-se-open><svg aria-hidden="true"><use href="#i-expand"/></svg>Full screen</button>
+            </span>
+          </div>
+          <div class="se-wk__main">
+            <div class="se-wk__frame">
+              <div class="se-wk__chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><code id="seWkUrl">sector-edge / home</code><em>Portfolio concept</em></div>
+              <div class="se-wk__screen" id="seWkScreen" role="region" aria-label="Sector Edge interactive prototype, sample data"><noscript><p class="se-wk__no">The interactive prototype needs JavaScript. The rest of the case study reads without it.</p></noscript></div>
+            </div>
+            <div class="se-wk__notes" id="seWkNotes" hidden></div>
+          </div>
+          <div class="se-wk__nav">
+            <button type="button" class="se-replay" id="seWkPrev"><svg aria-hidden="true"><use href="#i-back"/></svg><span>Back</span></button>
+            <p id="seWkHint" aria-live="polite"></p>
+            <button type="button" class="se-replay se-wk__next" id="seWkNext"><span>Next</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="ci-note">Recreated portfolio concept with illustrative data. The product was never launched, and this flow hasn’t been tested with customers. Free access, membership options, and tool names are proposals. The demo doesn’t save or send anything you type.</p>
+    </div>
+    <dialog class="se-wkd" id="seWkDlg" aria-label="Sector Edge interactive prototype"></dialog>
+  </section>
+
+  <!-- ==========================================================
+       07 — THE EXPERIENCE · product switcher + four decisions
+       ========================================================== -->
+  <section class="ar-sec" id="experience" aria-labelledby="experience-h" data-rail="The experience">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>07</i> The experience</p>
+      <h2 class="ar-h2 reveal" id="experience-h">Different tools. The same way of working.</h2>
+      <p class="ar-deck reveal">
+        The preview introduces the pattern, and the platform repeats it. Switch between Sector Edge tools. The content changes; the navigation, layout, and controls
+        stay where customers expect them. Turn on <b>See the design thinking</b> to reveal what stays shared.
+      </p>
+    </div>
+
+    <div class="ci-wider">
+      <div class="tmi-x reveal" id="tmiX" data-se-state="shared" data-state="product">
+        <div class="tmi-tabs" role="tablist" aria-label="Platform screens">
+          <button class="tmi-tab" role="tab" id="x-tab-0" aria-controls="x-panel-0" aria-selected="true" tabindex="0" type="button" data-screen="dash">Dashboard</button>
+          <button class="tmi-tab" role="tab" id="x-tab-1" aria-controls="x-panel-1" aria-selected="false" tabindex="-1" type="button" data-screen="stock">Stock analysis</button>
+          <button class="tmi-tab" role="tab" id="x-tab-2" aria-controls="x-panel-2" aria-selected="false" tabindex="-1" type="button" data-screen="sector">Sector analysis</button>
+          <button class="tmi-tab" role="tab" id="x-tab-3" aria-controls="x-panel-3" aria-selected="false" tabindex="-1" type="button" data-screen="learn">Learning</button>
+          <button class="tmi-tab" role="tab" id="x-tab-4" aria-controls="x-panel-4" aria-selected="false" tabindex="-1" type="button" data-screen="compare">Compare</button>
+        </div>
+
+        <div class="se-x__bar">
+          <div class="se-seg se-seg--sm" data-se-seg="shared" role="group" aria-label="Explorer view">
+            <button type="button" data-v="product" aria-pressed="true">Explore the product</button>
+            <button type="button" data-v="shared" aria-pressed="false">See the design thinking</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+          <button class="se-replay" type="button" id="seFull"><svg aria-hidden="true"><use href="#i-expand"/></svg>Full screen</button>
+        </div>
+        <div class="se-x__legend" aria-live="polite">
+          <p class="se-x__keys"><span class="se-x__key"><i></i>Shared foundation: the same in every tool</span><span class="se-x__key se-x__key--spec"><i></i>Specialized content: unique to each tool</span></p>
+          <ol class="se-x__think">
+            <li><b>Navigation stays put.</b> Answers <em>“Where am I?”</em> (Disconnection) <a href="#d1">Decision 01</a></li>
+            <li><b>Controls look and act the same.</b> Answers <em>“How does this one work?”</em> (Relearning) <a href="#d2">Decision 02</a></li>
+            <li><b>Every page opens the same way.</b> Answers <em>“What am I looking at?”</em> (Complexity) <a href="#d3">Decision 03</a></li>
+            <li><b>One mark, one accent.</b> Answers <em>“Is this the same product?”</em> (Disconnection) <a href="#d4">Decision 04</a></li>
+          </ol>
+        </div>
+
+        <div class="tmi-x__scroll">
+          <div class="ci-mac ci-mac--lg" aria-hidden="true">
+            <div class="ci-mac__screen">
+              <div class="tma">
+                <div class="tma__in tma-shell">
+                  <aside class="tma-side">
+                    <svg class="tma-logo se-logo" viewBox="0 0 168 32"><use href="#se-logo"/></svg>
+                    <span class="tma-nav is-active" data-screen="dash"><svg><use href="#i-dash"/></svg>Dashboard</span>
+                    <span class="tma-nav" data-screen="stock"><svg><use href="#i-chart"/></svg>Stock analysis</span>
+                    <span class="tma-nav" data-screen="sector"><svg><use href="#i-layers"/></svg>Sectors</span>
+                    <span class="tma-nav" data-screen="compare"><svg><use href="#i-columns"/></svg>Compare</span>
+                    <span class="tma-nav" data-screen="learn"><svg><use href="#i-book"/></svg>Learn</span>
+                    <span class="tma-side__k">Your research</span>
+                    <span class="tma-nav"><svg><use href="#i-star"/></svg>Watchlist</span>
+                    <span class="tma-nav"><svg><use href="#i-bell"/></svg>Alerts</span>
+                    <span class="tma-side__foot"><b>New here?</b>Take the 5-minute tour of the research tools.</span>
+                  </aside>
+                  <div class="tma-main">
+                    <div class="tma-top">
+                      <span class="tma-search"><svg><use href="#i-search"/></svg>Search a stock, sector or concept<kbd>/</kbd></span>
+                      <span class="tma-top__r"><svg><use href="#i-bell"/></svg><span class="tma-ava">AL</span></span>
+                    </div>
+                    <div class="tma-body">
+
+                      <!-- Dashboard -->
+                      <div class="tma-screen is-active" data-screen="dash">
+                        <div class="tma-hd">
+                          <div><h4>Market snapshot</h4><p>Here’s what changed since your last visit.</p></div>
+                          <div class="tma-hd__r"><span class="tma-note">Illustrative data</span></div>
+                        </div>
+                        <div class="tma-dash">
+                          <div class="tma-card tma-str">
+                            <span class="tma-k"><svg><use href="#i-gauge"/></svg>Market strength <span class="tma-q">?</span></span>
+                            <svg class="tma-gauge" viewBox="0 0 100 56"><path class="tma-gauge__track" d="M10 50 A40 40 0 0 1 90 50"/><path class="tma-gauge__val" d="M10 50 A40 40 0 0 1 90 50" pathLength="100" stroke-dasharray="64 100"/><line class="tma-gauge__ndl" x1="50" y1="50" x2="62.8" y2="22.9"/><circle class="tma-gauge__needle" cx="50" cy="50" r="4.5"/></svg>
+                            <div class="tma-str__v"><span class="tma-big">64</span><span class="tma-chip tma-chip--up">Moderately bullish</span></div>
+                            <p class="tma-p">More stocks are rising than falling, and the gap is widening.</p>
+                            <span class="tma-link">What drives this score →</span>
+                          </div>
+                          <div class="tma-card tma-breadth">
+                            <span class="tma-k"><svg><use href="#i-chart"/></svg>Market breadth <em>8 weeks</em></span>
+                            <div class="tma-breadth__v"><span class="tma-big">58%</span><small class="tma-up">▲ 6 pts this week</small></div>
+                            <p class="tma-p">of stocks are trading above their 50-day average.</p>
+                            <svg class="tma-chart" viewBox="0 0 300 90" preserveAspectRatio="none"><path class="tma-grid" d="M0 30H300M0 60H300"/><path class="tma-area" d="M0.0 64.5 C4.2 63.2 16.7 56.1 25.0 56.7 C33.3 57.4 41.7 69.1 50.0 68.4 C58.3 67.8 66.7 56.7 75.0 52.8 C83.3 48.9 91.7 45.6 100.0 45.0 C108.3 44.4 116.7 46.9 125.0 48.9 C133.3 50.9 141.7 58.0 150.0 56.7 C158.3 55.4 166.7 45.0 175.0 41.1 C183.3 37.2 191.7 33.9 200.0 33.3 C208.3 32.6 216.7 37.9 225.0 37.2 C233.3 36.6 241.7 30.1 250.0 29.4 C258.3 28.8 266.7 34.6 275.0 33.3 C283.3 32.0 295.8 23.5 300.0 21.6 L300 90 L0 90 Z"/><path class="tma-line" d="M0.0 64.5 C4.2 63.2 16.7 56.1 25.0 56.7 C33.3 57.4 41.7 69.1 50.0 68.4 C58.3 67.8 66.7 56.7 75.0 52.8 C83.3 48.9 91.7 45.6 100.0 45.0 C108.3 44.4 116.7 46.9 125.0 48.9 C133.3 50.9 141.7 58.0 150.0 56.7 C158.3 55.4 166.7 45.0 175.0 41.1 C183.3 37.2 191.7 33.9 200.0 33.3 C208.3 32.6 216.7 37.9 225.0 37.2 C233.3 36.6 241.7 30.1 250.0 29.4 C258.3 28.8 266.7 34.6 275.0 33.3 C283.3 32.0 295.8 23.5 300.0 21.6"/></svg>
+                          </div>
+                          <div class="tma-card tma-sec">
+                            <span class="tma-k"><svg><use href="#i-layers"/></svg>Sector leaders <em>1 week</em></span>
+                            <div class="tma-sec__row"><span>Technology</span><span class="tma-div"><i class="up" style="--v:42"></i></span><b class="tma-up">+2.4%</b></div>
+                            <div class="tma-sec__row"><span>Industrials</span><span class="tma-div"><i class="up" style="--v:28"></i></span><b class="tma-up">+1.6%</b></div>
+                            <div class="tma-sec__row"><span>Health care</span><span class="tma-div"><i class="up" style="--v:12"></i></span><b class="tma-up">+0.7%</b></div>
+                            <div class="tma-sec__row"><span>Financials</span><span class="tma-div"><i class="up" style="--v:5"></i></span><b class="tma-up">+0.3%</b></div>
+                            <div class="tma-sec__row"><span>Energy</span><span class="tma-div"><i class="dn" style="--v:19"></i></span><b class="tma-dn">−1.1%</b></div>
+                            <div class="tma-sec__row"><span>Utilities</span><span class="tma-div"><i class="dn" style="--v:32"></i></span><b class="tma-dn">−1.8%</b></div>
+                            <span class="tma-link" style="margin-top:auto">Open sector breadth →</span>
+                          </div>
+                          <div class="tma-card tma-watch">
+                            <span class="tma-k"><svg><use href="#i-star"/></svg>Your watchlist <em>Manage</em></span>
+                            <div class="tma-wl">
+                              <div class="tma-wl__row"><span class="tma-tk"><b>HLXR</b><span>Helixr Robotics</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--up" d="M0.0 23.0 C0.9 22.2 3.6 19.6 5.3 18.2 C7.1 16.7 8.9 14.6 10.7 14.2 C12.4 13.7 14.2 15.4 16.0 15.4 C17.8 15.4 19.6 14.5 21.3 14.2 C23.1 13.8 24.9 14.0 26.7 13.4 C28.4 12.8 30.2 11.7 32.0 10.6 C33.8 9.4 35.6 6.5 37.3 6.3 C39.1 6.1 40.9 8.1 42.7 9.2 C44.4 10.3 46.2 12.9 48.0 12.7 C49.8 12.6 51.6 8.9 53.3 8.0 C55.1 7.1 56.9 8.2 58.7 7.4 C60.4 6.7 62.2 3.5 64.0 3.5 C65.8 3.4 67.6 6.8 69.3 7.3 C71.1 7.8 72.9 7.3 74.7 6.6 C76.4 5.8 79.1 3.6 80.0 3.0"/></svg><b class="tma-up">+1.87%</b><span class="tma-chip tma-chip--up">Strengthening</span></div>
+                              <div class="tma-wl__row"><span class="tma-tk"><b>VLTN</b><span>Voltane Software</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--up" d="M0.0 21.6 C0.9 20.7 3.6 16.8 5.3 16.5 C7.1 16.2 8.9 18.8 10.7 19.9 C12.4 21.0 14.2 23.2 16.0 23.0 C17.8 22.8 19.6 20.1 21.3 19.0 C23.1 17.8 24.9 16.8 26.7 15.9 C28.4 14.9 30.2 13.7 32.0 13.4 C33.8 13.2 35.6 14.6 37.3 14.4 C39.1 14.3 40.9 13.2 42.7 12.6 C44.4 11.9 46.2 11.3 48.0 10.7 C49.8 10.1 51.6 9.0 53.3 9.1 C55.1 9.2 56.9 11.1 58.7 11.5 C60.4 11.9 62.2 11.3 64.0 11.3 C65.8 11.3 67.6 12.0 69.3 11.5 C71.1 11.1 72.9 10.0 74.7 8.6 C76.4 7.1 79.1 3.9 80.0 3.0"/></svg><b class="tma-up">+0.92%</b><span class="tma-chip tma-chip--up">Leading sector</span></div>
+                              <div class="tma-wl__row"><span class="tma-tk"><b>NMBH</b><span>Numbra Health</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--dn" d="M0.0 3.0 C0.9 3.1 3.6 3.1 5.3 3.6 C7.1 4.1 8.9 5.6 10.7 6.0 C12.4 6.4 14.2 6.1 16.0 6.0 C17.8 5.9 19.6 4.8 21.3 5.7 C23.1 6.6 24.9 9.4 26.7 11.4 C28.4 13.4 30.2 17.1 32.0 17.7 C33.8 18.3 35.6 15.0 37.3 15.1 C39.1 15.3 40.9 17.5 42.7 18.8 C44.4 20.0 46.2 22.7 48.0 22.7 C49.8 22.6 51.6 18.9 53.3 18.4 C55.1 18.0 56.9 20.0 58.7 19.8 C60.4 19.6 62.2 17.5 64.0 17.3 C65.8 17.1 67.6 18.5 69.3 18.6 C71.1 18.8 72.9 17.5 74.7 18.2 C76.4 18.9 79.1 22.2 80.0 23.0"/></svg><b class="tma-dn">−1.24%</b><span class="tma-chip tma-chip--dn">Weakening</span></div>
+                              <div class="tma-wl__row"><span class="tma-tk"><b>KDRA</b><span>Kedra Energy</span></span><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line" d="M0.0 3.0 C0.9 3.8 3.6 6.9 5.3 7.9 C7.1 8.9 8.9 8.1 10.7 8.9 C12.4 9.8 14.2 11.6 16.0 13.2 C17.8 14.8 19.6 17.5 21.3 18.6 C23.1 19.6 24.9 20.3 26.7 19.5 C28.4 18.7 30.2 15.4 32.0 13.7 C33.8 12.0 35.6 10.7 37.3 9.4 C39.1 8.0 40.9 5.6 42.7 5.6 C44.4 5.5 46.2 8.5 48.0 8.9 C49.8 9.3 51.6 7.8 53.3 8.1 C55.1 8.4 56.9 9.6 58.7 10.7 C60.4 11.8 62.2 13.2 64.0 14.7 C65.8 16.2 67.6 18.2 69.3 19.6 C71.1 20.9 72.9 23.4 74.7 23.0 C76.4 22.6 79.1 18.0 80.0 17.0"/></svg><b>+0.11%</b><span class="tma-chip tma-chip--mute">Neutral</span></div>
+                            </div>
+                          </div>
+                          <div class="tma-side-col">
+                            <div class="tma-card">
+                              <span class="tma-k"><svg><use href="#i-compass"/></svg>Research tools</span>
+                              <div class="tma-tools">
+                                <span class="tma-tool"><svg><use href="#i-chart"/></svg>Stock analysis</span>
+                                <span class="tma-tool"><svg><use href="#i-layers"/></svg>Sector breadth</span>
+                                <span class="tma-tool"><svg><use href="#i-gauge"/></svg>Bullish % Index</span>
+                                <span class="tma-tool"><svg><use href="#i-columns"/></svg>Compare</span>
+                              </div>
+                            </div>
+                            <div class="tma-card tma-learn">
+                              <span class="tma-k"><svg><use href="#i-cap"/></svg>Continue learning</span>
+                              <b>What market breadth tells you</b>
+                              <span class="tma-p">Lesson 2 of 5 · 4 min left</span>
+                              <span class="tma-prog" style="--p:40%"><i></i></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Stock analysis -->
+                      <div class="tma-screen" data-screen="stock">
+                        <div class="tma-stk-hd">
+                          <span class="tma-logochip">HX</span>
+                          <div><h4>HLXR<span>Helixr Robotics</span></h4><p>Industrials · Robotics &amp; automation</p></div>
+                          <div class="tma-price"><b>$142.18</b><span class="tma-up">+2.61 (1.87%) today</span></div>
+                          <div class="tma-hd__r"><span class="tma-note">Illustrative data</span><span class="tma-btn"><svg><use href="#i-star"/></svg>Watchlist</span><span class="tma-btn"><svg><use href="#i-columns"/></svg>Compare</span><span class="tma-btn tma-btn--pri"><svg><use href="#i-bell"/></svg>Set alert</span></div>
+                        </div>
+                        <div class="tma-stk">
+                          <div class="tma-card tma-pc">
+                            <div class="tma-pc__top"><span class="tma-seg"><span>1M</span><span class="is-on">3M</span><span>6M</span><span>1Y</span></span><span class="tma-legend"><span><i></i>Price</span><span><i class="ma"></i>50-day average</span></span></div>
+                            <svg class="tma-chart" viewBox="0 0 560 200" preserveAspectRatio="none"><path class="tma-grid" d="M0 50H560M0 100H560M0 150H560"/><path class="tma-area" d="M0.0 169.0 C3.2 166.0 12.9 154.7 19.3 151.5 C25.7 148.3 32.2 149.9 38.6 149.7 C45.1 149.6 51.5 149.8 57.9 150.6 C64.4 151.3 70.8 157.0 77.2 154.2 C83.7 151.5 90.1 138.2 96.6 134.1 C103.0 130.0 109.4 129.7 115.9 129.6 C122.3 129.6 128.7 133.8 135.2 133.8 C141.6 133.9 148.0 130.0 154.5 129.9 C160.9 129.7 167.4 132.2 173.8 133.1 C180.2 134.1 186.7 137.4 193.1 135.3 C199.5 133.2 206.0 124.8 212.4 120.6 C218.9 116.3 225.3 110.1 231.7 110.0 C238.2 110.0 244.6 125.4 251.0 120.0 C257.5 114.6 263.9 82.9 270.3 77.7 C276.8 72.5 283.2 87.8 289.7 88.9 C296.1 90.0 302.5 84.9 309.0 84.2 C315.4 83.5 321.8 87.1 328.3 84.8 C334.7 82.5 341.1 70.2 347.6 70.5 C354.0 70.8 360.5 85.3 366.9 86.5 C373.3 87.7 379.8 78.8 386.2 77.8 C392.6 76.7 399.1 80.1 405.5 80.2 C412.0 80.2 418.4 80.7 424.8 78.1 C431.3 75.6 437.7 68.7 444.1 64.9 C450.6 61.0 457.0 55.8 463.4 55.1 C469.9 54.4 476.3 64.6 482.8 60.8 C489.2 57.0 495.6 35.1 502.1 32.3 C508.5 29.4 514.9 41.6 521.4 43.6 C527.8 45.6 534.3 47.0 540.7 44.5 C547.1 42.0 556.8 31.2 560.0 28.6 L560 200 L0 200 Z"/><path class="tma-ma" d="M0.0 169.0 C3.2 167.5 12.9 162.3 19.3 160.2 C25.7 158.2 32.2 157.6 38.6 156.7 C45.1 155.9 51.5 155.5 57.9 155.2 C64.4 154.9 70.8 155.6 77.2 155.0 C83.7 154.4 90.1 152.6 96.6 151.5 C103.0 150.4 109.4 149.2 115.9 148.4 C122.3 147.6 128.7 147.7 135.2 146.6 C141.6 145.4 148.0 142.9 154.5 141.7 C160.9 140.5 167.4 140.1 173.8 139.4 C180.2 138.7 186.7 138.5 193.1 137.6 C199.5 136.7 206.0 135.4 212.4 133.8 C218.9 132.3 225.3 129.5 231.7 128.3 C238.2 127.1 244.6 127.9 251.0 126.6 C257.5 125.2 263.9 122.1 270.3 120.1 C276.8 118.0 283.2 116.3 289.7 114.4 C296.1 112.6 302.5 110.7 309.0 108.7 C315.4 106.8 321.8 105.1 328.3 102.7 C334.7 100.3 341.1 96.7 347.6 94.6 C354.0 92.5 360.5 91.7 366.9 90.3 C373.3 88.9 379.8 87.8 386.2 86.3 C392.6 84.8 399.1 82.1 405.5 81.3 C412.0 80.5 418.4 81.9 424.8 81.4 C431.3 80.9 437.7 79.5 444.1 78.4 C450.6 77.3 457.0 75.8 463.4 74.7 C469.9 73.6 476.3 73.0 482.8 71.7 C489.2 70.4 495.6 68.6 502.1 67.0 C508.5 65.3 514.9 63.2 521.4 61.6 C527.8 60.0 534.3 59.2 540.7 57.4 C547.1 55.7 556.8 52.1 560.0 51.0"/><path class="tma-line" d="M0.0 169.0 C3.2 166.0 12.9 154.7 19.3 151.5 C25.7 148.3 32.2 149.9 38.6 149.7 C45.1 149.6 51.5 149.8 57.9 150.6 C64.4 151.3 70.8 157.0 77.2 154.2 C83.7 151.5 90.1 138.2 96.6 134.1 C103.0 130.0 109.4 129.7 115.9 129.6 C122.3 129.6 128.7 133.8 135.2 133.8 C141.6 133.9 148.0 130.0 154.5 129.9 C160.9 129.7 167.4 132.2 173.8 133.1 C180.2 134.1 186.7 137.4 193.1 135.3 C199.5 133.2 206.0 124.8 212.4 120.6 C218.9 116.3 225.3 110.1 231.7 110.0 C238.2 110.0 244.6 125.4 251.0 120.0 C257.5 114.6 263.9 82.9 270.3 77.7 C276.8 72.5 283.2 87.8 289.7 88.9 C296.1 90.0 302.5 84.9 309.0 84.2 C315.4 83.5 321.8 87.1 328.3 84.8 C334.7 82.5 341.1 70.2 347.6 70.5 C354.0 70.8 360.5 85.3 366.9 86.5 C373.3 87.7 379.8 78.8 386.2 77.8 C392.6 76.7 399.1 80.1 405.5 80.2 C412.0 80.2 418.4 80.7 424.8 78.1 C431.3 75.6 437.7 68.7 444.1 64.9 C450.6 61.0 457.0 55.8 463.4 55.1 C469.9 54.4 476.3 64.6 482.8 60.8 C489.2 57.0 495.6 35.1 502.1 32.3 C508.5 29.4 514.9 41.6 521.4 43.6 C527.8 45.6 534.3 47.0 540.7 44.5 C547.1 42.0 556.8 31.2 560.0 28.6"/></svg>
+                            <div class="tma-stats">
+                              <div>52-week range<b>$104 – $147</b><span class="tma-range" style="--x:88%"><i></i></span></div>
+                              <div>Volume vs 30-day average<b>1.3×</b></div>
+                              <div>Next earnings<b>In 9 days</b></div>
+                            </div>
+                          </div>
+                          <div class="tma-card tma-sig">
+                            <div class="tma-sig__top"><span class="tma-k">Signal summary</span><span class="tma-chip tma-chip--up" style="margin-left:auto">Strengthening</span></div>
+                            <div class="tma-sig__top"><span class="tma-big">3 of 4</span><span class="tma-p">signals point the same way</span></div>
+                            <div class="tma-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                            <div class="tma-sig__list">
+                              <div class="tma-sig__row"><span class="tma-dot tma-dot--up"><svg><use href="#i-tick"/></svg></span><div><small>Trend</small><b>Above its 50-day average</b></div><span class="tma-q">?</span></div>
+                              <div class="tma-sig__row"><span class="tma-dot tma-dot--mid"><svg><use href="#i-minus"/></svg></span><div><small>Momentum</small><b>RSI 58 · Neutral</b></div><span class="tma-q">?</span></div>
+                              <div class="tma-sig__row"><span class="tma-dot tma-dot--up"><svg><use href="#i-up"/></svg></span><div><small>Relative strength</small><b>Outperforming its sector</b></div><span class="tma-q">?</span></div>
+                              <div class="tma-sig__row"><span class="tma-dot tma-dot--amb"><svg><use href="#i-alert"/></svg></span><div><small>Research risk</small><b>Earnings report in 9 days</b></div><span class="tma-q">?</span></div>
+                            </div>
+                            <div class="tma-card tma-learn" style="margin-top:auto;flex:none"><span class="tma-k"><svg><use href="#i-cap"/></svg>New to RSI?</span><b>RSI without the jargon</b><span class="tma-p">3-minute explainer, tied to this stock →</span></div>
+                          </div>
+                        </div>
+                        <div class="tma-next"><span>Research next</span><span class="tma-chip"><svg><use href="#i-columns"/></svg>Compare with sector peers</span><span class="tma-chip"><svg><use href="#i-layers"/></svg>View Industrials breadth</span><span class="tma-chip"><svg><use href="#i-cap"/></svg>Learn: Earnings and volatility</span></div>
+                      </div>
+
+                      <!-- Sector analysis -->
+                      <div class="tma-screen" data-screen="sector">
+                        <div class="tma-hd">
+                          <div><h4>Sectors</h4><p>Where the market’s strength is, and how broad it is.</p></div>
+                          <div class="tma-hd__r"><span class="tma-note">Illustrative data</span><span class="tma-seg"><span>Breadth</span><span class="is-on">Bullish % Index</span><span>Relative strength</span></span></div>
+                        </div>
+                        <div class="tma-secs">
+                          <div class="tma-card tma-tbl">
+                            <div class="tma-tbl__row tma-tbl__row--h"><span>Sector</span><span>% above 50-day avg</span><span>BPI</span><span>Status</span><span>4-wk RS</span></div>
+                            <div class="tma-tbl__row is-hl"><span>Technology</span><span class="tma-bar"><i style="--v:72"></i><b>72%</b></span><b>68</b><span class="tma-chip tma-chip--up">Bull confirmed</span><svg class="tma-arr tma-up"><use href="#i-up"/></svg></div>
+                            <div class="tma-tbl__row"><span>Industrials</span><span class="tma-bar"><i style="--v:64"></i><b>64%</b></span><b>61</b><span class="tma-chip tma-chip--up">Bull confirmed</span><svg class="tma-arr tma-up"><use href="#i-up"/></svg></div>
+                            <div class="tma-tbl__row"><span>Health care</span><span class="tma-bar"><i style="--v:55"></i><b>55%</b></span><b>52</b><span class="tma-chip">Bull alert</span><svg class="tma-arr tma-up"><use href="#i-up"/></svg></div>
+                            <div class="tma-tbl__row"><span>Financials</span><span class="tma-bar"><i style="--v:51"></i><b>51%</b></span><b>48</b><span class="tma-chip tma-chip--mute">Neutral</span><svg class="tma-arr" style="color:var(--p-ink3)"><use href="#i-minus"/></svg></div>
+                            <div class="tma-tbl__row"><span>Materials</span><span class="tma-bar"><i style="--v:49"></i><b>49%</b></span><b>46</b><span class="tma-chip tma-chip--mute">Neutral</span><svg class="tma-arr" style="color:var(--p-ink3)"><use href="#i-minus"/></svg></div>
+                            <div class="tma-tbl__row"><span>Consumer disc.</span><span class="tma-bar"><i style="--v:41"></i><b>41%</b></span><b>39</b><span class="tma-chip tma-chip--amb">Bear alert</span><svg class="tma-arr tma-dn"><use href="#i-down"/></svg></div>
+                            <div class="tma-tbl__row"><span>Energy</span><span class="tma-bar"><i style="--v:34"></i><b>34%</b></span><b>31</b><span class="tma-chip tma-chip--dn">Bear confirmed</span><svg class="tma-arr tma-dn"><use href="#i-down"/></svg></div>
+                            <div class="tma-tbl__row"><span>Utilities</span><span class="tma-bar"><i style="--v:27"></i><b>27%</b></span><b>26</b><span class="tma-chip">Oversold</span><svg class="tma-arr tma-dn"><use href="#i-down"/></svg></div>
+                          </div>
+                          <div class="tma-side-col">
+                            <div class="tma-card tma-bpi">
+                              <span class="tma-k"><svg><use href="#i-bulb"/></svg>Reading the BPI</span>
+                              <p class="tma-p">The share of a sector’s stocks on a point-and-figure buy signal. It shows how <b>broad</b> a move is, not how big.</p>
+                              <div class="tma-scale">
+                                <span class="tma-pin" style="--x:31%">Energy 31</span>
+                                <span class="tma-pin" style="--x:68%">Tech 68</span>
+                                <div class="tma-scale__bar"><i></i><i></i><i></i></div>
+                                <div class="tma-scale__lbl"><span>Oversold &lt;30</span><span>Neutral</span><span>Overbought &gt;70</span></div>
+                              </div>
+                              <span class="tma-link">Full guide: Using the BPI · 5 min →</span>
+                            </div>
+                            <div class="tma-card">
+                              <span class="tma-k"><svg><use href="#i-chart"/></svg>Market breadth today</span>
+                              <div class="tma-ad"><i></i><i></i></div>
+                              <div class="tma-ad-l"><span class="tma-up">Advancing 61%</span><span class="tma-dn">Declining 39%</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Learning -->
+                      <div class="tma-screen" data-screen="learn">
+                        <div class="tma-hd">
+                          <div><h4>Learn</h4><p>Short lessons, each tied to the tool it explains.</p></div>
+                        </div>
+                        <div class="tma-lrn">
+                          <div class="tma-lrn__l">
+                            <div class="tma-card tma-cont">
+                              <span class="tma-k"><svg><use href="#i-cap"/></svg>Continue your path · Reading the market</span>
+                              <b>Lesson 2 of 5: What market breadth tells you</b>
+                              <span class="tma-prog" style="--p:40%"><i></i></span>
+                              <span class="tma-btn">Resume</span>
+                            </div>
+                            <div class="tma-paths">
+                              <div class="tma-card tma-path"><svg><use href="#i-compass"/></svg><b>Foundations</b><span>6 lessons · 18 min</span><span class="tma-prog" style="--p:100%"><i></i></span></div>
+                              <div class="tma-card tma-path"><svg><use href="#i-chart"/></svg><b>Technical indicators</b><span>8 lessons · 30 min</span><span class="tma-prog" style="--p:25%"><i></i></span></div>
+                              <div class="tma-card tma-path"><svg><use href="#i-layers"/></svg><b>Sector rotation</b><span>5 lessons · 22 min</span><span class="tma-prog" style="--p:0%"><i></i></span></div>
+                            </div>
+                            <div class="tma-card">
+                              <span class="tma-k"><svg><use href="#i-file"/></svg>Articles for your research</span>
+                              <div class="tma-arts">
+                                <div class="tma-art"><span class="tma-art__th"><svg><use href="#i-chart"/></svg></span><div><b>Why breadth matters more than the index</b><span>4 min read</span></div><span class="tma-chip tma-chip--mute">Used in: Dashboard</span></div>
+                                <div class="tma-art"><span class="tma-art__th"><svg><use href="#i-gauge"/></svg></span><div><b>RSI without the jargon</b><span>3 min read</span></div><span class="tma-chip tma-chip--mute">Used in: Stock analysis</span></div>
+                                <div class="tma-art"><span class="tma-art__th"><svg><use href="#i-layers"/></svg></span><div><b>The Bullish Percent Index, step by step</b><span>5 min read</span></div><span class="tma-chip tma-chip--mute">Used in: Sectors</span></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="tma-card tma-ctx">
+                            <span class="tma-k"><svg><use href="#i-bulb"/></svg>Learning in context</span>
+                            <p class="tma-p">Concepts from the screen you just left: <b>HLXR · Stock analysis</b></p>
+                            <div class="tma-chips"><span class="tma-chip">RSI</span><span class="tma-chip">50-day average</span><span class="tma-chip">Relative strength</span><span class="tma-chip">Earnings risk</span></div>
+                            <div class="tma-gloss">
+                              <span class="tma-k">Glossary</span>
+                              <b>Relative strength</b>
+                              <p class="tma-p">How a stock is performing compared with its sector or the wider market. “Leading” means it’s outperforming.</p>
+                              <span class="tma-link">See it on HLXR →</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Compare -->
+                      <div class="tma-screen" data-screen="compare">
+                        <div class="tma-hd">
+                          <div><h4>Compare</h4><p>Line up the signals that matter, side by side.</p></div>
+                          <div class="tma-hd__r"><span class="tma-note">Illustrative data</span><span class="tma-btn"><svg><use href="#i-star"/></svg>Save as watchlist</span></div>
+                        </div>
+                        <div class="tma-card tma-cmp">
+                          <div class="tma-cmp__row tma-cmp__row--h"><span></span><span class="tma-tk"><b>HLXR</b><span>Helixr Robotics</span></span><span class="tma-tk"><b>ORBF</b><span>Orbfield Logistics</span></span><span class="tma-tk"><b>NMBH</b><span>Numbra Health</span></span><span class="tma-add">+ Add stock</span></div>
+                          <div class="tma-cmp__row"><span>Price trend · 3M</span><span class="tma-cmp__cell"><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--up" d="M0.0 23.0 C0.9 22.2 3.6 19.6 5.3 18.2 C7.1 16.7 8.9 14.6 10.7 14.2 C12.4 13.7 14.2 15.4 16.0 15.4 C17.8 15.4 19.6 14.5 21.3 14.2 C23.1 13.8 24.9 14.0 26.7 13.4 C28.4 12.8 30.2 11.7 32.0 10.6 C33.8 9.4 35.6 6.5 37.3 6.3 C39.1 6.1 40.9 8.1 42.7 9.2 C44.4 10.3 46.2 12.9 48.0 12.7 C49.8 12.6 51.6 8.9 53.3 8.0 C55.1 7.1 56.9 8.2 58.7 7.4 C60.4 6.7 62.2 3.5 64.0 3.5 C65.8 3.4 67.6 6.8 69.3 7.3 C71.1 7.8 72.9 7.3 74.7 6.6 C76.4 5.8 79.1 3.6 80.0 3.0"/></svg></span><span class="tma-cmp__cell"><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--up" d="M0.0 21.6 C0.9 20.7 3.6 16.8 5.3 16.5 C7.1 16.2 8.9 18.8 10.7 19.9 C12.4 21.0 14.2 23.2 16.0 23.0 C17.8 22.8 19.6 20.1 21.3 19.0 C23.1 17.8 24.9 16.8 26.7 15.9 C28.4 14.9 30.2 13.7 32.0 13.4 C33.8 13.2 35.6 14.6 37.3 14.4 C39.1 14.3 40.9 13.2 42.7 12.6 C44.4 11.9 46.2 11.3 48.0 10.7 C49.8 10.1 51.6 9.0 53.3 9.1 C55.1 9.2 56.9 11.1 58.7 11.5 C60.4 11.9 62.2 11.3 64.0 11.3 C65.8 11.3 67.6 12.0 69.3 11.5 C71.1 11.1 72.9 10.0 74.7 8.6 C76.4 7.1 79.1 3.9 80.0 3.0"/></svg></span><span class="tma-cmp__cell"><svg class="tma-chart" viewBox="0 0 80 26" preserveAspectRatio="none"><path class="tma-line tma-line--dn" d="M0.0 3.0 C0.9 3.1 3.6 3.1 5.3 3.6 C7.1 4.1 8.9 5.6 10.7 6.0 C12.4 6.4 14.2 6.1 16.0 6.0 C17.8 5.9 19.6 4.8 21.3 5.7 C23.1 6.6 24.9 9.4 26.7 11.4 C28.4 13.4 30.2 17.1 32.0 17.7 C33.8 18.3 35.6 15.0 37.3 15.1 C39.1 15.3 40.9 17.5 42.7 18.8 C44.4 20.0 46.2 22.7 48.0 22.7 C49.8 22.6 51.6 18.9 53.3 18.4 C55.1 18.0 56.9 20.0 58.7 19.8 C60.4 19.6 62.2 17.5 64.0 17.3 C65.8 17.1 67.6 18.5 69.3 18.6 C71.1 18.8 72.9 17.5 74.7 18.2 C76.4 18.9 79.1 22.2 80.0 23.0"/></svg></span></div>
+                          <div class="tma-cmp__row"><span>Signal summary <span class="tma-q">?</span></span><span class="tma-cmp__cell"><span class="tma-chip tma-chip--up">Strengthening</span></span><span class="tma-cmp__cell"><span class="tma-chip tma-chip--amb">Strong, stretched</span></span><span class="tma-cmp__cell"><span class="tma-chip tma-chip--dn">Weakening</span></span></div>
+                          <div class="tma-cmp__row"><span>Trend vs 50-day avg <span class="tma-q">?</span></span><span class="tma-cmp__cell is-best">Above</span><span class="tma-cmp__cell is-best">Above</span><span class="tma-cmp__cell">Below</span></div>
+                          <div class="tma-cmp__row"><span>Momentum (RSI) <span class="tma-q">?</span></span><span class="tma-cmp__cell is-best">58 · Neutral</span><span class="tma-cmp__cell">74 · Overbought</span><span class="tma-cmp__cell">41 · Neutral</span></div>
+                          <div class="tma-cmp__row"><span>Relative strength <span class="tma-q">?</span></span><span class="tma-cmp__cell is-best">Leading</span><span class="tma-cmp__cell">Leading</span><span class="tma-cmp__cell">Lagging</span></div>
+                          <div class="tma-cmp__row"><span>From 52-week high <span class="tma-q">?</span></span><span class="tma-cmp__cell">−3%</span><span class="tma-cmp__cell is-best">−1%</span><span class="tma-cmp__cell">−18%</span></div>
+                          <div class="tma-cmp__row"><span>Next earnings</span><span class="tma-cmp__cell" style="color:var(--p-amb)">In 9 days</span><span class="tma-cmp__cell">In 34 days</span><span class="tma-cmp__cell">In 21 days</span></div>
+                          <div class="tma-cmp__row"><span>Sector</span><span class="tma-cmp__cell">Industrials</span><span class="tma-cmp__cell">Industrials</span><span class="tma-cmp__cell">Health care</span></div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ci-mac__base"></div>
+          </div>
+        </div>
+        <p class="ci-cap tmi-x__hint" aria-hidden="true">Scroll sideways to see the full screen →</p>
+
+        <div class="ar-wide tmi-x__panels" style="padding-inline:0">
+          <div class="tmi-x__panel" id="x-panel-0" role="tabpanel" aria-labelledby="x-tab-0" tabindex="0">
+            <h3>Dashboard</h3>
+            <p>A central starting point: market snapshot, sector insights, tool shortcuts, and the investor’s own watchlist, so each visit starts with what changed.</p>
+            <dl class="tmi-x__notes">
+              <div><dt>Notice</dt><dd>A single market-strength score with a plain-language read, before any chart.</dd></div>
+              <div><dt>Means</dt><dd>Each module answers one question: how is the market, which sectors lead, what moved on my list.</dd></div>
+              <div><dt>Next</dt><dd>Every module links forward, into a stock, a sector, a tool, or a lesson.</dd></div>
+            </dl>
+          </div>
+          <div class="tmi-x__panel" id="x-panel-1" role="tabpanel" aria-labelledby="x-tab-1" tabindex="0" hidden>
+            <h3>Stock analysis</h3>
+            <p>A clearer way to understand a stock’s strength, weakness, technical indicators, and research risks, without decoding a wall of numbers.</p>
+            <dl class="tmi-x__notes">
+              <div><dt>Notice</dt><dd>The signal summary: an overall read, and how many signals agree.</dd></div>
+              <div><dt>Means</dt><dd>Each indicator shows its value and what it means in words. Risks such as an upcoming earnings report are flagged separately.</dd></div>
+              <div><dt>Next</dt><dd>Suggested next steps: compare with peers, check the sector, or learn the concept.</dd></div>
+            </dl>
+          </div>
+          <div class="tmi-x__panel" id="x-panel-2" role="tabpanel" aria-labelledby="x-tab-2" tabindex="0" hidden>
+            <h3>Sector analysis</h3>
+            <p>Sector breadth, the Bullish Percent Index, relative strength, and market breadth in one view, each translated into a status an investor can act on.</p>
+            <dl class="tmi-x__notes">
+              <div><dt>Notice</dt><dd>Breadth, BPI status, and relative strength side by side, with the leading sector highlighted.</dd></div>
+              <div><dt>Means</dt><dd>Status labels like “Bull confirmed” translate BPI readings, and the scale shows where each sector sits.</dd></div>
+              <div><dt>Next</dt><dd>Open a sector to see its strongest stocks, or read the BPI guide.</dd></div>
+            </dl>
+          </div>
+          <div class="tmi-x__panel" id="x-panel-3" role="tabpanel" aria-labelledby="x-tab-3" tabindex="0" hidden>
+            <h3>Learning platform</h3>
+            <p>An education hub of articles, guides, and short lessons, each tied to the analysis tool it explains.</p>
+            <dl class="tmi-x__notes">
+              <div><dt>Notice</dt><dd>The lesson in progress, front and center, with paths that show how far along you are.</dd></div>
+              <div><dt>Means</dt><dd>Articles are tagged with the tool they explain, so learning maps directly to the product.</dd></div>
+              <div><dt>Next</dt><dd>Concepts from the last screen are one tap away, and each explainer links back to it.</dd></div>
+            </dl>
+          </div>
+          <div class="tmi-x__panel" id="x-panel-4" role="tabpanel" aria-labelledby="x-tab-4" tabindex="0" hidden>
+            <h3>Stock comparison</h3>
+            <p>A research view that lines up the metrics that matter across several stocks, so investors can weigh opportunities without switching tabs.</p>
+            <dl class="tmi-x__notes">
+              <div><dt>Notice</dt><dd>Stocks in columns, with the strongest reading in each row highlighted.</dd></div>
+              <div><dt>Means</dt><dd>Plain-language labels stay next to every number, so a comparison doesn’t need a glossary.</dd></div>
+              <div><dt>Next</dt><dd>Add a stock, save the set as a watchlist, or set an alert.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <p class="ci-cap">Sector Edge concept screens, never shipped. <span>Reconstructed for this portfolio with fictional tickers and sample data.</span></p>
+    </div>
+
+
+    <div class="ci-wider ars-dec" id="d1">
+      <div class="ars-dec__head">
+        <span class="ars-dec__n">Decision 01 · Information architecture</span>
+        <h3>One consistent navigation model.</h3>
+      </div>
+      <figure class="se-dec__fig reveal">
+        <div class="ci-mac"><div class="ci-mac__screen se-clone se-focus" data-clone="dash" data-focus="nav" aria-hidden="true"></div><div class="ci-mac__base" aria-hidden="true"></div></div>
+        <figcaption class="ci-cap">The sidebar and top bar are identical in every tool. <span>Reconstructed concept screen, not a shipped product.</span></figcaption>
+      </figure>
+      <dl class="ars-dec__dl reveal">
+        <div><dt>Customer problem</dt><dd>Customers had to reorient themselves when changing tools.</dd></div>
+        <div class="is-key"><dt>Decision</dt><dd>A familiar navigation structure across the ecosystem: one sidebar, one search, the current location always marked.</dd></div>
+        <div><dt>Why it mattered</dt><dd>Customers should be able to apply their understanding of one tool when opening another.</dd></div>
+        <div><dt>Intended outcome</dt><dd>Less time spent finding the way; more confident movement between tools.</dd></div>
+      </dl>
+      <p class="ars-dec__bx reveal"><span>Behavioral reasoning</span><i>Spatial memory</i><i>Consistency</i><i>Transfer of learning</i></p>
+    </div>
+    <div class="ci-wider ars-dec" id="d2">
+      <div class="ars-dec__head">
+        <span class="ars-dec__n">Decision 02 · Interaction design</span>
+        <h3>A shared interaction language.</h3>
+      </div>
+      <figure class="se-dec__fig reveal">
+        <div class="ci-mac"><div class="ci-mac__screen se-clone se-focus" data-clone="stock" data-focus="inter" aria-hidden="true"></div><div class="ci-mac__base" aria-hidden="true"></div></div>
+        <figcaption class="ci-cap">Watchlist, Compare, Set alert, time ranges and explainers: one set of controls. <span>Reconstructed concept screen, not a shipped product.</span></figcaption>
+      </figure>
+      <dl class="ars-dec__dl reveal">
+        <div><dt>Customer problem</dt><dd>Similar actions could require different interactions across tools.</dd></div>
+        <div class="is-key"><dt>Decision</dt><dd>Reusable components and predictable patterns: the same buttons, segmented controls, status chips, and “?” explainers everywhere.</dd></div>
+        <div><dt>Why it mattered</dt><dd>Familiar controls reduce the amount of new information customers need to process.</dd></div>
+        <div><dt>Intended outcome</dt><dd>Customers reuse what they already know instead of learning each tool’s controls.</dd></div>
+      </dl>
+      <p class="ars-dec__bx reveal"><span>Behavioral reasoning</span><i>Recognition over recall</i><i>Cognitive load</i></p>
+    </div>
+    <div class="ci-wider ars-dec" id="d3">
+      <div class="ars-dec__head">
+        <span class="ars-dec__n">Decision 03 · Visual hierarchy and data visualization</span>
+        <h3>Making complex information easier to scan.</h3>
+      </div>
+      <figure class="se-dec__fig reveal">
+        <div class="ci-mac"><div class="ci-mac__screen se-clone se-focus" data-clone="sector" data-focus="hier" aria-hidden="true"></div><div class="ci-mac__base" aria-hidden="true"></div></div>
+        <figcaption class="ci-cap">Every reading pairs a value with a plain-language status in the same colors. <span>Reconstructed concept screen, not a shipped product.</span></figcaption>
+      </figure>
+      <dl class="ars-dec__dl reveal">
+        <div><dt>Customer problem</dt><dd>Financial research tools contain significant amounts of information.</dd></div>
+        <div class="is-key"><dt>Decision</dt><dd>Consistent typography, spacing, hierarchy, and data presentation: a headline reading first, plain-language status next, detail after.</dd></div>
+        <div><dt>Why it mattered</dt><dd>Customers should recognize the important information and how it relates to the supporting detail.</dd></div>
+        <div><dt>Intended outcome</dt><dd>Faster orientation on any screen, in any tool.</dd></div>
+      </dl>
+      <p class="ars-dec__bx reveal"><span>Behavioral reasoning</span><i>Visual hierarchy</i><i>Gestalt grouping</i></p>
+    </div>
+    <div class="ci-wider ars-dec" id="d4">
+      <div class="ars-dec__head">
+        <span class="ars-dec__n">Decision 04 · Visual identity</span>
+        <h3>One connected identity.</h3>
+      </div>
+      <figure class="se-dec__fig reveal">
+        <div class="ci-mac"><div class="ci-mac__screen se-clone se-focus" data-clone="learn" data-focus="identity" aria-hidden="true"></div><div class="ci-mac__base" aria-hidden="true"></div></div>
+        <figcaption class="ci-cap">One mark and accent, even in the learning area. <span>Reconstructed concept screen, not a shipped product.</span></figcaption>
+      </figure>
+      <dl class="ars-dec__dl reveal">
+        <div><dt>Customer problem</dt><dd>The tools felt like separate products from different companies.</dd></div>
+        <div class="is-key"><dt>Decision</dt><dd>Apply one Sector Edge identity across the ecosystem: one mark, one accent color, one icon family.</dd></div>
+        <div><dt>Why it mattered</dt><dd>Visual familiarity reinforces that each tool belongs to the larger platform.</dd></div>
+        <div><dt>Intended outcome</dt><dd>Customers recognize every tool as part of the same product.</dd></div>
+      </dl>
+      <p class="ars-dec__bx reveal"><span>Behavioral reasoning</span><i>Familiarity</i><i>Pattern recognition</i></p>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       08 — THE VISUAL IDENTITY
+       ========================================================== -->
+  <section class="ar-sec" id="identity" aria-labelledby="identity-h" data-rail="Visual identity">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>08</i> The visual identity</p>
+      <h2 class="ar-h2 reveal" id="identity-h">Making the entire ecosystem feel connected.</h2>
+      <p class="ar-deck reveal">
+        The new identity brought the research tools together under one recognizable brand. It needed to
+        communicate <b>precision, credibility, and clarity</b> while staying approachable to everyday
+        investors, and the product had to keep the same promise.
+      </p>
+      <p class="se-motto reveal"><span>Brand idea</span>The signal. Not the noise.</p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="se-fromto reveal">
+        <figure class="se-fromto__from" role="img" aria-label="True Market Insiders identity, recreated"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span><figcaption>Original identity · recreated</figcaption></figure>
+        <span class="se-fromto__arr" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <figure class="se-fromto__to"><svg class="se-logo" viewBox="0 0 168 32" role="img" aria-label="Sector Edge logo"><use href="#se-logo"/></svg><figcaption>Proposed · Sector Edge</figcaption></figure>
+      </div>
+
+      <!-- Logo anatomy: animated reveal + highlight each part -->
+      <div class="se-anat reveal" data-se-state="anat" data-state="all" data-cs-once>
+        <div class="se-anat__stage">
+          <svg class="se-anat__logo se-logo" viewBox="0 0 168 32" role="img" aria-label="Sector Edge logo, with the selected part highlighted"><g class="se-logo__word"><use class="se-a-sector" href="#seP-sector" fill="currentColor"/><use class="se-a-edge" href="#seP-edge" fill="#0290FC"/></g><g class="se-logo__mark"><use class="se-a-mark" href="#seP-mark" fill="currentColor"/></g></svg>
+          <button class="se-replay se-replay--stage" type="button" id="seLogoReplay"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Replay reveal</button>
+        </div>
+        <div class="se-anat__side">
+          <div class="se-seg se-seg--sm" data-se-seg="anat" role="group" aria-label="Logo anatomy">
+            <button type="button" data-v="all" aria-pressed="true">Full lockup</button>
+            <button type="button" data-v="word" aria-pressed="false">Wordmark</button>
+            <button type="button" data-v="edge" aria-pressed="false">Accent</button>
+            <button type="button" data-v="mark" aria-pressed="false">Symbol</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+          <div class="se-anat__notes" aria-live="polite">
+            <p data-for="all"><b>Full lockup.</b> Wordmark and symbol together for primary placements, like the product header, so every tool opens under the same name.</p>
+            <p data-for="word"><b>Wordmark.</b> Compact, squared letterforms that stay legible at the small sizes used in product navigation.</p>
+            <p data-for="edge"><b>Accent.</b> One color, used sparingly: only “EDGE” carries Edge Blue, which keeps the brand color recognizable instead of decorative.</p>
+            <p data-for="mark"><b>Symbol.</b> A self-contained circular mark that can stand alone where the wordmark won’t fit.</p>
+          </div>
+          <div class="se-anat__sizes" aria-label="Symbol at small sizes">
+            <svg style="width:40px;height:40px"><use href="#se-mark"/></svg>
+            <svg style="width:28px;height:28px"><use href="#se-mark"/></svg>
+            <svg style="width:18px;height:18px"><use href="#se-mark"/></svg>
+            <span>Symbol at 40, 28, and 18 px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Palette. REVIEW: confirm hex values against the latest brand guidelines. -->
+      <p class="ci-sub-k reveal">Color</p>
+      <div class="se-swatches reveal">
+        <button type="button" class="se-sw" style="--c:#0290FC" data-hex="#0290FC"><span class="se-sw__chip"></span><b>Edge Blue</b><code>#0290FC</code><small>Brand accent and signal</small><i class="se-sw__copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</i></button>
+        <button type="button" class="se-sw" style="--c:#2C2C31" data-hex="#2C2C31"><span class="se-sw__chip"></span><b>Graphite</b><code>#2C2C31</code><small>Wordmark and type on light</small><i class="se-sw__copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</i></button>
+        <button type="button" class="se-sw" style="--c:#10151C" data-hex="#10151C"><span class="se-sw__chip"></span><b>Night</b><code>#10151C</code><small>Dark surfaces</small><i class="se-sw__copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</i></button>
+        <button type="button" class="se-sw" style="--c:#EFF5FA" data-hex="#EFF5FA"><span class="se-sw__chip"></span><b>Cool Mist</b><code>#EFF5FA</code><small>Light surfaces</small><i class="se-sw__copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</i></button>
+      </div>
+      <p class="se-sr" role="status" id="seCopyStatus"></p>
+
+      <div class="se-brand2">
+        <!-- REVIEW: confirm the interface typeface. The concept screens use Inter. -->
+        <div class="se-type reveal">
+          <p class="ci-sub-k">Typography</p>
+          <div class="se-type__card">
+            <span class="se-type__aa" aria-hidden="true">Aa</span>
+            <div class="se-type__scale">
+              <span class="se-type__s1">Market snapshot</span>
+              <span class="se-type__s2">64 · Moderately bullish</span>
+              <span class="se-type__s3">More stocks are rising than falling.</span>
+              <span class="se-type__s4">Sector leaders · 1 week</span>
+            </div>
+            <p class="se-type__meta">Interface type in the concept screens: Inter, four steps from page title to label. One scale everywhere, so emphasis means the same thing in every tool.</p>
+          </div>
+        </div>
+
+        <div class="se-apply reveal" data-se-state="apply" data-state="light">
+          <div class="se-apply__top">
+            <p class="ci-sub-k">In product</p>
+            <div class="se-seg se-seg--sm" data-se-seg="apply" role="group" aria-label="Brand application theme">
+              <button type="button" data-v="light" aria-pressed="true">Light</button>
+              <button type="button" data-v="dark" aria-pressed="false">Dark</button>
+              <span class="se-seg__thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="se-apply__card" aria-label="Sector Edge applied to a product header, an app icon, and a status chip">
+            <div class="se-apply__hd">
+              <svg class="se-logo" viewBox="0 0 168 32" aria-hidden="true"><use href="#se-logo"/></svg>
+              <span class="se-apply__nav"><i class="is-on">Dashboard</i><i>Stocks</i><i>Sectors</i><i>Learn</i></span>
+            </div>
+            <div class="se-apply__row">
+              <span class="se-apply__icon"><svg aria-hidden="true"><use href="#se-mark"/></svg></span>
+              <span class="se-apply__chip">Strengthening</span>
+              <span class="se-apply__btn">Set alert</span>
+            </div>
+          </div>
+          <p class="se-apply__note">The same mark, accent, and controls on light and dark surfaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       09 — BEFORE AND AFTER
+       ========================================================== -->
+  <section class="ar-sec" id="compare" aria-labelledby="compare-h" data-rail="Before and after">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>09</i> Before and after</p>
+      <h2 class="ar-h2 reveal" id="compare-h">Making the value easier to experience.</h2>
+      <p class="ar-deck reveal">Compare four moments, from first visit to daily use: what customers met before, what I’d propose, and why.</p>
+    </div>
+
+    <div class="ci-wider">
+      <div class="se-va reveal" id="seVa" data-se-state="va" data-state="find">
+        <div class="se-ba__bar">
+          <div class="se-seg" data-se-seg="va" role="group" aria-label="Stage to compare">
+            <button type="button" data-v="find" aria-pressed="true">Product discovery</button>
+            <button type="button" data-v="judge" aria-pressed="false">Product evaluation</button>
+            <button type="button" data-v="join" aria-pressed="false">Customer conversion</button>
+            <button type="button" data-v="use" aria-pressed="false">Product usage</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="se-vs" data-for="find">
+          <div class="se-ba__pair">
+            <figure class="se-ba__col"><span class="se-ba__k">Recreated previous experience</span><div class="se-ba__shot"><div class="tmpub" role="img" aria-label="Simplified recreation: a public site menu open on a list of eleven service names, each with its own icon."><div class="tmpub__in"><div class="tmp-top"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span><span class="tmp-links"><b class="is-on">Products</b><b>Articles</b><b>Webinars</b><b>Contact</b></span><span class="tmp-btns"><i>Join Free</i><i>Log In</i></span></div><div class="tmp-body"><p class="tmp-ln"><i style="--w:60%"></i><i style="--w:90%"></i><i style="--w:75%"></i></p><span class="tmp-vid"></span></div><div class="tmp-menu"><span>Available services</span><b><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i>CheckPoint Trader</b><b><i class="tmo-ic tmo-ic--4" aria-hidden="true"></i>Dark Money Indicator</b><b><i class="tmo-ic tmo-ic--5" aria-hidden="true"></i>Deep Market Trader</b><b><i class="tmo-ic tmo-ic--13" aria-hidden="true"></i>Millionaire Market Crash Course</b><b><i class="tmo-ic tmo-ic--6" aria-hidden="true"></i>Monthly Trend Trader</b><b><i class="tmo-ic tmo-ic--7" aria-hidden="true"></i>Options Soup</b><b><i class="tmo-ic tmo-ic--8" aria-hidden="true"></i>Passive Profit Sweep</b><b><i class="tmo-ic tmo-ic--9" aria-hidden="true"></i>Profit Skimmer</b><b><i class="tmo-ic tmo-ic--10" aria-hidden="true"></i>Sector Focus</b><b><i class="tmo-ic tmo-ic--11" aria-hidden="true"></i>Sector Prophets</b><b><i class="tmo-ic tmo-ic--12" aria-hidden="true"></i>Technical Analysis Millionaire</b></div></div></div></div></figure>
+            <figure class="se-ba__col"><span class="se-ba__k se-ba__k--new">Proposed redesign</span><div class="se-ba__shot se-snap" data-snap="discover-menu" role="img" aria-label="Proposed homepage with the Tools menu open, grouped into Discover, Research, and Monitor"></div></figure>
+          </div>
+          <dl class="se-ba__notes"><div><dt>Product discovery</dt><dd><span>Original: multiple individually branded services, listed by name.</span><b>Proposed: a unified navigation model organized around customer goals.</b><em>Why: people know what they want to do before they know what a product is called.</em></dd></div></dl>
+        </div>
+        <div class="se-vs" data-for="judge">
+          <div class="se-ba__pair">
+            <figure class="se-ba__col"><span class="se-ba__k">Recreated previous experience</span><div class="se-ba__shot"><div class="tmpub" role="img" aria-label="Simplified recreation: a service page led by a webinar recording, followed by several paragraphs of promotional text."><div class="tmpub__in"><div class="tmp-top"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span><span class="tmp-links"><b>Products</b><b>Articles</b><b>Webinars</b><b>Contact</b></span><span class="tmp-btns"><i>Join Free</i><i>Log In</i></span></div><div class="tmp-band"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i>Individual service page</div><div class="tmp-body"><span class="tmp-vid"><i></i><b>Weekly webinar</b></span><p class="tmp-ln"><i style="--w:98%"></i><i style="--w:93%"></i><i style="--w:60%"></i></p><p class="tmp-ln"><i style="--w:96%"></i><i style="--w:88%"></i><i style="--w:97%"></i><i style="--w:42%"></i></p><p class="tmp-ln"><i style="--w:91%"></i><i style="--w:55%"></i></p><p class="tmp-ln"><i style="--w:97%"></i><i style="--w:94%"></i><i style="--w:90%"></i><i style="--w:70%"></i></p></div></div></div></div></figure>
+            <figure class="se-ba__col"><span class="se-ba__k se-ba__k--new">Proposed redesign</span><div class="se-ba__shot se-snap" data-snap="explore" role="img" aria-label="Proposed sector rankings page with a sortable table and a detail panel for Banks"></div></figure>
+          </div>
+          <dl class="se-ba__notes"><div><dt>Product evaluation</dt><dd><span>Original: lengthy promotional content and webinar-led experiences.</span><b>Proposed: a tangible product preview, with educational content as an option.</b><em>Why: using a tool answers “is this for me?” faster than a description of it.</em></dd></div></dl>
+        </div>
+        <div class="se-vs" data-for="join">
+          <div class="se-ba__pair">
+            <figure class="se-ba__col"><span class="se-ba__k">Recreated previous experience</span><div class="se-ba__shot"><div class="tmpub" role="img" aria-label="Simplified recreation: the end of a promotional page, where pricing questions lead to the sales team and registration is a general Join Free button."><div class="tmpub__in"><div class="tmp-top"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span><span class="tmp-links"><b>Products</b><b>Articles</b><b>Webinars</b><b>Contact</b></span><span class="tmp-btns"><i class="is-on">Join Free</i><i>Log In</i></span></div><div class="tmp-band"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i>Individual service page</div><div class="tmp-body"><p class="tmp-ln"><i style="--w:95%"></i><i style="--w:90%"></i><i style="--w:97%"></i><i style="--w:48%"></i></p><p class="tmp-ln"><i style="--w:92%"></i><i style="--w:64%"></i></p><p class="tmp-ln"><i style="--w:97%"></i><i style="--w:89%"></i><i style="--w:94%"></i><i style="--w:30%"></i></p><p class="tmp-call">To learn more or join, contact our sales team by phone.</p></div></div></div></div></figure>
+            <figure class="se-ba__col"><span class="se-ba__k se-ba__k--new">Proposed redesign</span><div class="se-ba__shot se-snap" data-snap="save" role="img" aria-label="Proposed signup page titled Keep Banks on your radar, with a short account form"></div></figure>
+          </div>
+          <dl class="se-ba__notes"><div><dt>Customer conversion</dt><dd><span>Original: generic registration or additional sales conversations.</span><b>Proposed: a contextual, self-service account creation experience.</b><em>Why: an account makes more sense when it keeps something the customer chose.</em></dd></div></dl>
+        </div>
+        <div class="se-vs" data-for="use">
+          <p class="se-vs__lede"><span>Original: disconnected interfaces requiring repeated learning.</span> <b>Proposed: a consistent product environment with familiar interactions.</b> Pick a lens to see where.</p>
+      <div class="se-ba" id="seBa" data-se-state="ba" data-state="nav">
+        <div class="se-ba__bar">
+          <div class="se-seg se-seg--sm" data-se-seg="ba" role="group" aria-label="What changed in daily use">
+            <button type="button" data-v="nav" aria-pressed="true">Navigation</button>
+            <button type="button" data-v="identity" aria-pressed="false">Visual identity</button>
+            <button type="button" data-v="layout" aria-pressed="false">Layout</button>
+            <button type="button" data-v="hier" aria-pressed="false">Hierarchy</button>
+            <button type="button" data-v="cross" aria-pressed="false">Cross-product</button>
+            <span class="se-seg__thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="se-ba__pair">
+          <figure class="se-ba__col">
+            <span class="se-ba__k">Recreated previous experience</span>
+            <div class="se-ba__shot">
+              <div class="tmo" role="img" aria-label="Recreation of the original True Market Insiders member dashboard: a sidebar listing 14 services, each with its own icon style, sector urgency rankings with Wait and Buy now signals, and columns of articles and trade alerts. Recreated for portfolio purposes with illustrative data.">
+              <div class="tmo__in">
+                <div class="tmo-top"><span class="tmo-logo"><i class="tmo-logo__mark" aria-hidden="true"></i><b>True Market<br>Insiders</b></span><span class="tmo-search"><svg><use href="#i-search"/></svg>Search all website - tickers, alerts, articles, webinars…<kbd>⌘K</kbd></span><span class="tmo-top__r"><svg><use href="#i-bell"/></svg>Notifications<svg><use href="#i-user"/></svg>Member</span></div>
+                <div class="tmo-side">
+                  <span class="tmo-nav is-on"><svg><use href="#i-dash"/></svg>Dashboard</span>
+                  <span class="tmo-nav"><svg><use href="#i-star"/></svg>Services<svg class="tmo-chev"><use href="#i-chevron"/></svg></span>
+                  <div class="tmo-svcs"><span class="tmo-svc"><i class="tmo-ic tmo-ic--1" aria-hidden="true"></i><span>Sector Edge</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--2" aria-hidden="true"></i><span>Shadow Spike Scanner</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i><span>CheckPoint Trader</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--4" aria-hidden="true"></i><span>Dark Money Indicator</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--5" aria-hidden="true"></i><span>Deep Market Trader</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--6" aria-hidden="true"></i><span>Monthly Trend Trader</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--7" aria-hidden="true"></i><span>Options Soup</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--8" aria-hidden="true"></i><span>Passive Profit Sweep</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--9" aria-hidden="true"></i><span>Profit Skimmer</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--10" aria-hidden="true"></i><span>Sector Focus</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--11" aria-hidden="true"></i><span>Sector Prophets</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--12" aria-hidden="true"></i><span>Technical Analysis Millionaire</span></span><span class="tmo-svc tmo-svc--sub"><i class="tmo-ic tmo-ic--13" aria-hidden="true"></i><span>Millionaire Market Crash Course</span></span><span class="tmo-svc"><i class="tmo-ic tmo-ic--14" aria-hidden="true"></i><span>True Sovereign Profits</span></span></div>
+                  <span class="tmo-nav"><svg><use href="#i-columns"/></svg>My Portfolios</span>
+                  <span class="tmo-nav"><svg><use href="#i-bell"/></svg>Alerts<svg class="tmo-chev"><use href="#i-chevron"/></svg></span>
+                  <span class="tmo-nav"><svg><use href="#i-file"/></svg>Content<svg class="tmo-chev"><use href="#i-chevron"/></svg></span>
+                </div>
+                <div class="tmo-main">
+                  <div class="tmo-card tmo-card--slim"><span>How to read these signals</span><svg class="tmo-chev"><use href="#i-chevron"/></svg></div>
+                  <div class="tmo-card">
+                    <div class="tmo-hd"><svg><use href="#i-up"/></svg><div><b>Top 10% Strongest Sectors to Buy</b><span>The five sectors showing the strongest institutional urgency.</span></div><span class="tmo-btn">Show All Sectors</span></div>
+                    <div class="tmo-tr tmo-tr--h"><span>Urgency ranking (45 sectors)</span><span>Long-Term / Investors</span><span>Short-Term / Traders</span></div>
+                    <div class="tmo-tr"><span>#1 - Regional Banks</span><b class="tmo-wait">WAIT</b><b class="tmo-wait">WAIT</b></div><div class="tmo-tr"><span>#2 - Semiconductors</span><b class="tmo-buy">BUY NOW</b><b class="tmo-wait">WAIT</b></div><div class="tmo-tr"><span>#3 - Medical Devices</span><b class="tmo-wait">WAIT</b><b class="tmo-wait">WAIT</b></div><div class="tmo-tr"><span>#4 - Aerospace</span><b class="tmo-wait">WAIT</b><b class="tmo-buy">BUY NOW</b></div><div class="tmo-tr"><span>#5 - Utilities</span><b class="tmo-wait">WAIT</b><b class="tmo-wait">WAIT</b></div>
+                    <div class="tmo-card--slim tmo-why"><span>Why this matters</span><svg class="tmo-chev"><use href="#i-chevron"/></svg></div>
+                  </div>
+                  <div class="tmo-card">
+                    <div class="tmo-hd"><svg><use href="#i-star"/></svg><div><b>Favorite Sectors Latest Changes</b><span>Latest alert changes across the sectors you follow.</span></div><span class="tmo-btn">Sector Alerts</span></div>
+                    <div class="tmo-tabs"><i class="is-on">All</i><i>Long-Term / Investors</i><i>Short-Term / Traders</i><i>Precision Demand</i></div>
+                    <div class="tmo-tr tmo-tr--h tmo-tr--4"><span>Sector</span><span>Date</span><span>Alert type</span><span>Direction</span></div>
+                    <div class="tmo-tr tmo-tr--4"><span>Aerospace</span><span>Dec 10</span><span>Direction change</span><b class="tmo-wait">WAIT</b></div><div class="tmo-tr tmo-tr--4"><span>Semiconductors</span><span>Dec 10</span><span>Direction change</span><b class="tmo-buy">BUY NOW</b></div><div class="tmo-tr tmo-tr--4"><span>Utilities</span><span>Dec 9</span><span>Strength change</span><b class="tmo-wait">WAIT</b></div><div class="tmo-tr tmo-tr--4"><span>Medical Devices</span><span>Dec 9</span><span>Direction change</span><b class="tmo-wait">WAIT</b></div>
+                  </div>
+                </div>
+                <div class="tmo-rail">
+                  <div class="tmo-card"><div class="tmo-hd tmo-hd--rail"><svg><use href="#i-file"/></svg><b>Latest Articles</b><span class="tmo-btn">View All</span></div><div class="tmo-art"><i class="tmo-logo__mark" aria-hidden="true"></i><div><b>Why sector strength leads individual stocks</b><span>Research desk</span><span>Dec 11</span></div><span class="tmo-art__acts" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="tmo-art"><i class="tmo-logo__mark" aria-hidden="true"></i><div><b>Three signals to watch before earnings season</b><span>Research desk</span><span>Dec 10</span></div><span class="tmo-art__acts" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="tmo-art"><i class="tmo-logo__mark" aria-hidden="true"></i><div><b>Reading a sector rotation in real time</b><span>Research desk</span><span>Dec 10</span></div><span class="tmo-art__acts" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+                  <div class="tmo-card"><div class="tmo-hd tmo-hd--rail"><svg><use href="#i-bell"/></svg><b>Latest Trade Alerts</b><span class="tmo-btn">View All</span></div><div class="tmo-art"><i class="tmo-ic tmo-ic--3" aria-hidden="true"></i><div><b>CheckPoint: a new position alert</b><span>Dec 11</span></div></div><div class="tmo-art"><i class="tmo-ic tmo-ic--2" aria-hidden="true"></i><div><b>Shadow Spike Scanner: daily spikes</b><span>Dec 10</span></div></div><div class="tmo-art"><i class="tmo-ic tmo-ic--11" aria-hidden="true"></i><div><b>Sector Prophets: weekly outlook</b><span>Dec 10</span></div></div></div>
+                </div>
+              </div>
+            </div>
+              <span class="se-ba__box" data-k="nav" style="--l:0.3;--t:7;--w:14.2;--h:92.6"></span>
+              <span class="se-ba__box" data-k="identity" style="--l:0.5;--t:0.6;--w:13;--h:5.4"></span>
+              <span class="se-ba__box" data-k="identity" style="--l:0.7;--t:15.1;--w:2.8;--h:62.5"></span>
+              <span class="se-ba__box" data-k="layout" style="--l:14.7;--t:7.2;--w:58.6;--h:92.2"></span>
+              <span class="se-ba__box" data-k="layout" style="--l:73.6;--t:7.2;--w:26;--h:92.2"></span>
+              <span class="se-ba__box" data-k="hier" style="--l:15.6;--t:19;--w:56.8;--h:22"></span>
+              <span class="se-ba__box" data-k="cross" style="--l:0.3;--t:15;--w:14.2;--h:62.6"></span>
+            </div>
+          </figure>
+          <figure class="se-ba__col">
+            <span class="se-ba__k se-ba__k--new">Proposed redesign</span>
+            <div class="se-ba__shot se-clone se-focus" data-clone="dash" data-focus="ba-nav" aria-hidden="true"></div>
+          </figure>
+        </div>
+        <dl class="se-ba__notes" aria-live="polite">
+          <div data-for="nav"><dt>Navigation</dt><dd><span>Original: services listed by name in one long sidebar, beside portfolios, alerts, and content.</span><b>Proposed: one sidebar grouped by task (research tools, then your watchlist and alerts), with the current location always marked.</b><em>Why: customers should know where they are and how to reach the next tool without scanning 14 names.</em></dd></div>
+          <div data-for="identity"><dt>Visual identity</dt><dd><span>Original: a parent logo plus a distinct icon and name for each service.</span><b>Proposed: one Sector Edge mark and one icon family across every tool.</b><em>Why: visual familiarity signals that every tool belongs to the same product.</em></dd></div>
+          <div data-for="layout"><dt>Layout</dt><dd><span>Original: a dense center column and a busy right rail on the dashboard.</span><b>Proposed: a predictable card grid with the same header pattern on every screen.</b><em>Why: when layouts repeat, customers know where to look before they start reading.</em></dd></div>
+          <div data-for="hier"><dt>Information hierarchy</dt><dd><span>Original: rankings and signals presented as rows of equal weight.</span><b>Proposed: a headline reading first, a plain-language summary next, detail after.</b><em>Why: complex information is easier to scan when emphasis means the same thing everywhere.</em></dd></div>
+          <div data-for="cross"><dt>Cross-product consistency</dt><dd><span>Original: each service entry opened its own experience.</span><b>Proposed: every tool opens inside the same shell: same navigation, search, header, and controls.</b><em>Why: what a customer learns in one tool applies in the next.</em></dd></div>
+        </dl>
+      </div>
+        </div>
+      </div>
+      <p class="ci-note">Both sides recreated for portfolio purposes. The previous experience is simplified to show structure, with placeholder lines instead of original copy. The proposed redesign was never released.</p>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       10 — OUTCOMES (qualitative; pre-launch)
+       ========================================================== -->
+  <section class="ar-sec" id="outcomes" aria-labelledby="outcomes-h" data-rail="Outcomes">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>10</i> Outcomes</p>
+      <h2 class="ar-h2 reveal" id="outcomes-h">A unified vision for the platform.</h2>
+      <p class="ar-deck reveal">The work produced a complete design direction. Because it never launched, there are no customer or business results to report. <b>What follows is what it was designed to do.</b></p>
+    </div>
+
+    <div class="ar-wide">
+      <div class="ars-outs">
+        <div class="reveal"><span>A unified brand identity</span><p>A recognizable visual direction connecting the company’s financial research tools.</p></div>
+        <div class="reveal"><span>A cohesive product experience</span><p>A connected design direction addressing recurring concerns about inconsistency and repeated learning.</p></div>
+        <div class="reveal"><span>A reusable foundation</span><p>Shared components and interaction patterns intended to keep the ecosystem consistent.</p></div>
+        <div class="reveal"><span>End-to-end direction</span><p>A tangible product vision connecting the retention objective with customer needs.</p></div>
+      </div>
+      <div class="se-goals reveal">
+        <p class="se-goals__h"><span class="cs-tag cs-tag--goal">Intended outcomes · not measured</span></p>
+        <div><b>Before signup</b><ul><li>Easier product discovery</li><li>Reduced customer effort</li><li>Improved opportunities for self-service acquisition</li></ul></div>
+        <div><b>After signup</b><ul><li>Greater familiarity across tools</li><li>Improved opportunities for cross-tool adoption</li><li>Improved customer retention</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ar-read">
+      <div class="ars-today reveal">
+        <h3 class="ars-h3">A change in business priorities.</h3>
+        <p>Following organizational restructuring and changes in available resources, the initiative concluded before implementation. Although Sector Edge didn’t reach production, it gave me the chance to own a complex product transformation across strategy, brand, and user experience.</p>
+      </div>
+
+      <details class="ar-x reveal">
+        <summary><span class="ar-x__t">How I would have measured success</span><span class="ar-x__arr" aria-hidden="true">↓</span></summary>
+        <div class="ar-x__body">
+          <p class="se-measure-lede"><span class="cs-tag cs-tag--goal">Proposed measures, not results</span></p>
+          <dl class="se-measures">
+            <div class="is-key"><dt>Customer retention <i>Primary</i></dt><dd>Do customers keep finding enough value to stay members? The business outcome the work was designed toward.</dd></div>
+            <div><dt>Cross-tool adoption</dt><dd>Do customers explore more tools once the next one feels familiar?</dd></div>
+            <div><dt>Product preview engagement</dt><dd>Do visitors interact with the sample rankings, or leave without trying them?</dd></div>
+            <div><dt>Preview-to-signup conversion</dt><dd>Do people who explore the preview go on to create an account?</dd></div>
+            <div><dt>Time to first meaningful action</dt><dd>How soon does someone complete useful research, as a visitor or in a tool that’s new to them?</dd></div>
+            <div><dt>Task completion</dt><dd>Can customers finish common tasks across the platform?</dd></div>
+            <div><dt>Learnability across tools</dt><dd>Does knowledge from one tool apply in the next without extra instruction?</dd></div>
+            <div><dt>Customer support requests</dt><dd>Do fewer customers need help with navigation and common interactions?</dd></div>
+          </dl>
+          <p class="ci-note">Together, these would show whether the design addressed the original problem (relearning) before judging the business result (retention).</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       11 — REFLECTION
+       ========================================================== -->
+  <section class="ar-sec" id="reflection" aria-labelledby="reflection-h" data-rail="Reflection">
+    <div class="ar-read">
+      <p class="ar-num reveal"><i>11</i> What I took away</p>
+      <h2 class="ar-h2 reveal" id="reflection-h">What this project taught me about design ownership.</h2>
+      <ol class="ars-refl">
+        <li class="reveal"><i>01</i><div><b>Consistency is a usability feature.</b><p>A familiar experience lets customers build on what they already know. The more connected the ecosystem, the less they need to relearn.</p></div></li>
+        <li class="reveal"><i>02</i><div><b>Design leadership requires influence.</b><p>Working directly with the CEO challenged me to communicate my reasoning, advocate for customers, and connect design decisions to business priorities.</p></div></li>
+        <li class="reveal"><i>03</i><div><b>Design extends beyond individual screens.</b><p>A product ecosystem means designing the relationships between experiences, and the expectations customers carry from one to the next.</p></div></li>
+        <li class="reveal"><i>04</i><div><b>Great design operates within real constraints.</b><p>This initiative reinforced how much organizational priorities and resources shape the path from product vision to execution.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       NEXT — Ask Ramsey
+       ========================================================== -->
+  <section class="ar-sec ars-next se-next" aria-labelledby="next-h">
+    <div class="ar-wide">
+      <a class="ars-next__card" href="ask-ramsey.html">
+        <span class="ars-next__k">Next case study</span>
+        <h2 class="ars-next__h" id="next-h">Unifying an ecosystem was about familiarity. <em>What does it take to build something people have never used?</em></h2>
+        <p>Ramsey Solutions’ first AI experience: designing a 0–1 product and exploring product-market fit.</p>
+        <span class="ars-next__p"><b>Ask Ramsey</b> What if everyone could call The Ramsey Show?</span>
+        <span class="ars-next__cta">Explore Ask Ramsey <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <div class="ars-next__more">
+        <a href="entryways.html">Entryways <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="chelintel.html">ChelIntel <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Artifact lightbox (ask-ramsey.js) -->
+<div class="ar-box" id="arBox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+  <button class="ar-box__close" id="arBoxClose" type="button" aria-label="Close">✕</button>
+  <img class="ar-box__img" id="arBoxImg" src="" alt="">
+</div>
+
+<!-- FOOTER -->
+<footer class="contact" id="contact">
+  <h2 class="contact__headline">Want a deeper dive?<br>Let's connect.</h2>
+  <div class="contact__actions">
+    <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
+    <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
+    <a href="assets/Brandon-Ferguson-Resume.pdf" download class="btn btn--ghost">Download resume</a>
+  </div>
+  <div class="contact__meta">
+    <span>Open to full-time roles, contract work, and collaborations.</span>
+    <span>© 2026 Brandon Ferguson. Built by hand.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script src="script.js"></script>
+<script src="ask-ramsey.js"></script>
+<script src="chelintel.js?v=4"></script>
+<script src="case-shell.js?v=2"></script>
+<script src="sector-edge-data.js?v=1"></script>
+<script src="sector-edge-demo.js?v=1" data-css="sector-edge-demo.css?v=1"></script>
+<script src="true-market-insiders.js?v=4"></script>
+</body>
+</html>

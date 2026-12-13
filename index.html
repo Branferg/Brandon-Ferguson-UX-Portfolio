@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="ai-workflow.css?v=3">
+<link rel="stylesheet" href="resume.css?v=2">
 </head>
 <body>
 
@@ -20,7 +22,7 @@
     <a href="#home" class="nav__link is-active" data-nav>Home</a>
     <a href="#work" class="nav__link" data-nav>Work</a>
     <a href="#about" class="nav__link" data-nav>About</a>
-    <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="nav__link">Resume</a>
+    <a href="#resume" class="nav__link" data-nav>Resume</a>
   </div>
   <button class="nav__pill nav__menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
     <span>Menu</span>
@@ -31,7 +33,7 @@
   <a href="#home" data-nav>Home</a>
   <a href="#work" data-nav>Work</a>
   <a href="#about" data-nav>About</a>
-  <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a href="#resume" data-nav>Resume</a>
   <button class="mobile-menu__email" id="copyEmailMobile" type="button">Copy email</button>
 </div>
 
@@ -59,7 +61,7 @@
   <section class="work" id="work">
     <div class="section-head">
       <h2>Selected work</h2>
-      <p>A few of the products I've helped design, research, and ship. Case studies coming soon.</p>
+      <p>Two launched products, one I built on my own, and one unshipped concept.</p>
     </div>
 
     <div class="work__grid">
@@ -80,9 +82,38 @@
           </div>
         </div>
         <div class="work-card__body">
-          <div class="work-card__tag">AI Product · 0 to 1</div>
+          <div class="work-card__tag-row">
+            <div class="work-card__tag">0-to-1 · Conversational AI</div>
+          </div>
           <h3>Ask Ramsey</h3>
-          <p>Ramsey Solutions' first ever AI experience, taken from zero to thousands of daily conversations.</p>
+          <p>People had personal money questions and struggled to find an answer they trusted.</p>
+          <dl class="work-card__facts">
+            <div><dt>My role</dt><dd>Product designer from day one</dd></div>
+            <div><dt>Outcome</dt><dd>Reached product-market fit</dd></div>
+          </dl>
+        </div>
+        <span class="work-card__arrow">→</span>
+      </a>
+
+      <a class="work-card" href="entryways.html">
+        <div class="work-card__media work-card__media--entryways">
+          <div class="ewt" id="ewThumb" aria-hidden="true">
+            <figure class="ewt__p ewt__p--1"><img src="assets/thumb-ew-intro.jpg" width="360" height="779" alt="" loading="lazy" decoding="async"></figure>
+            <figure class="ewt__p ewt__p--2"><img src="assets/thumb-ew-result.jpg" width="360" height="779" alt="" loading="lazy" decoding="async"></figure>
+            <figure class="ewt__p ewt__p--3"><img src="assets/thumb-ew-chat.jpg" width="360" height="779" alt="" loading="lazy" decoding="async"></figure>
+            <span class="ewt__dot ewt__dot--1"></span><span class="ewt__dot ewt__dot--2"></span>
+          </div>
+        </div>
+        <div class="work-card__body">
+          <div class="work-card__tag-row">
+            <div class="work-card__tag">Growth · Mobile-first web</div>
+          </div>
+          <h3>Entryways</h3>
+          <p>People watch money content every day. The step from watching to asking for help isn’t obvious.</p>
+          <dl class="work-card__facts">
+            <div><dt>My role</dt><dd>Designed and prototyped it, from first question to chat</dd></div>
+            <div><dt>Outcome</dt><dd>About 70,000 chats started across 10 assessments</dd></div>
+          </dl>
         </div>
         <span class="work-card__arrow">→</span>
       </a>
@@ -100,35 +131,50 @@
           <div class="ci-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="work-card__body">
-          <div class="work-card__tag">NHL 26 EASHL · Hockey Data</div>
+          <div class="work-card__tag-row">
+            <div class="work-card__tag">Hockey data · Independent product</div>
+          </div>
           <h3>ChelIntel</h3>
-          <p>The NHL 26 EASHL lobby scanner you can trust. Hockey data, real insight.</p>
+          <p>Players get about a minute to size up a lobby, searching one gamertag at a time.</p>
+          <dl class="work-card__facts">
+            <div><dt>My role</dt><dd>Solo designer and builder</dd></div>
+            <div><dt>Decision</dt><dd>Replace every search with one photo</dd></div>
+          </dl>
         </div>
         <span class="work-card__arrow">→</span>
       </a>
 
-      <div class="work-card work-card--soon" aria-disabled="true">
-        <div class="work-card__media work-card__media--contextgatherer">
-          <div class="cg-mock">
-            <div class="cg-mock__head">
-              <span class="cg-mock__q">What's the main friction point right now?</span>
-              <span class="cg-mock__pager"><span>1 of 3</span><span>2 of 3</span><span>3 of 3</span></span>
+      <a class="work-card work-card--light" href="true-market-insiders.html">
+        <div class="work-card__media work-card__media--tmi">
+          <div class="tmt" id="tmThumb" aria-hidden="true">
+            <div class="tmt__grid"></div>
+            <svg class="tmt__line" viewBox="0 0 200 70" preserveAspectRatio="none"><defs><linearGradient id="tmtFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e63ff" stop-opacity="0.08"/><stop offset="1" stop-color="#1e63ff" stop-opacity="0"/></linearGradient></defs><path class="tmt__area" d="M0.0 49.5 C3.0 48.7 12.1 44.3 18.2 44.7 C24.2 45.1 30.3 52.7 36.4 51.9 C42.4 51.1 48.5 41.4 54.5 39.8 C60.6 38.2 66.7 43.5 72.7 42.2 C78.8 41.0 84.8 33.4 90.9 32.6 C97.0 31.8 103.0 38.2 109.1 37.4 C115.2 36.6 121.2 29.0 127.3 27.8 C133.3 26.5 139.4 31.0 145.5 30.2 C151.5 29.4 157.6 23.7 163.6 22.9 C169.7 22.1 175.8 26.5 181.8 25.3 C187.9 24.1 197.0 17.3 200.0 15.7 L200 70 L0 70 Z"/><path class="tmt__stroke" pathLength="100" d="M0.0 49.5 C3.0 48.7 12.1 44.3 18.2 44.7 C24.2 45.1 30.3 52.7 36.4 51.9 C42.4 51.1 48.5 41.4 54.5 39.8 C60.6 38.2 66.7 43.5 72.7 42.2 C78.8 41.0 84.8 33.4 90.9 32.6 C97.0 31.8 103.0 38.2 109.1 37.4 C115.2 36.6 121.2 29.0 127.3 27.8 C133.3 26.5 139.4 31.0 145.5 30.2 C151.5 29.4 157.6 23.7 163.6 22.9 C169.7 22.1 175.8 26.5 181.8 25.3 C187.9 24.1 197.0 17.3 200.0 15.7"/></svg>
+            <div class="tmt__brand">
+              <svg class="tmt__logo se-logo" viewBox="0 0 168 32">
+                <defs>
+                  <linearGradient id="seGlintGrad" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                  <clipPath id="seClip"><use href="#seWord"/><use href="#seEdge"/><use href="#seMark"/></clipPath>
+                </defs>
+                <g class="se-logo__word"><path id="seWord" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M28.8582 26.8386C31.9157 26.8386 34.9735 25.4641 34.9735 22.2742V19.6684H30.2659V22.2742H27.4505V9.7251H30.2659V12.3313H34.9735V9.72551C34.9735 6.53563 31.9157 5.16113 28.8582 5.16113C25.8008 5.16113 22.7429 6.53563 22.7429 9.72551V22.2742C22.7429 25.4641 25.8004 26.8386 28.8582 26.8386ZM10.1825 18.3353C11.1455 21.1164 9.87356 24.2501 7.99691 26.5382H0.337507V21.8591H5.86612C6.349 19.6515 5.17966 18.8181 3.74345 17.7945C2.50732 16.9135 1.07349 15.8916 0.325249 13.7313C-0.610828 11.0278 0.598186 7.98928 2.36492 5.71183H9.93444V10.3909H4.60603C4.24785 12.5022 5.3818 13.3006 6.76702 14.276C7.99694 15.142 9.42495 16.1475 10.1825 18.3353ZM21.0246 21.8591V26.5382H12.2306V5.71183H21.0246V10.3909H16.8304V13.7852H21.0246V18.4643H16.8304V21.8591H21.0246ZM44.2589 10.3909V26.5382H39.6371V10.3909H36.6919V5.71183H47.2042V10.3909H44.2589ZM54.7346 26.8386C57.7921 26.8386 60.8499 25.4636 60.8499 22.2742V9.72551C60.8499 6.53563 57.7921 5.16113 54.7346 5.16113C51.6771 5.16113 48.6193 6.53563 48.6193 9.72551V22.2742C48.6193 25.4636 51.6767 26.8386 54.7346 26.8386ZM53.4711 22.2828H56.3013V9.61677H53.4711V22.2828ZM67.2398 26.2879V19.2418H67.6852L70.3024 26.2879H75.3548L72.4493 18.5629C73.7985 17.7402 74.7047 16.2519 74.7047 14.5627V10.1406C74.7047 7.56739 72.6027 5.46151 70.0332 5.46151H62.5683V26.2879H67.2398ZM67.1169 14.7733H69.9471V10.2676H67.1169V14.7733Z"/><path id="seEdge" fill-rule="evenodd" clip-rule="evenodd" fill="#0290FC" d="M111.463 26.3224C114.496 26.3224 117.529 24.9529 117.529 21.7746V14.2589H111.463V18.9132H112.859V21.9936H110.067V9.48995H112.859V12.0867H117.529V9.70899C117.529 6.53106 114.496 5.16113 111.463 5.16113C108.43 5.16113 105.397 6.53106 105.397 9.70899V21.7746C105.397 24.9529 108.43 26.3224 111.463 26.3224ZM90.0935 26.0223V21.3916H85.7718V18.0319H90.0935V13.4012H85.7718V10.042H90.0935V5.41127H81.0322V26.0223H90.0935ZM98.9653 26.0223C101.534 26.0223 103.635 23.9382 103.635 21.3916V10.042C103.635 7.49497 101.533 5.41127 98.9653 5.41127H91.5031V26.0223H98.9653ZM96.3358 21.77H99.1548V9.36337H96.3358V21.77ZM128 21.3916V26.0223H118.939V5.41127H128V10.042H123.678V13.4012H128V18.0319H123.678V21.3916H128Z"/></g>
+                <g class="se-logo__mark"><path id="seMark" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M167.742 16C167.742 7.16344 160.579 0 151.742 0C142.906 0 135.742 7.16344 135.742 16C135.742 24.8366 142.906 32 151.742 32C160.579 32 167.742 24.8366 167.742 16ZM152.404 5.54356C152.471 5.49981 152.56 5.51659 152.607 5.58031L152.613 5.58787L155.033 9.31143C155.096 9.40962 155.097 9.53547 155.036 9.63446L155.029 9.64535L149.698 17.5078L147.256 21.2574H149.117L156.1 10.495C156.11 10.4801 156.122 10.4671 156.136 10.4565L156.145 10.4505C156.212 10.4068 156.301 10.4237 156.348 10.4875L156.353 10.4951L158.789 14.2546C158.841 14.3344 158.843 14.4361 158.796 14.5177L158.789 14.5282L156.864 17.4986L154.46 21.2103H156.227L159.635 15.9505C159.647 15.9326 159.662 15.9174 159.68 15.9059C159.747 15.8622 159.836 15.8791 159.883 15.9429L159.888 15.9505L162.066 19.3106L162.146 19.4242C162.366 19.7338 162.382 20.1434 162.187 20.4681L162.177 20.4854L160.866 22.5755L158.878 22.5742L160.645 19.8464L159.762 18.4828L157.111 22.5742H151.994C151.974 22.5742 151.955 22.5686 151.939 22.558C151.895 22.5293 151.881 22.4716 151.905 22.4259L151.909 22.4188L157.111 14.3914L156.227 13.0275L150.041 22.5742L149.637 22.5753L149.637 22.5793H145.961L145.961 22.5742L144.824 22.5742C144.807 22.5742 144.79 22.5699 144.775 22.5617L144.768 22.5573C144.724 22.528 144.711 22.4701 144.736 22.4248L144.74 22.4177L153.373 9.47947L152.487 8.11804L143.178 22.1055L142.866 22.5742L141.082 22.5793L141.44 22.04L152.36 5.58665C152.372 5.56947 152.387 5.5548 152.404 5.54356Z"/></g>
+                <g clip-path="url(#seClip)"><rect class="tmt__glint" x="-44" y="-4" width="44" height="40" fill="url(#seGlintGrad)"/></g>
+              </svg>
             </div>
-            <div class="cg-mock__opt cg-mock__opt--1"><span class="cg-mock__num">1</span><span>We've never really budgeted together</span><span class="cg-mock__go">→</span></div>
-            <div class="cg-mock__opt cg-mock__opt--2"><span class="cg-mock__num">2</span><span>We budget but disagree on priorities</span><span class="cg-mock__go">→</span></div>
-            <div class="cg-mock__opt cg-mock__opt--3"><span class="cg-mock__num">3</span><span>One of us handles money, other feels left out</span><span class="cg-mock__go">→</span></div>
-            <div class="cg-mock__foot"><span>Or reply directly&hellip;</span><span class="cg-mock__skip">Skip</span></div>
           </div>
         </div>
         <div class="work-card__body">
           <div class="work-card__tag-row">
-            <div class="work-card__tag">Conversational AI · Shared System</div>
-            <span class="work-card__soon-tag">Coming soon</span>
+            <div class="work-card__tag">FinTech · Information architecture</div>
           </div>
-          <h3>Context Gatherer</h3>
-          <p>A reusable clarifying-question engine that figures out what's actually going on before an AI product jumps to an answer.</p>
+          <h3>Sector Edge</h3>
+          <p>Customers had to relearn the interface each time they opened another research tool.</p>
+          <dl class="work-card__facts">
+            <div><dt>My role</dt><dd>Sole UX designer</dd></div>
+            <div><dt>Decision</dt><dd>Propose shared navigation, and challenge mandatory onboarding videos</dd></div>
+          </dl>
         </div>
-      </div>
+        <span class="work-card__arrow">→</span>
+      </a>
     </div>
   </section>
 
@@ -139,7 +185,7 @@
         <div class="section-head section-head--left reveal">
           <h2>About me</h2>
         </div>
-        <p class="about__bio reveal">I'm a product designer with 7+ years of experience turning messy, ambiguous problems into clear, intuitive experiences.</p>
+        <p class="about__bio reveal">I'm a product designer with over five years of experience turning messy, ambiguous problems into clear, intuitive experiences.</p>
         <p class="about__bio reveal">I care deeply about understanding the problem before jumping to solutions. That means getting close to users, asking the right questions, making sense of complexity, and helping teams align on what's actually worth building.</p>
         <p class="about__bio reveal">I've worked across product strategy, discovery, experimentation, and end-to-end design. I like working in the messy middle, where the answer isn't obvious yet, testing ideas early, learning quickly, and shaping products that work for both the people using them and the business behind them.</p>
         <p class="about__bio about__bio--personal reveal">Outside of design, I'm usually finding some way to compete, explore, or be outside. Hockey is my first love, pickleball gets way more competitive than it should, and my wife and I are always looking for a good trail to hike, usually with Bailey along for the adventure.</p>
@@ -168,6 +214,226 @@
         </ul>
       </div>
     </div>
+
+    <!-- HOW I WORK WITH AI — one real project (Consumer Debt Comparison) in
+         five stages, then one trade-off and three separate proof points.
+         WAI-ARIA tabs (ai-workflow.js). With JS off the stages stack.
+         Sources: entryways.html (chapters 08–10), chelintel.html (05),
+         resume PDF (knowledge platform, CRM, Townsquare Media). -->
+    <div class="aiw" id="ai-workflow" role="region" aria-labelledby="aiw-h">
+      <div class="aiw__intro">
+        <div class="section-head section-head--left">
+          <h2 id="aiw-h">How I work with AI</h2>
+        </div>
+        <p class="aiw__statement"><span>AI speeds up the building.</span> I own the decisions.</p>
+        <p class="about__bio aiw__desc">Here is one real project, from customer insight to where it stands today. It’s Consumer Debt Comparison, an assessment that leads into Ask Ramsey.</p>
+      </div>
+
+      <div class="aiw__journey">
+        <div class="aiw__nav">
+          <div class="aiw__tabs" role="tablist" aria-label="One project in five stages" aria-orientation="vertical">
+            <button class="aiw__tab" role="tab" id="aiw-tab-0" aria-controls="aiw-panel-0" aria-selected="true" tabindex="0" type="button">
+              <span class="aiw__tab-n">01</span>
+              <span class="aiw__tab-t"><b>Insight</b><span>What customers told us</span></span>
+            </button>
+            <button class="aiw__tab" role="tab" id="aiw-tab-1" aria-controls="aiw-panel-1" aria-selected="false" tabindex="-1" type="button">
+              <span class="aiw__tab-n">02</span>
+              <span class="aiw__tab-t"><b>Explore</b><span>In Figma</span></span>
+            </button>
+            <button class="aiw__tab" role="tab" id="aiw-tab-2" aria-controls="aiw-panel-2" aria-selected="false" tabindex="-1" type="button">
+              <span class="aiw__tab-n">03</span>
+              <span class="aiw__tab-t"><b>Prototype</b><span>In Claude Code</span></span>
+            </button>
+            <button class="aiw__tab" role="tab" id="aiw-tab-3" aria-controls="aiw-panel-3" aria-selected="false" tabindex="-1" type="button">
+              <span class="aiw__tab-n">04</span>
+              <span class="aiw__tab-t"><b>Review</b><span>With people</span></span>
+            </button>
+            <button class="aiw__tab" role="tab" id="aiw-tab-4" aria-controls="aiw-panel-4" aria-selected="false" tabindex="-1" type="button">
+              <span class="aiw__tab-n">05</span>
+              <span class="aiw__tab-t"><b>Implement</b><span>With Engineering</span></span>
+            </button>
+          </div>
+          <div class="aiw__progress" aria-hidden="true">
+            <span class="aiw__progress-k"><b class="aiw__progress-n">01</b> / 05</span>
+            <span class="aiw__progress-bar"><i></i></span>
+          </div>
+        </div>
+
+        <div class="aiw__panels">
+          <div class="aiw__panel is-active" id="aiw-panel-0" role="tabpanel" aria-labelledby="aiw-tab-0" tabindex="0">
+            <p class="aiw__tagline">Insight · what customers told us</p>
+            <div class="aiw__canvas">
+              <div class="aiw-find">
+                <blockquote><p>“I’ll click the 46-month plan and it’ll show me how much per month.”</p><footer>Participant, Debt-Free Date usability test</footer></blockquote>
+                <dl><div><dt>They expected</dt><dd>A payoff plan built from their answers</dd></div><div><dt>They got</dt><dd>A chat that asked them to start over</dd></div></dl>
+              </div>
+            </div>
+            <div class="aiw__split">
+              <p><span>AI</span>Helps me group feedback</p>
+              <p class="is-me"><span>Me</span>Chose the problem: keep the result in the conversation</p>
+            </div>
+            <p class="aiw__body">I started with a finding from an earlier assessment. People expected a payoff plan after their result. They landed in a chat instead.</p>
+            <p class="aiw__skill">Skill shown: <b>Usability testing</b></p>
+          </div>
+
+          <div class="aiw__panel" id="aiw-panel-1" role="tabpanel" aria-labelledby="aiw-tab-1" tabindex="0">
+            <p class="aiw__tagline">Explore · in Figma</p>
+            <div class="aiw__canvas">
+              <figure class="aiw-shot"><img src="assets/ew-debt-result-more.png" width="390" height="1834" loading="lazy" decoding="async" alt="Assessment result: You have more debt than 89% of Americans, but small steps can make a big difference"><figcaption>The result</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-debt-chat.png" width="390" height="844" loading="lazy" decoding="async" alt="Ask Ramsey chat with the assessment result pinned in a card at the top"><figcaption>The chat, with the result pinned</figcaption></figure>
+            </div>
+            <div class="aiw__split">
+              <p><span>AI</span>Suggests situations I hadn’t considered</p>
+              <p class="is-me"><span>Me</span>Designed the result and the chat as one flow</p>
+            </div>
+            <p class="aiw__body">I explored how a result could travel into the chat. I chose a card that stays pinned at the top, so nobody has to repeat their answers.</p>
+            <p class="aiw__skill">Skill shown: <b>Interaction design</b></p>
+          </div>
+
+          <div class="aiw__panel" id="aiw-panel-2" role="tabpanel" aria-labelledby="aiw-tab-2" tabindex="0">
+            <p class="aiw__tagline">Prototype · in Claude Code</p>
+            <div class="aiw__canvas">
+              <figure class="aiw-shot"><img src="assets/ew-debt-q1-selected.png" width="390" height="844" loading="lazy" decoding="async" alt="Question: What kinds of debt do you have? Credit cards and car loans are selected"><figcaption>Pick your debts</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-debt-q2-amount.png" width="390" height="844" loading="lazy" decoding="async" alt="Question asking for a credit card balance, with quick amounts to tap"><figcaption>Only asked if picked</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-debt-q3-feeling.png" width="390" height="844" loading="lazy" decoding="async" alt="Question: How do you feel about your debt? Five answers, with I’m concerned about it selected"><figcaption>How it feels</figcaption></figure>
+            </div>
+            <div class="aiw__split">
+              <p><span>AI</span>Writes screens, calculations and conditional states</p>
+              <p class="is-me"><span>Me</span>Direct the work and review every change</p>
+            </div>
+            <p class="aiw__body">A static mockup can’t show logic. The prototype asks for a balance only for the debts someone picks, so I could test the flow with real answers.</p>
+            <p class="aiw__skill">Skill shown: <b>AI-assisted prototyping</b></p>
+          </div>
+
+          <div class="aiw__panel" id="aiw-panel-3" role="tabpanel" aria-labelledby="aiw-tab-3" tabindex="0">
+            <p class="aiw__tagline">Review · with people</p>
+            <div class="aiw__canvas">
+              <div class="aiw-change">
+                <div><span>The brief asked for</span><b>A score from 1 to 100</b></div>
+                <i aria-hidden="true">→</i>
+                <div class="is-new"><span>What I built</span><b>“You have more debt than 89% of Americans.”</b></div>
+              </div>
+            </div>
+            <div class="aiw__split">
+              <p><span>AI</span>Generates more scenarios to check</p>
+              <p class="is-me"><span>Me</span>Click through each one, then review with Product, Engineering and QA</p>
+            </div>
+            <p class="aiw__body">I check the math, the tone and the next step. One change: the score became a plain sentence, so nobody has to work out what the number means.</p>
+            <p class="aiw__skill">Skill shown: <b>Content design</b></p>
+          </div>
+
+          <div class="aiw__panel" id="aiw-panel-4" role="tabpanel" aria-labelledby="aiw-tab-4" tabindex="0">
+            <p class="aiw__tagline">Implement · with Engineering</p>
+            <div class="aiw__canvas">
+              <figure class="aiw-shot"><img src="assets/ew-time-result.png" width="780" height="1688" loading="lazy" decoding="async" alt="Live Time Debt Owns result: You work 3 days a month just to make your debt payments"><figcaption>Live: the result</figcaption></figure><figure class="aiw-shot"><img src="assets/ew-time-chat.png" width="780" height="1688" loading="lazy" decoding="async" alt="Live Ask Ramsey chat that opens with a message written from the Time Debt Owns result"><figcaption>Live: the first message is written from it</figcaption></figure>
+            </div>
+            <div class="aiw__split">
+              <p><span>AI</span>Speeds up changes</p>
+              <p class="is-me"><span>Me</span>Hand over working behavior. Engineering owns production and deployment</p>
+            </div>
+            <p class="aiw__body">The pinned card is still a prototype in testing. A simpler version of the idea is live in Time Debt Owns, where the first chat message is written from the result.</p>
+            <p class="aiw__skill">Skill shown: <b>Engineering partnership</b></p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="aiw-trade">
+        <div>
+          <p class="aiw__k">One trade-off · ChelIntel, my independent product</p>
+          <h3>I let the scan say “I’m not sure.”</h3>
+        </div>
+        <div>
+          <p>ChelIntel uses AI to read player names from a photo. One wrong character can point to a different real player. So I only accept exact matches and flag the rest for a quick check.</p>
+          <p><b>The cost:</b> some names still need a person. I chose that over showing the wrong player.</p>
+          <a href="chelintel.html#challenge" class="link-arrow">See how it works <span>→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof" role="region" aria-labelledby="proof-h">
+      <h2 class="proof__h" id="proof-h">Other work, briefly</h2>
+      <ul class="proof__grid">
+        <li><span class="aiw__k">Internal tool · Ramsey Solutions</span><h3>A knowledge platform, shipped in four days</h3><p>I designed and shipped it with Figma and Claude Code. All eight business units can now manage their own content.</p><p class="aiw__skill">Skill shown: <b>Rapid delivery</b></p></li>
+        <li><span class="aiw__k">B2B CRM · Ramsey Solutions</span><h3>Customer churn fell from 30% to 13%</h3><p>I designed the CRM experience that contributed to the drop. It was a team result, and separate from the AI work above.</p><p class="aiw__skill">Skill shown: <b>B2B product design</b></p></li>
+        <li><span class="aiw__k">Small business clients · Townsquare Media</span><h3>Listening before recommending</h3><p>Before I moved into design, I met with 5 to 10 business owners a week. I learned their goals first, then worked with web and creative teams to deliver.</p><p class="aiw__skill">Skill shown: <b>Client collaboration</b></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESUME — keep in step with resume-print.html, the source of the PDF -->
+  <section class="rz" id="resume" aria-labelledby="rz-h">
+    <div class="rz__grid">
+      <div class="rz__side">
+        <h2 class="rz__h" id="rz-h">Resume</h2>
+        <p class="rz__role">Product Designer, Conversational AI &amp; Fintech</p>
+        <p class="rz__sum">I’ve spent over five years designing consumer and B2B products, from investment research tools to an AI financial coach. I do my best work when the problem is still unclear. I use customer research and working prototypes to help teams decide what to build and give people a clear next step.</p>
+        <div class="rz-get">
+          <a class="btn btn--primary rz-dl" id="rzDownload" href="assets/Brandon-Ferguson-Resume.pdf" download aria-label="Download resume, assets/Brandon-Ferguson-Resume.pdf">
+            <svg class="rz-dl__i" viewBox="0 0 24 24" aria-hidden="true"><path class="arr" d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path class="chk" d="m7 10.5 3.5 3.5L17 7.5"/><path d="M5 20h14"/></svg>
+            <span class="rz-dl__l"><span>Download resume</span><span>On its way</span></span>
+          </a>
+          <span class="rz-get__meta">PDF, 1 page</span>
+        </div>
+        <span class="rz-sr" id="rzStatus" role="status"></span>
+        <a class="rz-sheet" href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" aria-label="Open the resume PDF in a new tab">
+          <img src="assets/resume-preview.jpg" width="1020" height="1320" loading="lazy" decoding="async" alt="">
+          <span class="rz-sheet__t" aria-hidden="true">Open PDF</span>
+        </a>
+      </div>
+
+      <div class="rz__main">
+        <div class="rz__track"><span class="rz__fill" aria-hidden="true"></span>
+        <ol class="rz__jobs" aria-label="Experience">
+          <li class="rz-job">
+            <span class="rz-job__dot" aria-hidden="true"></span>
+            <div class="rz-job__top"><h3>Ramsey Solutions</h3><span class="rz-job__when">Dec 2021 – Present</span></div>
+            <p class="rz-job__role">Product Designer</p>
+            <ul>
+              <li>Designed the chat experience for <a href="ask-ramsey.html">Ask Ramsey</a> from concept to launch. The AI assistant grew to <mark>3,000+ daily conversations</mark> and generated <mark>$337K</mark> in monthly downstream revenue.</li>
+              <li>Worked with product managers and engineers to define when Ask Ramsey should ask a follow-up question, explain a recommendation or suggest a next step.</li>
+              <li>Led design for a growth team that tested new conversation flows and cut the share of sessions ending after one exchange from <mark>50% to under 25%</mark>.</li>
+              <li>Designed 10 mobile-first <a href="entryways.html">financial assessments</a> that led to <mark>roughly 70,000</mark> Ask Ramsey conversations. <mark>About 30%</mark> of people who viewed their results started a chat.</li>
+              <li>Used Figma and Claude Code to design and ship a knowledge platform in <mark>four days</mark>. All eight business units could then manage their own content.</li>
+              <li>Designed a B2B CRM that helped reduce customer churn from <mark>30% to 13%</mark>.</li>
+            </ul>
+          </li>
+          <li class="rz-job">
+            <span class="rz-job__dot" aria-hidden="true"></span>
+            <div class="rz-job__top"><h3>Brandon Ferguson Solutions</h3><span class="rz-job__when">Oct 2021 – Present</span></div>
+            <p class="rz-job__role">Product Designer, Independent</p>
+            <ul>
+              <li>Design and build websites and digital tools for small businesses. Work directly with owners to identify where customers get stuck and test solutions with interactive prototypes.</li>
+              <li>Built <a href="chelintel.html">Chel Intel</a>, an AI scouting tool that helps hockey players prepare for games.</li>
+            </ul>
+          </li>
+          <li class="rz-job">
+            <span class="rz-job__dot" aria-hidden="true"></span>
+            <div class="rz-job__top"><h3>True Market Insiders</h3><span class="rz-job__when">Mar 2021 – Oct 2021</span></div>
+            <p class="rz-job__role">UX/UI Designer</p>
+            <ul>
+              <li>Led the <a href="true-market-insiders.html">Sector Edge</a> redesign as the sole UX designer. Investors said they had to relearn each tool, so I proposed shared navigation across market rankings, stock research and watchlists.</li>
+              <li>Challenged a required onboarding video in discussions with the CEO. Prototyped a way for investors to explore sector rankings and start researching stocks immediately.</li>
+            </ul>
+          </li>
+        </ol></div>
+
+        <div class="rz__more">
+          <div>
+            <h3>Skills</h3>
+            <dl>
+              <div><dt>Design</dt><dd>Interaction design, visual design, information architecture, responsive design, design systems</dd></div>
+              <div><dt>Research</dt><dd>Product discovery, usability testing, funnel analysis, experimentation, rapid prototyping</dd></div>
+              <div><dt>AI &amp; tools</dt><dd>Conversational AI, LLM interaction design, Figma, FigJam, Claude Code, ChatGPT, VS Code</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Education</h3>
+            <dl class="rz__edu">
+              <div><dt>Designlab<span>UX Academy, User Experience Design &amp; UI Design</span></dt><dd>2019–2020</dd></div>
+              <div><dt>Neumann University<span>Bachelor’s degree in Business, Management and Marketing</span></dt><dd>2015</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT / FOOTER -->
@@ -176,7 +442,7 @@
     <div class="contact__actions">
       <a href="https://www.linkedin.com/in/brandonferguson7/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
       <button class="btn btn--ghost" id="copyEmailFooter" type="button">Copy email</button>
-      <a href="assets/Brandon-Ferguson-Resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume</a>
+      <a href="assets/Brandon-Ferguson-Resume.pdf" download class="btn btn--ghost">Download resume</a>
     </div>
     <div class="contact__meta">
       <span>Open to full-time roles, contract work, and collaborations.</span>
@@ -188,6 +454,8 @@
 
 <div class="toast" id="toast">Email copied</div>
 
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
+<script src="ai-workflow.js?v=2"></script>
+<script src="resume.js?v=1"></script>
 </body>
 </html>

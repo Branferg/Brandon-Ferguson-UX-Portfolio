@@ -6,670 +6,458 @@
 <title>Lobby Scan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow+Condensed:ital,wght@1,800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
-     Token plan
-     Color   — bg #05070d, panel #0b1220, cyan #4fd8f0, pink #ff3d81,
-               green #3ddc84 (semantic, positive +/-), text #eef3fb,
-               text-dim #8b96b3. Single-theme HUD (arcade overlay),
-               painted explicitly so it holds on either host ground.
-     Type    — Orbitron (display/HUD numerals + headings), JetBrains
-               Mono (labels, stat readouts, status strip).
-     Layout  — one console frame: a blurred lobby list underneath,
-               a centered scan module on top, crossfading into a
-               2x3 result-card grid once the "scan" completes.
+     Chel Intel hero: a real EASHL lobby being scanned.
+     Loop: capture → beam sweeps the lobby, boxing each gamertag →
+     each tag is matched to EA and verified →
+     the panel turns into the product's player cards.
+     Colors match the shipped product (cyan / pink / green).
      ============================================================ */
   :root {
     --bg: #05070d;
     --panel: #0b1220;
     --panel-2: #0e1626;
-    --line: rgba(148, 174, 214, 0.14);
-    --cyan: #4fd8f0;
+    --line: rgba(148,174,214,0.14);
+    --cyan: #4dd8f0;
     --pink: #ff3d81;
     --green: #3ddc84;
+    --amber: #f5b942;
     --text: #eef3fb;
-    --text-dim: #8b96b3;
-    --display: 'Orbitron', 'Arial Narrow', sans-serif;
-    --mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
+    --dim: #8b96b3;
+    --display: 'Rajdhani', 'Arial Narrow', sans-serif;
+    --name: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --pad: clamp(14px, 2.6vw, 36px);
   }
-
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  html, body { height: 100%; margin: 0; }
   body {
-    margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 30%, rgba(77,216,240,0.08), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 90%, rgba(255,61,129,0.06), transparent 60%),
+      var(--bg);
     color: var(--text);
-    font-family: var(--mono);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 0;
+    font-family: var(--sans);
     overflow: hidden;
   }
 
-  .frame {
+  .stage {
     position: relative;
-    width: 100%;
     height: 100vh;
-    background: var(--bg);
-    overflow: hidden;
-  }
-  .frame::before {
-    /* faint scanline texture across the whole console */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      to bottom,
-      rgba(255,255,255,0.02) 0px,
-      rgba(255,255,255,0.02) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-    pointer-events: none;
-    z-index: 5;
-    mix-blend-mode: overlay;
-  }
-
-  .corner { position: absolute; width: 22px; height: 22px; z-index: 4; }
-  .corner--tl { top: 10px; left: 10px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); border-top-left-radius: 6px; }
-  .corner--tr { top: 10px; right: 10px; border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan); border-top-right-radius: 6px; }
-  .corner--bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--cyan); border-left: 2px solid var(--cyan); border-bottom-left-radius: 6px; }
-  .corner--br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); border-bottom-right-radius: 6px; }
-
-  .hud-label {
-    position: absolute;
-    top: 16px;
-    left: 42px;
-    z-index: 4;
-    font-family: var(--display);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    color: var(--text-dim);
-  }
-  .hud-label b { color: var(--cyan); }
-
-  /* ---------------------------------------------------------------
-     Stage: the swappable content area (lobby+scan, then results)
-     --------------------------------------------------------------- */
-  .stage { position: absolute; inset: 0; }
-
-  /* ---- Layer 1: blurred lobby list, always underneath ---- */
-  .lobby-bg {
-    position: absolute;
-    inset: 0;
-    padding: 54px 40px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    filter: blur(3px) saturate(0.75) brightness(0.6);
-    transform: scale(1.02);
-    transition: filter 0.9s ease, opacity 0.9s ease;
-  }
-  .frame.is-scanning .lobby-bg { filter: blur(5px) saturate(0.65) brightness(0.5); }
-  .frame.is-done .lobby-bg { opacity: 0; filter: blur(8px) brightness(0.35); }
-
-  .lobby-row {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 74px 1fr auto;
-    align-items: center;
-    gap: 16px;
-    padding: 0 18px;
-    border-radius: 10px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-  }
-  .lobby-row__crest {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--crest, #3a4258);
-    border: 2px solid rgba(255,255,255,0.18);
-  }
-  .lobby-row__name { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.03em; color: var(--text); }
-  .lobby-row__meta { font-size: 11px; color: var(--text-dim); margin-top: 3px; letter-spacing: 0.04em; }
-  .lobby-row__ready {
-    padding: 6px 14px;
-    border-radius: 100px;
-    background: rgba(61, 220, 132, 0.14);
-    border: 1px solid rgba(61, 220, 132, 0.4);
-    color: var(--green);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-  }
-
-  /* ---- Layer 2: the scan module ---- */
-  .scanner {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 26px;
-    opacity: 1;
-    transition: opacity 0.5s ease;
-  }
-  .frame.is-done .scanner { opacity: 0; pointer-events: none; }
-
-  .snap-card {
-    position: relative;
-    width: min(340px, 40%);
-    aspect-ratio: 300 / 190;
-    border-radius: 12px;
-    background: var(--panel);
-    border: 1px solid rgba(79, 216, 240, 0.45);
-    box-shadow: 0 22px 50px -24px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,0,0,0.4);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 8px;
-  }
-  .snap-card__row {
-    flex: 1;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--rowc, #24304a), rgba(0,0,0,0.15));
-    opacity: 0.85;
-  }
-  .snap-card__row.is-target { outline: 1.5px solid var(--cyan); opacity: 1; }
-  .snap-card__sweep {
-    position: absolute;
-    left: 0; right: 0;
-    height: 34%;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      rgba(79, 216, 240, 0.32) 45%,
-      rgba(79, 216, 240, 0.55) 50%,
-      rgba(79, 216, 240, 0.32) 55%,
-      transparent
-    );
-    animation: sweep 2.1s ease-in-out infinite;
-  }
-  @keyframes sweep {
-    0%   { top: -34%; }
-    100% { top: 100%; }
-  }
-
-  .radar { position: relative; width: 128px; height: 128px; }
-  .radar__ring {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    border: 3px solid rgba(79, 216, 240, 0.16);
-  }
-  .radar__progress {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-  }
-  .radar__progress svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .radar__progress circle {
-    fill: none;
-    stroke-width: 5;
-    stroke-linecap: round;
-  }
-  .radar__track { stroke: rgba(255,255,255,0.06); }
-  .radar__fill {
-    stroke: var(--cyan);
-    stroke-dasharray: 301;
-    stroke-dashoffset: 301;
-    filter: drop-shadow(0 0 6px rgba(79,216,240,0.7));
-    transition: stroke-dashoffset 0.1s linear;
-  }
-  .radar__fill.is-alt { stroke: var(--pink); filter: drop-shadow(0 0 6px rgba(255,61,129,0.7)); }
-  .radar__core {
-    position: absolute;
-    inset: 34px;
-    border-radius: 50%;
-    background: var(--panel-2);
-    border: 1px solid rgba(79, 216, 240, 0.4);
+    padding: var(--pad);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--cyan);
-  }
-  .radar__core svg { width: 30px; height: 30px; }
-
-  .scan-caption { text-align: center; }
-  .scan-caption__title {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 19px;
-    letter-spacing: 0.08em;
-    color: var(--text);
-  }
-  .scan-caption__title .dots span { animation: blinkdot 1.3s ease-in-out infinite; opacity: 0.25; }
-  .scan-caption__title .dots span:nth-child(2) { animation-delay: 0.18s; }
-  .scan-caption__title .dots span:nth-child(3) { animation-delay: 0.36s; }
-  @keyframes blinkdot { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
-
-  .scan-caption__found {
-    margin-top: 8px;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    color: var(--text-dim);
-  }
-  .scan-caption__found b { color: var(--green); font-weight: 700; }
-
-  .step-dots { display: flex; gap: 7px; justify-content: center; }
-  .step-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: background 0.25s ease, transform 0.25s ease; }
-  .step-dots span.is-active { background: var(--cyan); transform: scale(1.3); }
-
-  /* ---- Layer 3: results grid ---- */
-  .results {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    padding: 58px 44px 34px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
-  }
-  .frame.is-done .results { opacity: 1; transform: translateY(0); pointer-events: auto; }
-
-  .results__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .results__head h1 {
-    margin: 0;
-    font-family: var(--display);
-    font-size: clamp(16px, 2vw, 21px);
-    letter-spacing: 0.06em;
-    color: var(--text);
-  }
-  .results__head h1 b { color: var(--cyan); }
-  .results__head span { font-size: 12px; letter-spacing: 0.06em; color: var(--text-dim); }
-
-  .grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 16px;
-    min-height: 0;
+    gap: clamp(18px, 3vw, 44px);
   }
 
-  .pcard {
-    --tone: var(--cyan);
+  /* ---------------- The lobby "photo" in a viewfinder ---------------- */
+  .shot {
     position: relative;
-    border-radius: 14px;
-    background: var(--panel-2);
-    border: 1.5px solid var(--tone);
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 0 26px -12px var(--tone);
-    padding: 16px 18px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    min-height: 0;
-    opacity: 0;
-    transform: translateY(14px) scale(0.97);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-  }
-  .frame.is-done .pcard.is-in { opacity: 1; transform: translateY(0) scale(1); }
-  .pcard--pink { --tone: var(--pink); }
-
-  .pcard__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .pcard__brand {
-    font-family: var(--display);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: var(--tone);
-  }
-  .pcard__mark {
-    width: 26px; height: 26px;
-    border-radius: 7px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--display);
-    font-weight: 900;
-    font-size: 11px;
     flex: none;
+    width: min(52vw, calc((100vh - var(--pad) * 2) * 1.36));
+    aspect-ratio: 1179 / 867;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #000;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,0.9);
   }
-  .pcard__mark span:first-child { color: var(--cyan); }
-  .pcard__mark span:last-child { color: var(--pink); }
+  .shot__img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.8s ease, transform 1.2s cubic-bezier(0.16,1,0.3,1);
+    filter: brightness(0.55) saturate(0.8);
+    transform: scale(1.06);
+  }
+  .is-capture .shot__img, .is-scan .shot__img { filter: none; transform: scale(1); }
+  .is-results .shot__img { filter: brightness(0.42) saturate(0.6); transform: scale(1); }
 
-  .pcard__name {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(13.5px, 1.6vw, 17px);
-    letter-spacing: 0.02em;
-    color: var(--text);
-    line-height: 1.15;
-    text-transform: uppercase;
-  }
+  /* Viewfinder brackets close in on capture */
+  .bracket { position: absolute; width: 11%; aspect-ratio: 1; z-index: 4; border: 0 solid var(--cyan); transition: inset 0.6s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease; }
+  .bracket--tl { top: 2%; left: 2%; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; }
+  .bracket--tr { top: 2%; right: 2%; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 10px; }
+  .bracket--bl { bottom: 2%; left: 2%; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 10px; }
+  .bracket--br { bottom: 2%; right: 2%; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 10px; }
+  .is-idle .bracket--tl { top: 8%; left: 8%; }
+  .is-idle .bracket--tr { top: 8%; right: 8%; }
+  .is-idle .bracket--bl { bottom: 8%; left: 8%; }
+  .is-idle .bracket--br { bottom: 8%; right: 8%; }
+  .is-results .bracket { opacity: 0; }
 
-  .pcard__stat {
-    flex: 1;
-    min-height: 0;
-    border-radius: 10px;
-    border: 1px solid var(--tone);
-    background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-  }
-  .pcard__value {
-    font-family: var(--display);
-    font-weight: 900;
-    font-size: clamp(20px, 2.6vw, 30px);
-    color: var(--green);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-  }
-  .pcard__value::before { content: '+'; }
-  .pcard__unit { font-size: 9.5px; letter-spacing: 0.16em; color: var(--text-dim); }
+  .flash { position: absolute; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; }
+  .flash.go { animation: flash 0.45s ease-out; }
+  @keyframes flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
 
-  .pcard__foot {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    color: var(--text-dim);
-    border-top: 1px solid var(--line);
-    padding-top: 8px;
-  }
-  .pcard__foot i { width: 5px; height: 5px; border-radius: 1px; background: var(--tone); transform: rotate(45deg); flex: none; }
-
-  /* ---- Status pill, bottom right, mirrors the reference screenshot ---- */
-  .status-pill {
-    position: absolute;
-    right: 18px;
-    bottom: 16px;
-    z-index: 6;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 11px 18px;
+  .hud {
+    position: absolute; left: 50%; bottom: 4%; z-index: 6;
+    transform: translateX(-50%);
+    padding: 6px 12px;
     border-radius: 100px;
-    background: rgba(79, 216, 240, 0.14);
-    border: 1px solid rgba(79, 216, 240, 0.4);
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    background: rgba(5,7,13,0.78);
+    border: 1px solid rgba(77,216,240,0.35);
+    font: 700 clamp(9px, 1vw, 12px)/1 var(--mono);
+    letter-spacing: 0.16em;
     color: var(--cyan);
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+    backdrop-filter: blur(6px);
   }
-  .status-pill:hover { transform: translateY(-2px); }
-  .status-pill:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-  .status-pill svg { width: 13px; height: 13px; }
-  .frame.is-done .status-pill {
-    background: rgba(61, 220, 132, 0.14);
-    border-color: rgba(61, 220, 132, 0.45);
-    color: var(--green);
+  .hud i { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); animation: rec 1s steps(2) infinite; }
+  @keyframes rec { 50% { opacity: 0.2; } }
+  .is-results .hud { border-color: rgba(61,220,132,0.4); color: var(--green); }
+  .is-results .hud i { background: var(--green); animation: none; }
+
+  /* Scan beam */
+  .beam {
+    position: absolute; left: 0; right: 0; z-index: 3;
+    height: 18%;
+    top: -18%;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgba(77,216,240,0.18) 70%, rgba(77,216,240,0.5) 98%, transparent);
+    opacity: 0;
   }
-  .status-pill--inline { display: none; }
-
-  @media (max-width: 780px) {
-    .lobby-bg { padding: 46px 16px 16px; gap: 8px; }
-    .lobby-row { grid-template-columns: 44px 1fr auto; padding: 0 12px; }
-    .lobby-row__crest { width: 32px; height: 32px; }
-    .lobby-row__name { font-size: 12px; }
-    .results { padding: 46px 16px 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-    .grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; }
-    .pcard { padding: 10px 11px 9px; }
-    .hud-label { left: 34px; font-size: 9px; }
-    .status-pill { padding: 8px 13px; font-size: 9.5px; gap: 6px; right: 12px; bottom: 12px; }
-    .status-pill svg { width: 11px; height: 11px; }
-
-    /* The fixed corner pill works while the scan HUD/radar has no
-       content underneath it, but once the results grid scrolls, a
-       fixed overlay would ride on top of whatever card happens to be
-       scrolled beneath it. Swap to the in-flow duplicate, printed
-       after the last card, once results are shown on phones/tablets. */
-    .frame.is-done .status-pill:not(.status-pill--inline) { display: none; }
-    .frame.is-done .status-pill--inline {
-      display: inline-flex;
-      position: static;
-      align-self: center;
-      margin: 6px auto 0;
-    }
+  .beam::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 14px 3px rgba(77,216,240,0.8);
   }
+  .is-scan .beam { opacity: 1; }
 
-  /* Phones: stack result cards one per row (2-up gets too cramped for
-     the "PLAYER CARD" label + stat readout to read cleanly) and let
-     the results panel scroll internally so the floating status pill
-     never overlaps the last card. */
-  @media (max-width: 520px) {
-    .grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: auto; flex: none; gap: 10px; }
-    .pcard { flex: none; }
+  /* Detection boxes around each gamertag */
+  .box {
+    position: absolute; z-index: 4;
+    border: 2px solid var(--cyan);
+    border-radius: 4px;
+    background: rgba(77,216,240,0.12);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 16px rgba(77,216,240,0.55);
+    opacity: 0;
+    transform: scale(1.4);
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .box.on { opacity: 1; transform: scale(1); }
+  .box.ok { border-color: var(--green); background: rgba(61,220,132,0.12); box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 14px rgba(61,220,132,0.5); }
+  .box.warn { border-color: var(--amber); border-style: dashed; background: rgba(245,185,66,0.12); box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 14px rgba(245,185,66,0.45); }
+  .box__chip {
+    position: absolute; left: calc(100% + 6px); top: 50%;
+    transform: translateY(-50%);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(5,7,13,0.85);
+    font: 700 clamp(8px, 0.85vw, 11px)/1.3 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+  .box.ok .box__chip { color: var(--green); }
+  .box.warn .box__chip { color: var(--amber); }
+
+  /* ---------------- Right panel: read list → result cards ---------------- */
+  .panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 640px;
+    height: min(100%, calc((100vh - var(--pad) * 2)));
+    display: grid;
+    align-content: center;
+  }
+  .view {
+    grid-area: 1 / 1;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .view--read { opacity: 1; }
+  .is-results .view--read { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+  .view--cards { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  .is-results .view--cards { opacity: 1; transform: none; }
+
+  .eyebrow { font: 700 clamp(9px, 1vw, 12px)/1 var(--mono); letter-spacing: 0.28em; color: var(--cyan); }
+  .title { margin: 10px 0 0; font: 700 clamp(22px, 3.2vw, 44px)/1.02 var(--display); letter-spacing: -0.01em; }
+  .bar { margin-top: clamp(14px, 2vw, 22px); height: 6px; border-radius: 100px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #2aa6c0, var(--cyan)); box-shadow: 0 0 10px rgba(77,216,240,0.6); }
+  .status { margin-top: 10px; font-size: clamp(11px, 1.15vw, 15px); color: var(--dim); min-height: 1.4em; }
+
+  .reads { list-style: none; margin: clamp(16px, 2.4vw, 28px) 0 0; padding: 0; display: grid; gap: clamp(6px, 0.9vw, 10px); }
+  .read {
+    display: grid;
+    grid-template-columns: clamp(30px, 3.2vw, 42px) 1fr auto;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 14px);
+    padding: clamp(8px, 1vw, 12px) clamp(10px, 1.3vw, 16px);
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease;
+  }
+  .read.on { opacity: 1; transform: none; }
+  .read.ok { border-color: rgba(61,220,132,0.35); }
+  .read.warn { border-color: rgba(245,185,66,0.45); border-style: dashed; }
+  .read__pos { font: 700 clamp(10px, 1vw, 13px)/1 var(--mono); color: var(--dim); text-align: center; padding: 5px 0; border-radius: 6px; background: rgba(255,255,255,0.05); }
+  .read__tag { font: 500 clamp(12px, 1.35vw, 17px)/1.2 var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .read__st { font: 700 clamp(8.5px, 0.9vw, 11px)/1 var(--mono); letter-spacing: 0.12em; color: var(--cyan); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .read__st .spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(77,216,240,0.25); border-top-color: var(--cyan); animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .read.ok .read__st { color: var(--green); }
+  .read.warn .read__st { color: var(--amber); }
+
+  /* Result cards: the shipped product's real player cards */
+  .cards-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .cards-head h2 { margin: 0; font: 700 clamp(15px, 1.7vw, 22px)/1 var(--display); letter-spacing: 0.04em; }
+  .found { padding: 5px 10px; border-radius: 100px; border: 1px solid rgba(61,220,132,0.45); color: var(--green); font: 500 clamp(9px, 0.95vw, 12px)/1 var(--mono); letter-spacing: 0.08em; }
+  .cards { margin-top: clamp(8px, 1.4vw, 16px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(4px, 0.6vw, 8px); }
+  .pcard {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 756 / 474;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    filter: brightness(1.6) saturate(1.2);
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16,1,0.3,1), filter 0.9s ease;
+  }
+  .pcard.on { opacity: 1; transform: none; filter: none; }
+  /* Odd card out sits centered on its own row. */
+  .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(2px, 0.3vw, 4px)); }
+
+  /* ---------------- Narrow: stack the lobby over the panel ---------------- */
+  @media (max-width: 720px) {
+    .stage { flex-direction: column; justify-content: flex-start; gap: 14px; padding: 14px; }
+    .shot { width: min(100%, calc(36vh * 1.36)); }
+    .panel { width: 100%; max-width: none; flex: 1 1 auto; height: auto; min-height: 0; align-content: start; }
+    .title { font-size: 22px; margin-top: 6px; }
+    .reads { gap: 5px; margin-top: 10px; }
+    .read { padding: 6px 10px; }
+    .bar { margin-top: 10px; }
+    .status { display: none; }
+    .cards { gap: 4px; margin-top: 8px; }
+    .shot { transition: width 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .is-results .shot { width: min(100%, calc(17vh * 1.36)); }
+  }
+  @media (max-width: 720px) and (max-height: 560px) {
+    .shot { width: min(100%, calc(30vh * 1.36)); }
+    .read__pos { display: none; }
+    .read { grid-template-columns: 1fr auto; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .snap-card__sweep { animation: none; opacity: 0.4; }
-    .scan-caption__title .dots span { animation: none; opacity: 1; }
-    .radar__fill { transition: none; }
-    .pcard, .lobby-bg, .scanner, .results { transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="frame is-scanning" id="frame">
-  <span class="corner corner--tl"></span>
-  <span class="corner corner--tr"></span>
-  <span class="corner corner--bl"></span>
-  <span class="corner corner--br"></span>
-  <span class="hud-label">CHEL <b>INTEL</b> — LOBBY SCANNER</span>
-
-  <div class="stage">
-    <div class="lobby-bg" aria-hidden="true" id="lobbyBg"></div>
-
-    <div class="scanner" id="scanner">
-      <div class="snap-card" id="snapCard" aria-hidden="true">
-        <div class="snap-card__sweep"></div>
-      </div>
-
-      <div class="radar">
-        <div class="radar__ring"></div>
-        <div class="radar__progress">
-          <svg viewBox="0 0 108 108">
-            <circle class="radar__track" cx="54" cy="54" r="48"></circle>
-            <circle class="radar__fill" id="radarFill" cx="54" cy="54" r="48"></circle>
-          </svg>
-        </div>
-        <div class="radar__core">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="21" y1="21" x2="16.2" y2="16.2"></line>
-          </svg>
-        </div>
-      </div>
-
-      <div class="scan-caption">
-        <div class="scan-caption__title">Scanning lobby<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
-        <div class="scan-caption__found" id="scanFound">Reading gamertags&nbsp;&nbsp;·&nbsp;&nbsp;<b>0</b> of 6 resolved</div>
-      </div>
-
-      <div class="step-dots" id="stepDots">
-        <span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-    </div>
-
-    <div class="results" id="results">
-      <div class="results__head">
-        <h1>CHEL <b>INTEL</b> &nbsp;·&nbsp; LOBBY SCAN COMPLETE</h1>
-        <span id="resultsSub">6 players resolved &nbsp;·&nbsp; plus/minus shown</span>
-      </div>
-      <div class="grid" id="grid"></div>
-
-      <!-- Phone-only duplicate of the status pill, flowed in *after* the
-           (now single-column, scrollable) card list so "N found / scan
-           again" never floats on top of card text the way the fixed
-           corner pill would once the list is taller than the frame. -->
-      <button class="status-pill status-pill--inline js-status-pill" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-        <span class="js-status-text">SCANNING…</span>
-      </button>
-    </div>
+<div class="stage is-idle" id="stage">
+  <div class="shot" aria-hidden="true">
+    <img class="shot__img" src="chelintel-lobby.jpg?v=2" alt="">
+    <span class="bracket bracket--tl"></span><span class="bracket bracket--tr"></span>
+    <span class="bracket bracket--bl"></span><span class="bracket bracket--br"></span>
+    <div class="beam" id="beam"></div>
+    <div id="boxes"></div>
+    <div class="flash" id="flash"></div>
+    <div class="hud"><i></i><span id="hudText">POINT AT THE LOBBY</span></div>
   </div>
 
-  <button class="status-pill js-status-pill" id="statusPill" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-    <span class="js-status-text" id="statusText">SCANNING…</span>
-  </button>
+  <div class="panel">
+    <div class="view view--read">
+      <div class="eyebrow" id="eyebrow">NEW SCAN</div>
+      <h1 class="title" id="title">Snap your lobby</h1>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="status" id="status">Waiting for a photo of the lobby screen</div>
+      <ul class="reads" id="reads"></ul>
+    </div>
+
+    <div class="view view--cards" aria-live="polite">
+      <div class="cards-head">
+        <h2>SCAN RESULTS</h2>
+        <span class="found">5 players found</span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
 </div>
 
 <script>
-  (function () {
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var lobby = [
-      { name: 'STTEW',        crest: '#c9a23a', row: '#3a2c14' },
-      { name: 'MUGGYBOBCATS', crest: '#8a2c2c', row: '#2f1414' },
-      { name: 'SOUCPAPA',     crest: '#2f5fa8', row: '#122036' },
-      { name: 'FCOSTANZA',    crest: '#3a8a5a', row: '#123321' },
-      { name: 'TMETOUFFE',    crest: '#8a2c2c', row: '#2f1414' },
-      { name: 'FLETCHKOVSKY', crest: '#7c4fbd', row: '#241a36' }
-    ];
+  // Gamertag positions on the lobby image, in % (left, top, width, height),
+  // plus the vertical center the beam has to reach before it's "read".
+  var players = [
+    { tag: 'Perellzy',      pos: 'W',  box: [25.9,  1.4, 10.4, 4.2], y:  3.5, conf: '0.98' },
+    { tag: 'xCube64-',      pos: 'W',  box: [21.0, 21.2, 12.6, 4.2], y: 23.2, conf: '0.97' },
+    { tag: 'Licks-_-97',    pos: 'C',  box: [21.0, 41.4, 13.7, 4.2], y: 43.4, conf: '0.96' },
+    { tag: 'SimpleStrats-', pos: 'RD', box: [21.0, 61.6, 17.3, 4.2], y: 63.6, conf: '0.98' },
+    { tag: 'BigxPoppaa',    pos: 'LD', box: [21.0, 81.8, 15.1, 4.2], y: 83.9, conf: '0.99' }
+  ];
 
-    var players = [
-      { name: 'STTEW',        pm: 1042, tone: 'pink' },
-      { name: 'MUGGYBOBCATS', pm: 1187, tone: 'cyan' },
-      { name: 'SOUCPAPA',     pm: 1256, tone: 'pink' },
-      { name: 'FCOSTANZA',    pm: 1099, tone: 'cyan' },
-      { name: 'TMETOUFFE',    pm: 1305, tone: 'pink' },
-      { name: 'FLETCHKOVSKY', pm: 1163, tone: 'cyan' }
-    ];
+  // The shipped product's player cards, in results-screen order.
+  var cards = [
+    { src: 'chelintel-card-perellzy.jpg',     alt: 'Perellzy, W: +95 plus/minus, 73 games, 75 goals, 130 assists' },
+    { src: 'chelintel-card-xcube64.jpg',      alt: 'xCube64-, W: +242 plus/minus, 136 games, 202 goals, 254 assists' },
+    { src: 'chelintel-card-licks.jpg',        alt: 'Licks-_-97, C: +227 plus/minus, 115 games, 87 goals, 202 assists' },
+    { src: 'chelintel-card-simplestrats.jpg', alt: 'SimpleStrats-, RD: +82 plus/minus, 57 games, 16 goals, 91 assists' },
+    { src: 'chelintel-card-bigxpoppaa.jpg',   alt: 'BigxPoppaa, LD: +191 plus/minus, 88 games, 147 goals, 129 assists' }
+  ];
 
-    // Build the blurred background lobby rows.
-    var lobbyBg = document.getElementById('lobbyBg');
-    lobby.forEach(function (p, i) {
-      var row = document.createElement('div');
-      row.className = 'lobby-row';
-      row.style.setProperty('--crest', p.crest);
-      row.innerHTML =
-        '<span class="lobby-row__crest"></span>' +
-        '<span><span class="lobby-row__name">#' + (i + 1) + (i + 60) + ' &middot; ' + p.name + '</span>' +
-        '<div class="lobby-row__meta">C &middot; 6\'1" &middot; 195lb</div></span>' +
-        '<span class="lobby-row__ready">READY</span>';
-      lobbyBg.appendChild(row);
+  var stage = document.getElementById('stage');
+  var beam = document.getElementById('beam');
+  var flash = document.getElementById('flash');
+  var bar = document.getElementById('bar');
+  var hudText = document.getElementById('hudText');
+  var eyebrow = document.getElementById('eyebrow');
+  var title = document.getElementById('title');
+  var statusEl = document.getElementById('status');
+  var boxesEl = document.getElementById('boxes');
+  var readsEl = document.getElementById('reads');
+  var cardsEl = document.getElementById('cards');
+
+  var boxes = players.map(function (p) {
+    var b = document.createElement('div');
+    b.className = 'box';
+    b.style.left = p.box[0] + '%';
+    b.style.top = p.box[1] + '%';
+    b.style.width = p.box[2] + '%';
+    b.style.height = p.box[3] + '%';
+    b.innerHTML = '<span class="box__chip">' + p.conf + '</span>';
+    boxesEl.appendChild(b);
+    return b;
+  });
+
+  var reads = players.map(function (p) {
+    var li = document.createElement('li');
+    li.className = 'read';
+    li.innerHTML = '<span class="read__pos">' + p.pos + '</span><span class="read__tag">' + p.tag +
+      '</span><span class="read__st"></span>';
+    readsEl.appendChild(li);
+    return li;
+  });
+
+  var cardEls = cards.map(function (c) {
+    var img = document.createElement('img');
+    img.className = 'pcard';
+    img.src = c.src;
+    img.alt = c.alt;
+    img.width = 756;
+    img.height = 474;
+    img.decoding = 'async';
+    cardsEl.appendChild(img);
+    return img;
+  });
+
+  function st(el, html) { el.querySelector('.read__st').innerHTML = html; }
+  var READING = '<span class="spin"></span>READING';
+  var MATCHING = '<span class="spin"></span>EA LOOKUP';
+  var OK = '✓ VERIFIED';
+
+  var timers = [];
+  var raf = 0;
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function setPhase(p) { stage.className = 'stage is-' + p; }
+
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    cancelAnimationFrame(raf);
+    setPhase('idle');
+    beam.style.top = '-18%';
+    bar.style.width = '0';
+    eyebrow.textContent = 'NEW SCAN';
+    title.textContent = 'Snap your lobby';
+    statusEl.textContent = 'Waiting for a photo of the lobby screen';
+    hudText.textContent = 'POINT AT THE LOBBY';
+    boxes.forEach(function (b) { b.className = 'box'; });
+    reads.forEach(function (r) { r.className = 'read'; st(r, ''); });
+    cardEls.forEach(function (c) { c.classList.remove('on'); });
+  }
+
+  function showResults(animate) {
+    setPhase('results');
+    hudText.textContent = '5 OF 5 VERIFIED';
+    cardEls.forEach(function (c, i) {
+      if (!animate) { c.classList.add('on'); return; }
+      at(150 + i * 130, function () { c.classList.add('on'); });
+    });
+  }
+
+  function finalState() {
+    boxes.forEach(function (b) { b.className = 'box on ok'; });
+    showResults(false);
+  }
+
+  var SWEEP = 2600, T0 = 1500;
+
+  function run() {
+    reset();
+    // 1. Frame the lobby, then snap.
+    at(500, function () { hudText.textContent = 'HOLD STEADY'; });
+    at(1100, function () {
+      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+      setPhase('capture');
+      hudText.textContent = 'CAPTURED';
+      eyebrow.textContent = 'SCAN IN PROGRESS';
+      title.textContent = 'Scanning your lobby…';
+      statusEl.textContent = 'Reading gamertags';
     });
 
-    // Mini "screenshot" preview rows inside the scan card.
-    var snapCard = document.getElementById('snapCard');
-    lobby.forEach(function (p, i) {
-      var row = document.createElement('div');
-      row.className = 'snap-card__row' + (i === 2 ? ' is-target' : '');
-      row.style.setProperty('--rowc', p.row);
-      snapCard.insertBefore(row, snapCard.firstChild.nextSibling);
-    });
-    // keep sweep element on top
-    snapCard.appendChild(snapCard.querySelector('.snap-card__sweep'));
-
-    // Build the six result cards (hidden until scan completes).
-    var grid = document.getElementById('grid');
-    players.forEach(function (p) {
-      var card = document.createElement('div');
-      card.className = 'pcard' + (p.tone === 'pink' ? ' pcard--pink' : '');
-      card.innerHTML =
-        '<div class="pcard__top">' +
-          '<span class="pcard__brand">CHEL INTEL</span>' +
-          '<span class="pcard__mark"><span>C</span><span>I</span></span>' +
-        '</div>' +
-        '<div class="pcard__name">' + p.name + '</div>' +
-        '<div class="pcard__stat"><span class="pcard__value" data-target="' + p.pm + '">0</span><span class="pcard__unit">PLUS / MINUS</span></div>' +
-        '<div class="pcard__foot"><i></i>CHEL INTEL &middot; PLAYER CARD</div>';
-      grid.appendChild(card);
-    });
-
-    var frame = document.getElementById('frame');
-    var statusPills = Array.prototype.slice.call(document.querySelectorAll('.js-status-pill'));
-    var statusTexts = Array.prototype.slice.call(document.querySelectorAll('.js-status-text'));
-    function setStatusText(text) { statusTexts.forEach(function (el) { el.textContent = text; }); }
-    var radarFill = document.getElementById('radarFill');
-    var scanFound = document.getElementById('scanFound');
-    var stepDots = Array.prototype.slice.call(document.getElementById('stepDots').children);
-    var CIRC = 301;
-
-    var timers = [];
-    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-
-    function runScan() {
-      clearTimers();
-      frame.classList.remove('is-done');
-      frame.classList.add('is-scanning');
-      setStatusText('SCANNING…');
-      radarFill.style.strokeDashoffset = CIRC;
-      radarFill.classList.remove('is-alt');
-      stepDots.forEach(function (d) { d.classList.remove('is-active'); });
-      scanFound.innerHTML = 'Reading gamertags&nbsp;&nbsp;·&nbsp;&nbsp;<b>0</b> of 6 resolved';
-      Array.prototype.forEach.call(grid.children, function (c) { c.classList.remove('is-in'); });
-      Array.prototype.forEach.call(grid.querySelectorAll('.pcard__value'), function (v) { v.textContent = '0'; });
-
-      if (reduced) {
-        finishScan();
-        return;
-      }
-
-      var duration = 3400;
+    // 2. Beam sweeps; each tag is boxed as the beam passes it.
+    at(T0, function () {
+      setPhase('scan');
+      hudText.textContent = 'READING GAMERTAGS';
       var start = performance.now();
-      function tick(now) {
-        var t = Math.min(1, (now - start) / duration);
-        radarFill.style.strokeDashoffset = String(CIRC * (1 - t));
-        var resolved = Math.floor(t * 6);
-        scanFound.innerHTML = 'Reading gamertags&nbsp;&nbsp;·&nbsp;&nbsp;<b>' + resolved + '</b> of 6 resolved';
-        var activeDot = Math.min(5, Math.floor(t * 6));
-        stepDots.forEach(function (d, i) { d.classList.toggle('is-active', i === activeDot); });
-        if (t < 1) requestAnimationFrame(tick); else finishScan();
-      }
-      requestAnimationFrame(tick);
-    }
+      (function tick(now) {
+        var t = Math.min(1, (now - start) / SWEEP);
+        var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        beam.style.top = (-18 + e * 118) + '%';
+        bar.style.width = (t * 70) + '%';
+        if (t < 1) raf = requestAnimationFrame(tick);
+      })(start);
+    });
 
-    function countUp(el, target) {
-      if (reduced) { el.textContent = target; return; }
-      var start = performance.now();
-      var dur = 900 + Math.random() * 300;
-      function tick(now) {
-        var t = Math.min(1, (now - start) / dur);
-        var eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = Math.round(target * eased);
-        if (t < 1) requestAnimationFrame(tick); else el.textContent = target;
-      }
-      requestAnimationFrame(tick);
-    }
-
-    function finishScan() {
-      frame.classList.remove('is-scanning');
-      frame.classList.add('is-done');
-      setStatusText('6 FOUND · SCAN AGAIN');
-      scanFound.innerHTML = 'Reading gamertags&nbsp;&nbsp;·&nbsp;&nbsp;<b>6</b> of 6 resolved';
-
-      Array.prototype.forEach.call(grid.children, function (card, i) {
-        var delay = reduced ? 0 : i * 90;
-        var timer = setTimeout(function () {
-          card.classList.add('is-in');
-          countUp(card.querySelector('.pcard__value'), parseInt(card.querySelector('.pcard__value').getAttribute('data-target'), 10));
-        }, delay);
-        timers.push(timer);
-      });
-    }
-
-    statusPills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        if (frame.classList.contains('is-done')) {
-          runScan();
-        }
+    players.forEach(function (p, i) {
+      // when the beam's leading edge crosses the row (eased sweep, solved approx.)
+      var frac = (p.y + 18) / 118;
+      var t = frac < 0.5 ? Math.sqrt(frac / 2) : 1 - Math.sqrt((1 - frac) * 2) / 2;
+      var hit = T0 + t * SWEEP;
+      at(hit, function () { boxes[i].classList.add('on'); reads[i].classList.add('on'); st(reads[i], READING); });
+      at(hit + 450, function () { st(reads[i], MATCHING); statusEl.textContent = 'Matching EA profiles'; });
+      at(hit + 1100, function () {
+        boxes[i].classList.add('ok');
+        reads[i].classList.add('ok');
+        st(reads[i], OK);
+        boxes[i].querySelector('.box__chip').textContent = 'EA ✓';
       });
     });
 
-    runScan();
-  })();
+    var done = T0 + SWEEP + 1300;
+    at(done, function () {
+      bar.style.width = '100%';
+      hudText.textContent = 'SCAN COMPLETE';
+      statusEl.textContent = '5 of 5 verified on EA';
+    });
+
+    // 3. Panel turns into the player cards, then loop.
+    at(done + 900, function () { showResults(true); });
+    at(done + 900 + 6200, run);
+  }
+
+  if (reduced) { finalState(); return; }
+
+  // Start (and restart from the top) each time the demo scrolls into view.
+  var running = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      if (vis && !running) { running = true; run(); }
+      else if (!vis && running) { running = false; reset(); }
+    }, { threshold: 0.25 }).observe(stage);
+  } else { run(); }
+})();
 </script>
 </body>
 </html>
