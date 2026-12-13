@@ -12,8 +12,6 @@
 /* ---------- Left: summary + download ---------- */
 .rz__side { position: sticky; top: 108px; }
 .rz__h { font-size: clamp(28px, 4vw, 40px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
-.rz__role { margin-top: 10px; font-size: 16px; font-weight: 600; }
-.rz__sum { margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--rz-ink-2); }
 
 .rz-get { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
 .rz-dl { position: relative; gap: 10px; min-height: 50px; padding: 14px 24px 14px 20px; }
@@ -30,7 +28,7 @@
 .rz-dl.is-done .chk { stroke-dashoffset: 0; }
 .rz-get__meta { font-size: 13px; line-height: 1.4; color: var(--rz-ink-3); }
 
-.rz-sheet { position: relative; display: block; width: 176px; margin: 40px 0 0 12px; border-radius: 6px; transform: rotate(-3deg); transform-origin: 30% 100%; transition: transform 0.5s var(--rz-ease); }
+.rz-sheet { position: relative; display: block; width: 252px; margin: 44px 0 0 12px; border-radius: 6px; transform: rotate(-3deg); transform-origin: 30% 100%; transition: transform 0.5s var(--rz-ease); }
 .rz-sheet::before { content: ""; position: absolute; inset: 0; border-radius: 6px; background: #5d6066; transition: transform 0.5s var(--rz-ease); }
 .rz-sheet img { position: relative; width: 100%; height: auto; border-radius: 6px; }
 .rz-sheet__t { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 6px); padding: 7px 13px; border-radius: 100px; background: #000; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity 0.2s ease, transform 0.35s var(--rz-ease); }
@@ -63,6 +61,7 @@
 
 .rz__more { margin: 64px 0 0; padding-left: 34px; display: grid; gap: 44px; }
 .rz__more h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.rz__skills { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rz-line); max-width: 70ch; font-size: 16px; line-height: 1.65; color: var(--rz-ink-2); }
 .rz__more dl { margin: 14px 0 0; }
 .rz__more dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--rz-line); font-size: 16px; line-height: 1.6; }
 .rz__more dt { font-weight: 600; }
